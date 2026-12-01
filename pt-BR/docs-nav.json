@@ -27,6 +27,10 @@
         {
           "text": "Acesso dos colaboradores pelo app",
           "path": "Guias/Acesso-pelo-app.md"
+        },
+        {
+          "text": "Rede e firewall",
+          "path": "Guias/Rede-e-firewall.md"
         }
       ]
     },
