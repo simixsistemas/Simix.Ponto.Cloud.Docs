@@ -1,3 +1,20 @@
+# 30/11/2026
+
+Versão **1.0.31** do Símix Agente (Windows). No canal beta, saiu como 1.0.32.
+
+## Resumo
+
+- 🕹️ Relógios Henry pelo agente
+- ℹ️ Informações do coletor lidas pelo agente, também nos relógios mais antigos
+- 🖐️ Biometrus sem depender do PcPonto, com os componentes instalados sozinhos
+
+## Coletores ✨
+
+- **Henry** (Prisma, Super Fácil, Hexa e Prisma 671): sincronização das marcações a partir do último NSR ou de uma data, tela de Informações, lista, envio e exclusão de usuários, relógio e formatação, com ou sem login no equipamento.
+- **Informações do coletor** pedidas pelo Símix Ponto: o agente lê na hora o serial, o firmware, a data e hora, os totais e o empregador gravado, inclusive nos relógios mais antigos (Biometrus Passfinger, ZK, Topdata). Formatar um relógio antigo pela nuvem formata só o coletor pedido.
+- **Biometrus Passfinger 2040**: o agente confere se o programa do fabricante está registrado no Windows e, se faltar, instala sozinho na primeira vez que usa o coletor; se não conseguir, a sincronização mostra o motivo e pede para rodar como administrador. Os relógios antigos deixam de depender do PcPonto instalado no computador.
+- **Topdata 671**: Informações e conferência do relógio com os dados do equipamento. A sincronização por data não fica mais parada, pedir a partir de um NSR que ainda não existe volta na hora, o ajuste do relógio não acusa erro falso e a lista de usuários não trava.
+
 # 27/11/2026
 
 Versão **1.0.29** do Símix Agente (Windows).

@@ -344,6 +344,9 @@ Primeira entrega do módulo de férias: saldo por período aquisitivo calculado 
 - As regras da CLT são conferidas antes de gravar: até 3 parcelas (uma com 14 dias e as outras com pelo menos 5), venda de até 1/3, início fora do repouso, do feriado e dos 2 dias antes, férias sobrepostas, antecipação só com cláusula da convenção, aviso de 30 dias, aprendiz menor de 18 e limite de ausentes por unidade. Início no repouso e gravação por cima de outro afastamento podem ser liberados pelo RH com uma justificativa, que fica na parcela e no histórico.
 - As férias programadas vão para o espelho, inclusive as de meses que o cálculo ainda não alcançou (entram pela rotina diária). **Remarcar** e **cancelar** tiram a sigla só dos dias que ainda estão com ela, e o saldo é recalculado.
 - Na política de férias, os dias da semana em que a convenção não deixa começar as férias.
+- **Pedido de férias pelo colaborador**: no portal (item Férias), o colaborador escolhe o período, o início, os dias, a venda e o adiantamento do 13º, já vendo as regras de antecedência e as datas que não podem iniciar. O pedido vai para a guia **Férias** das Pendências e segue a aprovação da empresa (simples, dupla com gestor e RH, ou automática); aprovado, as férias são programadas e vão para o espelho. O colaborador acompanha e pode cancelar enquanto não for aprovado, e os avisos chegam ao gestor e ao colaborador.
+- O **Calendário** mostra as férias programadas, com chip para filtrar. Novo evento de alerta "Programada, remarcada ou cancelada", e a rotina Férias oferece os eventos do pedido.
+- O **"Tirar até"** mostra a data real: o último dia para começar as férias e ainda terminar dentro do período concessivo. A contagem, os cards Vencidas e A vencer e os alertas contam por ela, e o ajuste manual na ficha passou a se chamar "Alterar fim do concessivo". Ajuste de saldo lançado errado pode ser excluído na ficha.
 
 > **Atenção (integrações externas):** os totais de dias de férias e de INSS do cálculo deixam de sair zerados para quem tinha afastamentos sem tipo. Exportações de folha e dashboards que usam esses campos podem mudar de valor depois do próximo cálculo.
 
@@ -374,6 +377,66 @@ Primeira entrega do módulo de férias: saldo por período aquisitivo calculado 
 - Programação gravada na ficha: o saldo atualizado, a parcela e o histórico:
 
   ![image](imagens/cloud_pr3551_imagem1.png)
+
+- Pedido de férias no portal:
+
+  ![image](imagens/cloud_pr3770_imagem1.png)
+
+- Pedido enviado:
+
+  ![image](imagens/cloud_pr3770_imagem2.png)
+
+- Gestor na etapa 1:
+
+  ![image](imagens/cloud_pr3770_imagem3.png)
+
+- Gestor aprovou:
+
+  ![image](imagens/cloud_pr3770_imagem4.png)
+
+- RH na etapa 2:
+
+  ![image](imagens/cloud_pr3770_imagem5.png)
+
+- RH aprovou:
+
+  ![image](imagens/cloud_pr3770_imagem6.png)
+
+- O colaborador vê as aprovadas:
+
+  ![image](imagens/cloud_pr3770_imagem7.png)
+
+- Férias no Calendário:
+
+  ![image](imagens/cloud_pr3770_imagem8.png)
+
+- Alterar o fim do concessivo na ficha:
+
+  ![image](imagens/cloud_pr3770_imagem9.png)
+
+- Ficha com a data informada:
+
+  ![image](imagens/cloud_pr3770_imagem10.png)
+
+- Painel de férias, filtro A vencer:
+
+  ![image](imagens/cloud_pr3835_imagem1.png)
+
+- Filtro Vencidas:
+
+  ![image](imagens/cloud_pr3835_imagem2.png)
+
+- Ficha com um ajuste de saldo e a lixeira:
+
+  ![image](imagens/cloud_pr3835_imagem3.png)
+
+- Confirmação para excluir o ajuste:
+
+  ![image](imagens/cloud_pr3835_imagem4.png)
+
+- Ficha depois de excluir o ajuste:
+
+  ![image](imagens/cloud_pr3835_imagem5.png)
 
 ## Módulo de adiantamento salarial ✨
 
