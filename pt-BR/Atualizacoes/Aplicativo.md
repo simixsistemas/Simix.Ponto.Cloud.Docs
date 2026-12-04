@@ -1,3 +1,16 @@
+# 02/12/2026
+
+Versão **4.0.07** do aplicativo (Android, iOS e Windows).
+
+## Resumo
+
+- 🔗 O link do app abre a entrada com a empresa e o usuário preenchidos
+
+## Novidades
+
+- O link que o RH manda (botão "Abrir no app" da página do sistema) abre o aplicativo direto na tela de entrada, com a identificação da empresa e o usuário já preenchidos: o colaborador só digita a senha.
+- Funciona com o aplicativo fechado ou já aberto, no Android e no iPhone. Se o usuário já está no aparelho, o aplicativo avisa e mostra a lista de usuários, sem duplicar.
+
 # 19/11/2026
 
 Versão **4.0.06** do aplicativo (Android, iOS e Windows).
