@@ -20,7 +20,7 @@ Estas regras valem para todos, sem cadastro. Uma regra da convenção ou da empr
 | **Jornada semanal** | Horas da semana acima do limite: **44h** até 15/12/2026, **42h** nas semanas que começam a partir de 16/12/2026 e **40h** a partir de 16/12/2027 | Bloqueia | CF, art. 7º, XIII; EC 141/2026, art. 6º |
 | **Aprendiz** | Aprendiz acima do contrato na semana (sem extra nem compensação) | Bloqueia | CLT, art. 432 |
 | **Horas acima do contrato** | Semana acima do contrato da pessoa, dentro do limite da lei: vira hora extra ou banco | Atenção | CLT, art. 59 |
-| **Folgas da semana** | Menos de **1 folga** por semana até 15/12/2026 e menos de **2** a partir de 16/12/2026 | Bloqueia | CLT, art. 67; EC 141/2026, art. 7º, XV |
+| **Folgas da semana** | Menos de **1 folga** por semana até 15/12/2026 e menos de **2** a partir de 16/12/2026. O feriado de folga fora do domingo não conta: é repouso à parte | Bloqueia | CLT, art. 67; EC 141/2026, art. 7º, XV; Lei 605/1949 |
 | **Regime compensatório** | Com a média de folgas no mês (só por convenção): semana sem nenhuma folga, ou o mês abaixo da média de 2 por semana | Bloqueia | EC 141/2026, art. 7º, § 2º |
 | **7º dia seguido** | Sete dias seguidos de trabalho (o máximo é 6; o repouso depois do 7º dia é pago em dobro) | Bloqueia | TST, Tema 265 (OJ 410 da SDI-1) |
 | **Descanso entre jornadas** | Menos de **11h** entre a saída de um dia e a entrada do seguinte | Bloqueia | CLT, art. 66 |
@@ -37,6 +37,8 @@ Estas regras valem para todos, sem cadastro. Uma regra da convenção ou da empr
 
 **Histórico antes do plano:** para contar domingos e dias seguidos, a conferência olha também as 3 semanas anteriores ao primeiro dia do plano.
 
+**Semana que começa antes do plano:** os dias dela que ficam antes do plano vêm do planejamento anterior ou, sem ele, do cartão, e este plano não os muda. Se esses dias não têm folga, as folgas da semana só cabem nos dias que sobram no plano. Exemplo: o plano de janeiro de 2027 começa na sexta 01/01 (feriado, que não conta); com 28 a 31/12 trabalhados no cartão, as 2 folgas da semana caem no sábado 02 e no domingo 03, e ninguém consegue trabalhar no sábado. A pendência e o aviso da sugestão dizem quais dias ficam antes do plano. Para resolver, dê folga entre 28 e 31/12 no planejamento de dezembro; se não houver, crie um com o mesmo recorte e use a sugestão só na semana de 28/12 (ela põe ali a parte das folgas que cabe nesses dias).
+
 ## As regras que você cadastra
 
 Cadastradas em [Regras e coberturas](Regras-e-coberturas.md). A gravidade segue a **rigidez** da regra: obrigatória bloqueia, preferência pede atenção.
@@ -45,7 +47,11 @@ Cadastradas em [Regras e coberturas](Regras-e-coberturas.md). A gravidade segue 
 |---|---|---|
 | **Jornada diária** | Dia acima do máximo da regra, com a gravidade da regra; acima de 10h bloqueia sempre, salvo regra de convenção com máximo maior | Acima de 8h só por convenção; no feriado vence a regra marcada para feriado; aprendiz só aceita regra da própria pessoa |
 | **Jornada semanal** | Semana acima do máximo da regra | Até 44h |
-| **Folgas** | Semana com menos folgas do que a regra pede; folgas não seguidas, quando a regra pede seguidas | A média no mês só por convenção |
+| **Folgas** | Semana com menos folgas do que a regra pede; folgas não seguidas, quando a regra pede seguidas; folga num dia sem folga | A média no mês só por convenção; as seguidas não valem na semana da folga alternada |
+| **Não folgar** | Folga num dia marcado da regra | Feriado, afastamento e quem não trabalha no dia pelo horário ficam de fora; o sábado compensado da 5x2 conta como dia de trabalho |
+| **Folga alternada** | Dia fora do ciclo na semana em que a pessoa está: folga num dia de trabalho ou trabalho num dia de folga | A semana de cada pessoa é a que mais se encaixa nos dias do plano; feriado fora do domingo e afastamento não contam |
+| **Folga por domingos trabalhados** | Lembrete no domingo em que a pessoa completa os domingos da regra, com as folgas a mais e o prazo | Sempre atenção: a folga pode vir em outro plano |
+| **Folguista** | Folguista trabalhando sem nenhum titular de folga no dia | Regra de uma pessoa |
 | **Domingo de folga** | Domingos seguidos trabalhados além do que a regra permite | No comércio, no máximo a cada 3 semanas; para mulheres vale a escala quinzenal da lei |
 | **Feriado** | Trabalho em feriado: com a regra, vira atenção com o prazo da folga | Sem regra, a lei bloqueia |
 | **Intervalo** | Intervalo menor que o mínimo ou maior que o máximo da regra | Menos de 1h só por convenção; mais de 2h só por acordo escrito ou convenção |
