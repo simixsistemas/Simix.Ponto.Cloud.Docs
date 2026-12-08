@@ -1,3 +1,145 @@
+# 02/12/2026
+
+- **Nova instalação** numa tela só (identificação, nome, CNPJ, ramo, plano e contabilidade, com o Criar agora); as configurações de extras, DSR e folha ficam para o questionário. Observações em várias linhas já na criação e na migração, e **Enviar acessos** direto pelo cadastro da implantação.
+- **Enviar notificações**: a coluna **Visualizaram** com os risquinhos, a lista de quem recebeu e quando viu, **Reenviar para quem não viu** e **Abrir de novo a cada intervalo**.
+- **Feedbacks**: a coluna **Aviso** mostra se o cliente viu o último retorno, e a aba Avisos lista cada aviso mandado e quando cada usuário viu.
+- **Início do admin**: o card de implantações com os questionários por situação, e as tarefas com erro e os erros gerais abrindo o registro completo. Erro no SQL digitado na tela de SQL não entra mais nos erros gerais.
+- **Mapa de clientes** no endereço de cada cliente e estabelecimento (GPS, endereço ou cidade), com os clientes do mesmo lugar agrupados em volta do ponto.
+- **Arquivos e textos de exemplo** no admin (Exemplos): cadastro dos arquivos, com quem vê cada um, envio de arquivos próprios, prévia sem baixar, os textos editáveis e a guia Bancos com os clientes de demonstração. Página pública **/exemplos**, sem login.
+- Atalho para a troca do dia de início ao lado do campo, nas Configurações, para o suporte Símix.
+- Logs gerais só no host e com login; implantação concluída não aparece mais em "Tarefas com erro".
+- Implantação: a conexão de migração fica só para criar e carregar o banco, e o cliente usa a conexão do ambiente; a atualização dos bancos ignora cliente sem banco; a migração não falha com regra de inconsistência já cadastrada.
+- O ambiente de demonstração das escalas foi refeito do zero, com as convenções, as coberturas pelo histórico e a passagem para a 5x2.
+- O card do Símix Suporte nos downloads baixa a versão oficial; a beta fica no menu do card.
+
+- Nova instalação numa tela só:
+
+  ![image](imagens/cloud_pr3750_imagem1.jpg)
+
+- Card do Símix Suporte nos downloads:
+
+  ![image](imagens/cloud_pr3750_imagem4.jpg)
+
+- Observações no cadastro da implantação:
+
+  ![image](imagens/cloud_pr3813_imagem1.png)
+
+- Observações na nova instalação:
+
+  ![image](imagens/cloud_pr3813_imagem2.png)
+
+- Observações na migração:
+
+  ![image](imagens/cloud_pr3813_imagem3.png)
+
+- Dica da coluna Obs na lista:
+
+  ![image](imagens/cloud_pr3813_imagem4.png)
+
+- Enviar acessos pela implantação:
+
+  ![image](imagens/cloud_pr3813_imagem5.png)
+
+- Acompanhamento da criação do banco:
+
+  ![image](imagens/cloud_pr3813_imagem6.png)
+
+- Migração com erro:
+
+  ![image](imagens/cloud_pr3813_imagem7.png)
+
+- Abrir de novo a cada intervalo:
+
+  ![image](imagens/cloud_pr3810_imagem1.png)
+
+- A janela da notificação no cliente:
+
+  ![image](imagens/cloud_pr3810_imagem2.png)
+
+- Histórico com a coluna Visualizaram:
+
+  ![image](imagens/cloud_pr3810_imagem3.png)
+
+- Quem recebeu e quem viu:
+
+  ![image](imagens/cloud_pr3810_imagem4.png)
+
+- Coluna Aviso no painel de feedbacks:
+
+  ![image](imagens/cloud_pr3837_imagem1.png)
+
+- Aba Avisos com quem viu:
+
+  ![image](imagens/cloud_pr3837_imagem2.png)
+
+- O aviso do feedback no cliente:
+
+  ![image](imagens/cloud_pr3837_imagem3.png)
+
+- Início do admin:
+
+  ![image](imagens/cloud_pr3851_imagem1.jpg)
+
+- Implantações pelos questionários:
+
+  ![image](imagens/cloud_pr3851_imagem2.png)
+
+- Erro geral aberto direto:
+
+  ![image](imagens/cloud_pr3851_imagem3.jpg)
+
+- Tarefa com erro aberta direto:
+
+  ![image](imagens/cloud_pr3851_imagem4.jpg)
+
+- Mapa por estabelecimento, cada um no seu endereço:
+
+  ![image](imagens/cloud_pr3797_imagem6.png)
+
+- Mapa aproximado, com cada estabelecimento no bairro:
+
+  ![image](imagens/cloud_pr3797_imagem7.png)
+
+- Endereço no painel do cliente:
+
+  ![image](imagens/cloud_pr3797_imagem8.png)
+
+- Cadastro dos arquivos de exemplo no admin:
+
+  ![image](imagens/cloud_pr3821_imagem4.png)
+
+- Arquivos de um exemplo:
+
+  ![image](imagens/cloud_pr3821_imagem5.png)
+
+- Painel dos arquivos de exemplo:
+
+  ![image](imagens/cloud_pr3821_imagem6.png)
+
+- Espelho de outro sistema e folha manuscrita, só para o suporte:
+
+  ![image](imagens/cloud_pr3821_imagem7.png)
+
+- Folha de ponto manuscrita do kit:
+
+  ![image](imagens/cloud_pr3821_imagem8.jpg)
+
+- Atalho do dia de início nas Configurações:
+
+  ![image](imagens/cloud_pr3802_imagem1.jpg)
+
+- Tela aberta pelo atalho:
+
+  ![image](imagens/cloud_pr3802_imagem2.jpg)
+
+- Logs gerais recusados dentro de um cliente:
+
+  ![image](imagens/cloud_pr3785_imagem1.jpg)
+
+- Logs gerais no host:
+
+  ![image](imagens/cloud_pr3785_imagem2.jpg)
+
 # 27/11/2026
 
 - **Trilhas**: o resumo das trilhas do catálogo por cliente, os modelos prontos no catálogo da Símix e as conquistas da Símix no admin.

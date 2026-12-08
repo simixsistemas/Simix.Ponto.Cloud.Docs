@@ -11,12 +11,12 @@ As regras de escrita são as da skill **formatar-novidades** (`.claude/skills/fo
 
 ## Onde cada coisa vai (`pt-BR/Atualizacoes/`)
 
-- **Novidades.md**: um bloco por leva, `# dd/MM/aaaa` (data de hoje) no topo do arquivo, o mais novo primeiro. Os blocos anteriores não são tocados.
+- **Novidades.md**: um bloco por leva, `# dd/MM/aaaa` (data de hoje) no topo do arquivo, o mais novo primeiro. Os blocos anteriores não são reescritos. O Novidades guarda só as **3 datas mais recentes**: ao pôr o bloco novo, o mais antigo vai para o arquivo do mês dele com `node .claude/skills/atualizar-novidades/scripts/arquivar.js pt-BR/Atualizacoes 3`.
 - **Beta.md**: seções `## Recurso ✨`, sem data, com os recursos que ainda não foram anunciados aos clientes. Melhoria de um recurso que está lá entra na seção dele.
 - **Aplicativo.md**: um bloco por versão do app (`# dd/MM/aaaa` e a linha `Versão **x.y.zz** do aplicativo (Android, iOS e Windows).`). No Novidades, a seção `## Aplicativo 📱` resume a versão em uma linha e linka `[Novidades do aplicativo](Aplicativo.md)`.
 - **Agente.md** (Simix.Agente.Cloud, o Símix Agente instalado no computador do cliente) e **App-Suporte.md** (Simix.Ponto.Suporte, o app de suporte da equipe Símix): um bloco por versão publicada, `# dd/MM/aaaa` com a data do commit "Release vX.Y.Z" e a linha `Versão **X.Y.Z** do Símix Agente (Windows).` (ou `do Símix Ponto Suporte`). Os dois publicam pela `dev` (Velopack), não pelo `main`: o `listar` mostra a última versão de cada um, e na coluna `em_main` deles `sim` quer dizer que o PR já saiu numa versão. PR ainda sem versão fica de fora até a próxima. O Agente.md está no menu, em Atualizações; o App-Suporte.md, como o Beta.md, não.
 - **Suporte-interno.md**: o que é só da equipe Símix (painel admin, suporte, implantação, migração, ferramentas internas). Um bloco por leva, com a mesma data `# dd/MM/aaaa` do bloco do Novidades, no topo do arquivo; dentro, uma linha por item e os prints logo abaixo. O Novidades não tem mais a seção "Para a equipe Símix". Como o Beta.md, a página não entra no menu (`docs-nav.json`).
-- O arquivo mensal `AAAA/AAAA-MM.md` não é deste fluxo (ver formatar-novidades).
+- **AAAA/AAAA-MM.md**: os blocos que saem do Novidades, do mais novo para o mais antigo. O `arquivar.js` move o bloco, ajusta os caminhos (`../imagens/`, `../Aplicativo.md`) e cria o mês novo; o mês novo entra no `docs-nav.json`, em Atualizações › ano, no topo. A revisão do texto do mês continua com a formatar-novidades.
 
 ## Passo a passo
 

@@ -225,6 +225,18 @@
           "text": "2026",
           "items": [
             {
+              "text": "Novembro",
+              "path": "Atualizacoes/2026/2026-11.md"
+            },
+            {
+              "text": "Outubro",
+              "path": "Atualizacoes/2026/2026-10.md"
+            },
+            {
+              "text": "Setembro",
+              "path": "Atualizacoes/2026/2026-09.md"
+            },
+            {
               "text": "Agosto",
               "path": "Atualizacoes/2026/2026-08.md"
             },
