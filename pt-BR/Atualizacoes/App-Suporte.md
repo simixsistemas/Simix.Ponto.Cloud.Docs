@@ -1,0 +1,105 @@
+# 07/12/2026
+
+Versão **1.0.13** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.14. A 1.0.11 (beta 1.0.12), do mesmo dia, trouxe a janela minimizada nos links.
+
+## Resumo
+
+- 🔗 Links `simixponto://` abrem o app sem tirar o foco da página
+- ⏱️ O link de download entrega a versão nova em até 10 minutos
+
+## Novidades
+
+- Aberto por um link `simixponto://`, o Suporte nasce **minimizado** e não tira o foco da página onde o link foi clicado; com o app já aberto, o link também não traz a janela à frente. A janela só aparece quando há algo para ver: os diálogos de criar atalho e de comparar o cálculo, ou um aviso de erro. Abrir o app de novo, sem link, traz a janela à frente como antes.
+- O link de download do Suporte passa a entregar a versão nova em até 10 minutos depois de cada publicação (antes, o instalador antigo continuava saindo por horas).
+
+# 06/12/2026
+
+Versão **1.0.9** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.10. A 1.0.7 (beta 1.0.8), do mesmo dia, trouxe as mesmas mudanças sem a atualização por diferença.
+
+## Resumo
+
+- ⚡ App mais leve e mais rápido para abrir
+- 📥 Progresso do download no Atualizar e reiniciar
+
+## Novidades
+
+- App atualizado para o .NET 11 e pré-compilado: o pacote caiu de cerca de 217 MB para 103 MB e a abertura a frio, de 3,8 s para 0,8 s.
+- **Atualizar e reiniciar** mostra a barra de progresso ("Baixando… N%") e o botão fica desabilitado durante o download. Antes de reiniciar aparece "Instalando a versão X. O app volta sozinho em alguns segundos."; sem nada para baixar, "Nada a atualizar". Antes, nada aparecia durante o download, e um segundo clique dava erro.
+- A troca de canal feita durante o download vale quando o app reiniciar.
+
+# 03/12/2026
+
+Versão **1.0.5** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.6. As versões 1.0.2 e 1.0.3, do mesmo dia, trouxeram a comparação da folha e o visual novo da janela.
+
+## Resumo
+
+- 📊 Comparar a folha do PcPonto com a do Símix Ponto
+- 🧩 PcPonto.Cmd no pacote, Copiar comando e Abrir pasta de instalação
+- 🪟 Janela com fundo Mica e centralizada
+
+## Comparar a folha ✨
+
+- Novo botão **Comparar a folha com o Símix Ponto…** na página PcPonto: com o mês e a chave de API (a do admin ou a da empresa), exporta a folha nos dois sistemas, compara e abre o relatório das diferenças.
+- O relatório, em HTML e CSV, mostra o estabelecimento, o colaborador, o evento e o valor de cada lado (amarelo: valor diferente; azul: só no PcPonto; vermelho: só no Símix Ponto), com filtro. Evento fora do layout ganha nome e origem (script de cálculo, cadastro com código da folha ou item inativo do layout), e o fim do relatório explica como o script de cálculo gera os eventos.
+- Compara só o `.txt` que a folha importa e ignora a ordem das linhas; linha a mais conta como diferença. A janela também abre o resultado no WinMerge e a pasta.
+- Pela linha de comando, `simixponto-cmd comparar-folha` compara um banco, vários bancos de uma vez (CSV) ou refaz uma comparação já gravada.
+- O PcPonto gera a folha banco por banco sem abrir o sistema, sem janela e sem e-mail, rodando o script de cálculo do banco, para os eventos criados pelo script também entrarem na comparação.
+- Os arquivos separados por estabelecimento voltam a parear quando o nome do arquivo do Símix Ponto traz um trecho que parece período.
+
+## Outras melhorias
+
+- O **PcPonto.Cmd** vai junto no pacote e é o preferido: o instalado nos clientes era antigo e não tinha os comandos de cálculo, exportação e folha.
+- **Copiar comando** ao lado do Calcular, na página PcPonto, copia a mesma chamada do botão como linha de PowerShell.
+- **Abrir pasta de instalação** em Configurações → Sobre.
+- Janela com fundo **Mica** (Windows 11), o conteúdo na barra de título e a janela centralizada na tela.
+
+# 27/11/2026
+
+Versão **1.0.0** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.1.
+
+## Resumo
+
+- 🧾 Gerar a exportação para a folha do PcPonto pela linha de comando
+
+## Novidades
+
+- Novo comando `folha` no PcPonto.Cmd: gera os arquivos de exportação para a folha banco por banco, sem abrir o PcPonto, sem janela e sem e-mail. Sem banco informado, percorre todos os bancos do servidor.
+- Em cada banco, roda o script "Exportar para folha" quando existe; senão, exporta todos os layouts ativos (ou só o informado).
+
+# 18/11/2026
+
+Versão **0.0.7** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 0.0.8.
+
+## Resumo
+
+- 📦 Migrar o PcPonto pelo backup gerado e enviado pelo próprio app
+- ⚖️ Comparar o cálculo do PcPonto com o do Símix Ponto
+
+## Migrar o PcPonto pelo backup ✨
+
+- Botão na página **PcPonto**: o app gera o backup do banco pelo SQL Server (com compressão quando a edição permite), envia direto ao armazenamento do Símix Ponto em blocos, com progresso e nova tentativa, e inicia a migração.
+- Antes de gerar o backup, o app confere no Símix Ponto o nome do cliente, o plano e o período, e recebe um endereço de envio válido por 24 horas. Nome já usado aparece antes das horas de envio, não depois.
+- Depois do envio, oferece deixar o PcPonto **somente consulta**, guardando as permissões de antes.
+
+## Comparar o cálculo ✨
+
+- Janela de comparação, aberta pelo botão na página PcPonto ou por link: calcula o mesmo período no PcPonto e no Símix Ponto, mostra o resumo e abre as diferenças no WinMerge, que já vem no pacote.
+- Cancelar no meio não deixa cálculo pendente no Símix Ponto.
+
+# 01/10/2026
+
+Versão **0.0.6** do Símix Ponto Suporte (Windows), a primeira oficial. As versões 0.0.2 a 0.0.5 saíram no canal beta.
+
+## Resumo
+
+- 🧰 App de suporte do Símix Ponto para Windows, com instalador e atualização automática
+- 📤 Enviar registros do PcPonto ao Símix Ponto
+- 🔗 Links que abrem o PcPonto na tela certa e gravação de tela
+
+## Novidades
+
+- App para Windows com instalador e atualização automática pelos canais **beta** e **oficial**, e linha de comando para as mesmas operações.
+- **Enviar registros do PcPonto**: na Inicial (com o PcPonto instalado) e na página PcPonto, escolhe o período e os tipos de dispositivo (PcPontoWeb, Manutenção, Coletor, Outras), analisa e envia, com o resumo do que o Símix Ponto importou. Os registros que já estão lá ficam de fora, e a barra mostra o andamento até o Símix Ponto terminar de processar.
+- Links do Símix Ponto que abrem o PcPonto instalado direto na Manutenção do cartão.
+- **Gravação de tela** pedida pelo Símix Ponto, com moldura, pausa, cronômetro, áudio do microfone e do sistema e envio do vídeo ao Símix Ponto.
+- O login segue o canal escolhido (beta ou oficial), e dá para cancelar enquanto espera o navegador.

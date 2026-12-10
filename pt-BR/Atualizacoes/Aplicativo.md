@@ -1,3 +1,99 @@
+# 08/12/2026
+
+Versão **4.1.04** do aplicativo (Android, iOS e Windows).
+
+## Resumo
+
+- 📝 Justificar as extras pelo painel do aplicativo
+- ⚡ App do Android menor e mais rápido para abrir
+- 🍎 Ajustes no iPhone
+
+## Justificar extras pelo painel ✨
+
+- No painel do aplicativo, o dia com extras que o quadro de horário pede para justificar e que ninguém justificou (marcação no REP ou registro que não perguntou) entra como pendência, com o aviso "Extras sem justificativa" e o botão **Justificar extras**. O colaborador escolhe a justificativa e pode escrever uma observação; ela vai na hora para o RH, como a do registro.
+- O dia já justificado mostra a justificativa (ex.: "Extras justificadas: Fechamento").
+
+- Painel do aplicativo com o dia justificado:
+
+  ![image](imagens/app_pr524_imagem1.png)
+
+## Melhorias
+
+- Aplicativo atualizado para o .NET 11. O Android passa a exigir a versão 7.0 ou mais nova.
+- App do Android bem menor e mais rápido para abrir: o pacote caiu de 168 MB para 71 MB e a abertura, de cerca de 4,3 s para 1,1 s. A versão do Windows também abre mais rápido.
+- A barra do topo do Android segue o azul do aplicativo (aparecia roxa).
+- Na Biometria Facial sem nenhum usuário no aparelho, a tela avisa que é preciso adicionar ou selecionar um usuário, em vez de dar erro depois da foto.
+- Arquivo exportado em Configurações → Dados → Exportar com acentos legíveis.
+
+- Barra do topo antes:
+
+  ![image](imagens/app_pr525_imagem1.png)
+
+- Barra do topo agora:
+
+  ![image](imagens/app_pr525_imagem2.png)
+
+- Aviso de nenhum usuário ativo na Biometria Facial:
+
+  ![image](imagens/app_pr525_imagem3.png)
+
+- Comprovante da marcação de Entrada:
+
+  ![image](imagens/app_pr526_imagem1.png)
+
+- Consulta com a marcação pendente de envio:
+
+  ![image](imagens/app_pr526_imagem2.png)
+
+## iPhone
+
+- Preparado para o iOS 27, e o link de convite continua abrindo a tela de entrada preenchida.
+- O quadro "Registros de hoje" e a lista de espelhos do Painel voltaram ao tamanho normal.
+- O iPhone não mostra mais o aviso de que o Símix Ponto falhou ao fechar o aplicativo pelo seletor de apps.
+
+- Quadro expandido no iPhone, antes da correção:
+
+  ![image](imagens/app_pr534_imagem1.png)
+
+# 02/12/2026
+
+Versão **4.0.07** do aplicativo (Android, iOS e Windows).
+
+## Resumo
+
+- 🔗 O link do app abre a entrada com a empresa e o usuário preenchidos
+
+## Novidades
+
+- O link que o RH manda (botão "Abrir no app" da página do sistema) abre o aplicativo direto na tela de entrada, com a identificação da empresa e o usuário já preenchidos: o colaborador só digita a senha.
+- Funciona com o aplicativo fechado ou já aberto, no Android e no iPhone. Se o usuário já está no aparelho, o aplicativo avisa e mostra a lista de usuários, sem duplicar.
+
+# 19/11/2026
+
+Versão **4.0.06** do aplicativo (Android, iOS e Windows).
+
+## Resumo
+
+- 📝 Justificativa de extras antes de registrar
+- 📎 Atestado pela câmera, pela galeria ou por arquivo
+- 📶 App do Android também em aparelhos sem Wi-Fi
+
+## Justificativa de extras no registro ✨
+
+- Antes da foto, quando a marcação deixa o dia com horas extras acima do mínimo configurado no quadro de horário, o aplicativo pede a justificativa e uma observação.
+- Funciona sem internet: a regra e os motivos vêm na sincronização, e as extras são estimadas pelas marcações do dia e pelo horário previsto. Vale também para o modo quiosque.
+- Justificativa obrigatória não deixa registrar sem o motivo; opcional permite registrar sem justificar. A justificativa aparece na prévia do comprovante e segue com o registro.
+
+- O aplicativo pedindo a justificativa antes da foto:
+
+  ![image](imagens/app_pr514_imagem1.png)
+
+## Outras melhorias e correções
+
+- **Atestado no afastamento**: o colaborador escolhe entre tirar uma foto (câmera traseira, reduzida antes do envio), escolher da galeria ou escolher um arquivo (PDF ou imagem). O atestado enviado junto com a solicitação aparece nas Pendências de afastamento.
+- O app do Android deixa de exigir Wi-Fi no aparelho: celulares e tablets sem Wi-Fi já conseguem instalar. Nos aparelhos sem Wi-Fi, o registro mostra o tipo de conexão (dados móveis ou cabo).
+- No login de um colaborador do PcPonto, o aplicativo já guarda a empresa e o estabelecimento dele, sem esperar a sincronização seguinte.
+
 # 04/11/2026
 
 Versão **4.0.04** do aplicativo (Android, iOS e Windows).
