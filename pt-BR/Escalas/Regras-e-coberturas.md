@@ -64,7 +64,10 @@ Cada regra tem um **tipo**, os **parâmetros** do tipo, a **rigidez** e a **orig
 |---|---|---|
 | **Jornada diária** | Limite de horas por dia, em todos ou em alguns dias. Acima de 8h, só com convenção ou acordo coletivo | Máximo (1h a 12h), dias da semana, se vale nos feriados |
 | **Jornada semanal** | Limite de horas por semana menor que o da lei | Máximo (até 44h) |
-| **Folgas** | Folgas por semana acima da lei, seguidas ou não, ou a média de 2 por semana no mês do regime compensatório (só por convenção) | 1 a 3 por semana, seguidas, média no mês |
+| **Folgas** | Folgas por semana acima da lei, seguidas ou não, ou a média de 2 por semana no mês do regime compensatório (só por convenção), e os dias de movimento em que ninguém folga (o sábado do supermercado) | 1 a 3 por semana, seguidas, média no mês, dias sem folga |
+| **Não folgar** | Ninguém do recorte folga nos dias marcados, como o sábado no açougue. Feriado, afastamento e quem não trabalha no dia pelo horário ficam de fora; o sábado compensado da 5x2 (marcado para trabalhar no horário, sem turnos e sem ser DSR) conta como dia de trabalho | Dias da semana |
+| **Folga alternada** | A folga anda num ciclo de semanas: cada pessoa fica numa semana do ciclo, escolhida pela sugestão da escala, e continua dela no mês seguinte. Veja [Folga alternada](#folga-alternada) | Semanas do ciclo, com os dias de folga de cada uma |
+| **Folga por domingos trabalhados** | Folga a mais para quem trabalhar um mínimo de domingos num período (benefício da convenção): a escala avisa no domingo em que a pessoa completa o mínimo | Domingos trabalhados (mínimo), folgas a mais, período dos domingos, prazo da folga |
 | **Domingo de folga** | Domingo de folga a cada tantas semanas (no comércio, no máximo a cada 3) | A cada N semanas, fora do comércio |
 | **Feriado** | Se a convenção permite trabalhar no feriado e em quantos dias vem a folga compensatória | Permitido, prazo da folga (1 a 60 dias) |
 | **Intervalo** | Intervalo mínimo e máximo das jornadas acima de 6h | Mínimo (abaixo de 1h só por convenção), máximo (acima de 2h só por acordo escrito ou convenção) |
@@ -72,6 +75,22 @@ Cada regra tem um **tipo**, os **parâmetros** do tipo, a **rigidez** e a **orig
 | **Disponibilidade** *(da pessoa)* | Dias e horários em que a pessoa pode trabalhar (estudo, outro emprego) | Dias, entrada a partir de, saída até, indisponível |
 | **Turno fixo** *(da pessoa)* | A pessoa sempre no mesmo turno de referência | Turno |
 | **Limite de turno** | Máximo de vezes por semana num turno, ou com saída depois de um horário | Turno **ou** saída depois das, máximo por semana (0 a 7) |
+| **Folguista** *(da pessoa)* | A pessoa só trabalha no dia em que algum dos titulares que ela cobre não trabalha (folga, férias, afastamento) | Titulares |
+
+### Folga alternada
+
+Para a folga que muda de dia a cada semana, como no caixa: na semana em que a pessoa trabalha o domingo, ela folga na segunda e na terça; nas semanas seguintes, folga no domingo e num dia que anda pela semana. Cada linha do editor é uma semana do ciclo, de segunda a domingo, com os dias de folga dela.
+
+![Editor da regra Folga alternada com o ciclo de 4 semanas](img/regra-folga-alternada.png)
+
+- O ciclo já vem preenchido: **seg e ter** (na semana do domingo trabalhado), **ter e dom**, **qua e dom** e **qui e dom**. São 2 folgas por semana, nenhuma no sábado e um domingo trabalhado a cada 4. Dá para trocar os dias e ter de 1 a 8 semanas no ciclo.
+- A **sugestão da escala** escolhe em que semana do ciclo cada pessoa fica, para cobrir a loja: com 4 semanas, a equipe se divide em 4 grupos e cada domingo fica com um quarto dela. No mês seguinte, cada um continua da semana em que estava.
+- A grade aponta o dia que sai do ciclo, por exemplo "Folga em sex 08/01: a semana 2 de 4 da folga alternada tem folga em ter e dom". Feriado fora do domingo e afastamento não contam.
+- Na semana em que a folga alternada vale, a regra de **Folgas** não cobra folgas seguidas: quem diz os dias é o ciclo.
+- A lei continua valendo por cima: no máximo 6 dias seguidos e, a partir de 21/12/2026, 2 folgas por semana. Um ciclo com seg e ter numa semana e qua e dom na seguinte deixa 7 dias seguidos (de quarta a terça), e a grade acusa.
+- Confira a cobertura do domingo: se ela pede quase a equipe toda, um ciclo com um domingo trabalhado a cada 4 não chega lá.
+
+![Grade de janeiro com cada colaborador numa semana do ciclo da folga alternada](img/grade-folga-alternada.png)
 
 ### Vale para
 
@@ -87,6 +106,8 @@ Na parte **Vale para** do editor ficam a vigência da regra (**De** e **Até**),
 | Ninguém fecha a loja mais de 3 vezes na semana | **Limite de turno**: saídas depois das 20:00, máximo 3, preferência |
 | A operadora que estuda de manhã só entra a partir das 13h | **Disponibilidade** da pessoa: seg a sex, entrada a partir das 13:00 |
 | A fiscal da abertura fica sempre na abertura | **Turno fixo** da pessoa: Abertura |
+| No sábado ninguém do açougue folga | **Não folgar**: sábado, com o setor Açougue em Vale para |
+| A folga do caixa anda pela semana e o domingo trabalhado folga seg e ter | **Folga alternada** com o setor do caixa em Vale para (o ciclo já vem assim) |
 
 ## Coberturas
 
