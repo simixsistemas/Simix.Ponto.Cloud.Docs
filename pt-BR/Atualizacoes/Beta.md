@@ -347,6 +347,7 @@ Primeira entrega do módulo de férias: saldo por período aquisitivo calculado 
 - **Pedido de férias pelo colaborador**: no portal (item Férias), o colaborador escolhe o período, o início, os dias, a venda e o adiantamento do 13º, já vendo as regras de antecedência e as datas que não podem iniciar. O pedido vai para a guia **Férias** das Pendências e segue a aprovação da empresa (simples, dupla com gestor e RH, ou automática); aprovado, as férias são programadas e vão para o espelho. O colaborador acompanha e pode cancelar enquanto não for aprovado, e os avisos chegam ao gestor e ao colaborador.
 - O **Calendário** mostra as férias programadas, com chip para filtrar. Novo evento de alerta "Programada, remarcada ou cancelada", e a rotina Férias oferece os eventos do pedido.
 - O **"Tirar até"** mostra a data real: o último dia para começar as férias e ainda terminar dentro do período concessivo. A contagem, os cards Vencidas e A vencer e os alertas contam por ela, e o ajuste manual na ficha passou a se chamar "Alterar fim do concessivo". Ajuste de saldo lançado errado pode ser excluído na ficha.
+- **Início das férias (data-base)** no cadastro do colaborador (guia Principal, em Contrato de trabalho), para o estagiário efetivado no mesmo cadastro: a admissão continua a do estágio e os períodos aquisitivos contam da data informada. Vazio, as férias contam da admissão. Ao salvar, as férias são recalculadas na hora; período antigo com parcelas ou ajustes fica marcado como divergência para o RH revisar. A ficha de férias mostra a data-base ao lado da admissão, e a importação de colaboradores não apaga a data-base.
 
 > **Atenção (integrações externas):** os totais de dias de férias e de INSS do cálculo deixam de sair zerados para quem tinha afastamentos sem tipo. Exportações de folha e dashboards que usam esses campos podem mudar de valor depois do próximo cálculo.
 
@@ -437,6 +438,22 @@ Primeira entrega do módulo de férias: saldo por período aquisitivo calculado 
 - Ficha depois de excluir o ajuste:
 
   ![image](imagens/cloud_pr3835_imagem5.png)
+
+- Painel de férias antes da data-base, com o período contado do estágio:
+
+  ![image](imagens/cloud_pr3920_imagem1.png)
+
+- Cadastro com a data-base:
+
+  ![image](imagens/cloud_pr3920_imagem2.png)
+
+- Painel de férias com o período a partir da efetivação:
+
+  ![image](imagens/cloud_pr3920_imagem3.png)
+
+- Ficha de férias com a data-base e o período antigo em divergência:
+
+  ![image](imagens/cloud_pr3920_imagem4.png)
 
 ## Módulo de adiantamento salarial ✨
 

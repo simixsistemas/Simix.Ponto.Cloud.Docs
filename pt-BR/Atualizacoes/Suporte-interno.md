@@ -1,3 +1,200 @@
+# 08/12/2026
+
+- **Omie → Licenças**: nova tarefa **Sincronizar sistemas** (todo dia às 5h15 e pelo botão **Sincronizar com o Omie** da tela de Licenças) traz dos contratos do Omie os serviços, a mensalidade, o vencimento, a validade e a situação. O cliente é encontrado pelo CNPJ e a licença guarda o código no Omie. A licença ganhou a guia **Omie** e a lista, a visão **Omie**. Plano, limites e observação continuam sendo do admin.
+- **Movidesk → Implantações**: a mesma tarefa (ou o botão **Buscar no Movidesk**) traz os tickets de implantação pelo CNPJ da empresa. As interações do ticket, públicas e internas, viram comentários da implantação, e o novo campo **Links** recebe o link do ticket e o do pedido no Ploomes.
+- **Trocar nome** no detalhe da implantação, para corrigir o nome de um cliente sem apagar e recriar o banco: muda o endereço, o nome do banco e a conexão, mantendo os dados. Só admin ou Dev com e-mail Símix. A troca fica nos comentários da implantação; avisar o cliente de que favoritos, links e o aplicativo ficam com o endereço antigo.
+- **Nova instalação** com **Criar pelo questionário** (padrão: o cliente informa o nome no endereço do sistema, com sugestão pelo domínio do e-mail da empresa e aviso de nome em uso) ou **Criar manualmente** (cria o banco na hora). Na aprovação, **Criar banco e aprovar** e **Editar respostas**.
+- **Questionário**: a equipe finaliza mesmo sem o cliente ter enviado; botões de acesso rápido na coluna do questionário (copiar link, abrir, enviar por e-mail, visualizar e finalizar). O link aberto por quem está logado mostra só o questionário.
+- **Lista de implantações**: chip **Questionário** com a quantidade aguardando, pesquisa também pelo usuário, **Enviar acessos** na linha da implantação finalizada, Excluir no menu ⋮, coluna Tenant chamada Site e datas abreviadas ("Hoje 14:30").
+- **Enviar notificações**: quem pode enviar notificações e tem e-mail Símix escolhe os usuários dos clientes em qualquer grupo de permissões. Depois de enviar, 10 segundos para **Desfazer**, e **Corrigir** troca o título, o texto e o link de uma notificação já entregue.
+- **Enviar notificações**: o cliente escolhido abre a lista de usuários com as permissões e quem recebe; dá para marcar só alguns. **Modelos de notificação** (só meus ou para todos) com o menu Modelos, Gerenciar modelos e o histórico de quem criou e alterou.
+- **Manutenção**: menu de suporte na barra com **Abrir no PcPonto**, **Comparar com o PcPonto** e **Comandos** (links e linhas de comando do Símix Ponto Suporte para o cartão aberto), pelo Símix Ponto Suporte instalado.
+- **Downloads do PcPonto**: página pública `/downloads/pcponto` com o Símix Suporte, as versões do PcPonto com as notas e os scripts por pasta (primeiro: Lançar segundo DSR na escala 5x2), e `/downloads/pcponto/scripts` só com os scripts. A página de downloads mostra um card com o link.
+- **Packs da loja**: 6 packs de dashboards prontos a partir dos widgets mais usados pelos clientes (RH essencial, Controle do ponto, Supermercado, Indústria, Serviços e Comércio e equipes externas), no canal Beta da loja para conferir antes de publicar.
+- **Migração do PcPonto**: as regras de inconsistência do cliente passam a ser migradas (antes ficavam as regras padrão, todas ativas). O servidor SQL de migração fica pausado fora das migrações e liga sozinho quando precisa, com o aviso na tela de status.
+- Página **Informações** com a seção **Uso desta instância** (telas abertas e conectadas, memória, GC e thread pool); o monitoramento registra as sessões e a memória por servidor.
+- Nos bancos novos, o alerta "Sincronização de coletores" vem desligado.
+
+- Sincronizar com o Omie:
+
+  ![image](imagens/cloud_pr3845_imagem1.png)
+
+- Visão Omie da lista de licenças:
+
+  ![image](imagens/cloud_pr3845_imagem2.png)
+
+- Guia Omie no cadastro da licença:
+
+  ![image](imagens/cloud_pr3845_imagem3.png)
+
+- Buscar no Movidesk:
+
+  ![image](imagens/cloud_pr3845_imagem4.png)
+
+- Links do ticket e do pedido:
+
+  ![image](imagens/cloud_pr3845_imagem5.png)
+
+- Comentários do ticket do Movidesk:
+
+  ![image](imagens/cloud_pr3845_imagem6.png)
+
+- Comentários na implantação ainda sem banco:
+
+  ![image](imagens/cloud_pr3845_imagem7.png)
+
+- Diálogo da troca de nome:
+
+  ![image](imagens/cloud_pr3885_imagem1.jpg)
+
+- A troca registrada nos comentários:
+
+  ![image](imagens/cloud_pr3885_imagem2.jpg)
+
+- Ações à esquerda, abaixo do título:
+
+  ![image](imagens/cloud_pr3885_imagem3.jpg)
+
+- Trocar nome bloqueado para quem não é admin:
+
+  ![image](imagens/cloud_pr3885_imagem4.png)
+
+- Nova instalação com as duas opções:
+
+  ![image](imagens/cloud_pr3885_imagem5.png)
+
+- Criar manualmente:
+
+  ![image](imagens/cloud_pr3885_imagem6.jpg)
+
+- Nome no site no questionário:
+
+  ![image](imagens/cloud_pr3885_imagem7.png)
+
+- Nome em uso:
+
+  ![image](imagens/cloud_pr3885_imagem8.png)
+
+- Sugestão pelo e-mail da empresa:
+
+  ![image](imagens/cloud_pr3885_imagem9.jpg)
+
+- Aprovação com Criar banco e aprovar:
+
+  ![image](imagens/cloud_pr3885_imagem10.jpg)
+
+- Implantação concluída depois da aprovação:
+
+  ![image](imagens/cloud_pr3885_imagem11.jpg)
+
+- Acesso rápido na coluna do questionário:
+
+  ![image](imagens/cloud_pr3899_imagem1.png)
+
+- Visualizar as respostas:
+
+  ![image](imagens/cloud_pr3899_imagem2.png)
+
+- Finalizar sem o envio do cliente:
+
+  ![image](imagens/cloud_pr3899_imagem3.png)
+
+- Lista depois de finalizar:
+
+  ![image](imagens/cloud_pr3899_imagem4.png)
+
+- Link aberto por quem está logado:
+
+  ![image](imagens/cloud_pr3899_imagem5.png)
+
+- Chip Questionário na lista:
+
+  ![image](imagens/cloud_pr3903_imagem1.jpg)
+
+- Chip Questionário ligado:
+
+  ![image](imagens/cloud_pr3903_imagem2.jpg)
+
+- Menu de mais ações:
+
+  ![image](imagens/cloud_pr3903_imagem3.jpg)
+
+- Enviar acessos pela linha:
+
+  ![image](imagens/cloud_pr3903_imagem4.jpg)
+
+- Busca de usuários dos clientes:
+
+  ![image](imagens/cloud_pr3884_imagem1.png)
+
+- Usuário escolhido no envio:
+
+  ![image](imagens/cloud_pr3884_imagem2.png)
+
+- Usuários do cliente com permissões:
+
+  ![image](imagens/cloud_pr3924_imagem1.png)
+
+- Usuários escolhidos e busca com permissões:
+
+  ![image](imagens/cloud_pr3924_imagem2.png)
+
+- Salvar como modelo:
+
+  ![image](imagens/cloud_pr3924_imagem3.png)
+
+- Menu Modelos:
+
+  ![image](imagens/cloud_pr3924_imagem4.png)
+
+- Gerenciar modelos:
+
+  ![image](imagens/cloud_pr3924_imagem5.png)
+
+- Histórico do modelo:
+
+  ![image](imagens/cloud_pr3924_imagem6.png)
+
+- Quem recebeu com permissões:
+
+  ![image](imagens/cloud_pr3924_imagem7.png)
+
+- Menu de suporte na Manutenção:
+
+  ![image](imagens/cloud_pr3905_imagem1.jpg)
+
+- Comandos do suporte:
+
+  ![image](imagens/cloud_pr3905_imagem2.jpg)
+
+- Página de downloads do PcPonto:
+
+  ![image](imagens/cloud_pr3867_imagem1.jpg)
+
+- Card do PcPonto em Downloads:
+
+  ![image](imagens/cloud_pr3867_imagem2.jpg)
+
+- Página completa:
+
+  ![image](imagens/cloud_pr3904_imagem1.jpg)
+
+- Somente scripts:
+
+  ![image](imagens/cloud_pr3904_imagem2.jpg)
+
+- Dashboard de um pack:
+
+  ![image](imagens/cloud_pr3930_imagem1.png)
+
+- Widget Atestados:
+
+  ![image](imagens/cloud_pr3930_imagem2.png)
+
+- Widget Colaboradores por Cargo:
+
+  ![image](imagens/cloud_pr3930_imagem3.png)
+
 # 02/12/2026
 
 - **Nova instalação** numa tela só (identificação, nome, CNPJ, ramo, plano e contabilidade, com o Criar agora); as configurações de extras, DSR e folha ficam para o questionário. Observações em várias linhas já na criação e na migração, e **Enviar acessos** direto pelo cadastro da implantação.
