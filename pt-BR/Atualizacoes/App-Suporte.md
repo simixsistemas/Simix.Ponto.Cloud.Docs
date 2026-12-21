@@ -1,3 +1,19 @@
+# 18/12/2026
+
+Versão **1.0.19** do Símix Ponto Suporte (Windows), por enquanto só no canal beta.
+
+## Resumo
+
+- ↩️ Envio ao PcPonto com Desfazer
+- 📤 Horário do mês dos colaboradores, horários por período e 2º DSR no envio
+
+## Novidades
+
+- O envio do Símix Ponto para o PcPonto grava também a troca de horário dos colaboradores no mês (só nos meses que já existem no PcPonto), os horários por período e o 2º DSR do horário.
+- Cada envio guarda uma cópia do que mudou no PcPonto e pode ser **desfeito**: na própria janela, logo depois de gravar, ou em PcPonto › "Envios do Símix Ponto…". O Desfazer recusa, sem mexer em nada, se alguém alterou a mesma informação no PcPonto depois do envio.
+- Os horários são casados pelo código: o que existe no PcPonto é atualizado, e o que não existe é criado com o mesmo número. Colaborador ou mês que o PcPonto não tem fica de fora, com aviso na prévia.
+- O app não fecha mais ao abrir em Windows que não está em português.
+
 # 16/12/2026
 
 Versão **1.0.17** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.18.

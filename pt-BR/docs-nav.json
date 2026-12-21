@@ -229,6 +229,10 @@
           "text": "2026",
           "items": [
             {
+              "text": "Dezembro",
+              "path": "Atualizacoes/2026/2026-12.md"
+            },
+            {
               "text": "Novembro",
               "path": "Atualizacoes/2026/2026-11.md"
             },

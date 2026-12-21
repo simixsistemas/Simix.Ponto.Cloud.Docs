@@ -1,3 +1,27 @@
+# 21/12/2026
+
+- **Enviar para o PcPonto** (Horários › Ferramentas) leva também o horário do mês dos colaboradores que usam os horários (do mês atual em diante), os horários por período vigentes e o 2º DSR. Sem nenhum horário marcado, envia todos os do filtro da lista, de todas as páginas (acima de 5000, avisa para filtrar).
+- **Migrações com erro**: o botão em lote virou **Continuar com erro (N)** e refaz toda migração em erro que ainda tem o backup; o ▶ da linha e o menu ⋮ continuam uma só, para qualquer tipo de erro. O assistente da implantação com erro mostra a mensagem e as opções, e abrir uma implantação não fica mais carregando.
+- **Questionário de implantação**: nova seção **Exportação para folha** (contabilidade parceira ou outra, com o sistema da folha e o layout anexado); RH virou "RH/DP (quem vai utilizar o Símix Ponto)"; Colaboradores é a 3ª seção, com a planilha modelo; "Cartão ponto" virou **Ciclo do ponto**, com o início e o fim de cada dia; a quantidade de estabelecimentos é informada na Nova instalação. Passam a ser obrigatórios o endereço, os contatos (RH/DP, Financeiro e quem assina), os estabelecimentos e o ciclo do ponto; horas extras, banco de horas e domingos/feriados deixam de ser. A planilha de colaboradores é recusada com CPF inválido ou sem a coluna CPF.
+
+- Ciclo do ponto com o início e o fim de cada dia:
+
+  ![image](imagens/cloud_pr4120_imagem1.jpg)
+
+- Contabilidade "Outra" com o anexo do layout:
+
+  ![image](imagens/cloud_pr4120_imagem2.jpg)
+
+- Planilha recusada por CPF inválido e por falta da coluna CPF:
+
+  ![image](imagens/cloud_pr4120_imagem3.jpg)
+
+  ![image](imagens/cloud_pr4120_imagem4.jpg)
+
+- Horas extras sem campos obrigatórios:
+
+  ![image](imagens/cloud_pr4120_imagem5.jpg)
+
 # 18/12/2026
 
 - **Enviar para o PcPonto**, pelo Símix Ponto Suporte instalado na máquina: Horários › Ferramentas envia os horários marcados (grade da semana e DSR), e a seta do Aprovar das Escalas envia os dias aprovados para o cartão do PcPonto, recalculado em seguida. O Suporte mostra antes o que muda, campo a campo, e só grava com a confirmação; código que no PcPonto já é de outro cadastro vai para o próximo livre. Nova permissão **Enviar para o PcPonto**.
