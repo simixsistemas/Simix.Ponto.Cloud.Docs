@@ -1,3 +1,46 @@
+# 16/12/2026
+
+Versão **1.0.17** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.18.
+
+## Resumo
+
+- ⚖️ Ajustes entre o Símix Ponto e o PcPonto, nos dois sentidos
+
+## Novidades
+
+- **Ajustes entre o Símix Ponto e o PcPonto**: compara o mês dos colaboradores escolhidos (marcações, desconsiderações, horário do dia, afastamento e lotação do mês, sem salário) e mostra cada diferença com o sentido sugerido, que pode ser trocado ou ignorado.
+- Abre pela lista da Manutenção do Símix Ponto (colaboradores marcados ou filtrados) ou pela página PcPonto do Suporte, em "Ajustes com o Símix Ponto…", escolhendo o mês e os colaboradores (todos, códigos, departamento ou setor).
+- Modo em que um lado manda: "PcPonto manda" deixa o Símix Ponto igual ao PcPonto no mês (e o contrário); o que só o outro lado tem é desconsiderado lá, com histórico.
+- No PcPonto, as alterações entram como na Manutenção de lá (marcação na coluna certa, lanche incluído, desconsideração com justificativa, trilha de alterações e cálculo depois); no Símix Ponto, as marcações entram pela importação de registros, sem duplicar. "Calcular no PcPonto" só aparece quando algo vai para o PcPonto.
+- Campo da lotação vazio de um lado não apaga o preenchido do outro; período fechado e código inexistente ficam de fora, com aviso.
+- Link aberto com o Suporte fechado não dá mais "Parâmetro incorreto".
+
+- Diferenças do mês com o sentido de cada uma, antes de gravar:
+
+  ![image](imagens/cloud_pr4053_imagem3.png)
+
+# 14/12/2026
+
+Versão **1.0.15** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.16.
+
+## Resumo
+
+- 📤 Enviar horários e escalas do Símix Ponto para o PcPonto
+- 🔍 Comparação do cálculo confere inconsistências e prêmios
+
+## Novidades
+
+- Os botões **Enviar para o PcPonto** do Símix Ponto (Horários e Escalas) abrem no Suporte a janela de envio. **Analisar** compara com o banco do PcPonto da máquina e mostra o que é novo e o que muda, campo a campo; **Enviar** só libera com a confirmação marcada e grava tudo de uma vez (se algo falha, nada fica gravado).
+- Do horário vai a grade da semana e o DSR. Da escala, o horário de cada dia no cartão, com o registro na trilha de alterações do PcPonto, e os cartões são calculados em seguida.
+- Horário novo vai com as regras do Símix Ponto; layout, escala ou lotação que o PcPonto não tem vão em branco, com aviso. Código que no PcPonto já é de outro cadastro vai para o próximo livre; colaborador que não existe no PcPonto e período bloqueado ficam de fora, com aviso.
+- A **comparação do cálculo** confere também as inconsistências de cada dia e os prêmios do mês: são dois arquivos a mais por mês, abertos lado a lado como os outros, com as linhas em ordem fixa.
+
+- Prêmios e inconsistências, PcPonto × Símix Ponto:
+
+  ![image](imagens/cloud_pr3974_imagem1.png)
+
+  ![image](imagens/cloud_pr3974_imagem2.png)
+
 # 07/12/2026
 
 Versão **1.0.13** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.14. A 1.0.11 (beta 1.0.12), do mesmo dia, trouxe a janela minimizada nos links.

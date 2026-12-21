@@ -1,3 +1,113 @@
+# 18/12/2026
+
+- **Enviar para o PcPonto**, pelo Símix Ponto Suporte instalado na máquina: Horários › Ferramentas envia os horários marcados (grade da semana e DSR), e a seta do Aprovar das Escalas envia os dias aprovados para o cartão do PcPonto, recalculado em seguida. O Suporte mostra antes o que muda, campo a campo, e só grava com a confirmação; código que no PcPonto já é de outro cadastro vai para o próximo livre. Nova permissão **Enviar para o PcPonto**.
+- **Ajustes entre o Símix Ponto e o PcPonto**: na lista da Manutenção (colaboradores marcados, todos da lista ou por filtro) e no cartão, Ferramentas › "Enviar ajustes para o PcPonto". O Suporte compara o mês (marcações, desconsiderações, horário do dia, afastamento e lotação) e grava cada diferença no lado escolhido; o que vem do PcPonto entra como alteração da Manutenção, com histórico e recálculo. Período bloqueado e código que não existe do outro lado ficam de fora, com aviso.
+- **Comparação do cálculo** (PcPonto × Símix Ponto) confere também as inconsistências de cada dia e os prêmios do mês.
+- **Implantações**: tipo de cada uma (Nova ou Migração) com filtros em chips, inclusive questionário aguardando aprovação; no fim da migração, o que precisa de ação (usuários sem senha ou não criados, falhas) aparece no status e no detalhe, com atalhos para o Enviar acessos e o log. Usuário do PcPonto sem senha não aparece mais como erro.
+- **Migrações interrompidas**: as paradas em "Migrando dados" ou em "Criação do banco" viram erro "Migração interrompida"; **Continuar interrompidas (N)** refaz todas a partir do backup, **Continuar migração** refaz uma, e **Excluir sem backup (N)** exclui as que perderam o .bak. O backup baixado de link externo fica no storage até a migração concluir. Os botões aparecem só nos ambientes dev e beta.
+- **Migração do PcPonto**: horista entra como horista no regime do mês, estagiário e intermitente são convertidos, a regra "Acima de 2 feriados consecutivo" exige 2 feriados, a regra de horas do dia avalia as horas trabalhadas e os horários já marcam "Descontar DSR com afastamento no dia do DSR". Clientes já implantados com a regra de horas do dia precisam trocar o campo para "Horas trabalhadas no dia". Bancos já migrados com horários por período sem horário foram corrigidos.
+- **Questionário de implantação**: razão social, CNPJ, nome no site, contato do Financeiro, quem assina, dados do espelho, adicionais de extras, banco de horas e domingos/feriados passam a ser obrigatórios, com os campos que faltam em vermelho.
+- **Pesquisas de satisfação**: público por critérios (tags do cliente, só migrados do PcPonto, mínimo de feedbacks), **Disparar agora** pelo sino com o envio em Notificações, seis modelos prontos, opção de furar o intervalo de 30 dias, pergunta do tipo data, limite de caracteres e destaque das obrigatórias. Remover cliente do público não dá mais erro.
+- **Painel de Clientes**: guias Resumo e Usuários (a lista de usuários só é lida ao abrir a guia), Ramo de atividade e Cidade dentro do filtro e, em telas menores, a lista rola por dentro com os títulos e a coluna do cliente fixos.
+- **Painel admin**: Exemplos › Bancos lista os clientes que começam com `demo-`; Enviar notificações foi para Acompanhamento, com o olho nas ações, o resto no menu ⋮ e Quem visualizou paginado e com filtros.
+- **Uso** (guia Escala 5x2: clientes com planejamento de escala e com horários de 2 DSRs) e **Metas** (implantações concluídas e feedbacks implantados por mês e por usuário), novas telas do admin. O feedback guarda a data de conclusão.
+- **Painel de conversas do assistente**: o atalho para o cliente volta a funcionar e cada conversa mostra de qual tela veio, com filtro.
+- O catálogo do PcPonto em `/downloads/pcponto` é atualizado em até 10 minutos. Os downloads mostram o Windows mínimo do agente e do Símix Suporte.
+
+- Ferramentas da lista da Manutenção e a janela do envio:
+
+  ![image](imagens/cloud_pr4053_imagem1.png)
+
+  ![image](imagens/cloud_pr4053_imagem2.png)
+
+- No Suporte, cada diferença com o sentido sugerido, e o que foi gravado no Símix Ponto:
+
+  ![image](imagens/cloud_pr4053_imagem3.png)
+
+  ![image](imagens/cloud_pr4053_imagem4.png)
+
+- Ferramentas da Manutenção abrindo o menu:
+
+  ![image](imagens/cloud_pr4088_imagem5.png)
+
+- Comparação dos prêmios e das inconsistências:
+
+  ![image](imagens/cloud_pr3974_imagem1.png)
+
+  ![image](imagens/cloud_pr3974_imagem2.png)
+
+- Continuar interrompidas, o menu da implantação, a confirmação e o aviso sem backup:
+
+  ![image](imagens/cloud_pr4043_imagem1.jpg)
+
+  ![image](imagens/cloud_pr4043_imagem2.jpg)
+
+  ![image](imagens/cloud_pr4043_imagem3.jpg)
+
+  ![image](imagens/cloud_pr4043_imagem4.jpg)
+
+- Continuar interrompidas e Excluir sem backup:
+
+  ![image](imagens/cloud_pr4075_imagem1.png)
+
+  ![image](imagens/cloud_pr4075_imagem2.png)
+
+  ![image](imagens/cloud_pr4075_imagem3.png)
+
+  ![image](imagens/cloud_pr4075_imagem4.png)
+
+- Pesquisa nova a partir de um modelo:
+
+  ![image](imagens/cloud_pr3972_imagem1.png)
+
+  ![image](imagens/cloud_pr3972_imagem2.png)
+
+- Público com os critérios novos e o alcance:
+
+  ![image](imagens/cloud_pr3972_imagem3.png)
+
+  ![image](imagens/cloud_pr3972_imagem4.png)
+
+- Pergunta do tipo data e limite de caracteres:
+
+  ![image](imagens/cloud_pr3972_imagem5.png)
+
+  ![image](imagens/cloud_pr3972_imagem6.png)
+
+- Disparar agora e o envio em Notificações:
+
+  ![image](imagens/cloud_pr3972_imagem7.png)
+
+  ![image](imagens/cloud_pr3972_imagem8.png)
+
+- Pergunta obrigatória destacada e "Outro" sem descrição:
+
+  ![image](imagens/cloud_pr3972_imagem9.png)
+
+  ![image](imagens/cloud_pr3972_imagem10.png)
+
+- Remover cliente do público: o erro de antes e a lista certa depois:
+
+  ![image](imagens/cloud_pr3995_imagem1.png)
+
+  ![image](imagens/cloud_pr3995_imagem2.png)
+
+  ![image](imagens/cloud_pr3995_imagem3.png)
+
+- Clientes em tela menor:
+
+  ![image](imagens/cloud_pr4069_imagem1.png)
+
+- Uso e Metas:
+
+  ![image](imagens/cloud_pr4087_imagem1.png)
+
+  ![image](imagens/cloud_pr4087_imagem2.png)
+
+- Painel de conversas do assistente:
+
+  ![image](imagens/cloud_pr3968_imagem8.png)
+
 # 08/12/2026
 
 - **Omie → Licenças**: nova tarefa **Sincronizar sistemas** (todo dia às 5h15 e pelo botão **Sincronizar com o Omie** da tela de Licenças) traz dos contratos do Omie os serviços, a mensalidade, o vencimento, a validade e a situação. O cliente é encontrado pelo CNPJ e a licença guarda o código no Omie. A licença ganhou a guia **Omie** e a lista, a visão **Omie**. Plano, limites e observação continuam sendo do admin.

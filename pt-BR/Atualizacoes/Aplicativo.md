@@ -1,3 +1,37 @@
+# 18/12/2026
+
+Versão **4.1.05** do aplicativo (Android, iOS e Windows).
+
+## Resumo
+
+- 📶 Celulares com Android 9 voltam a conectar
+- ✍️ Espelho aguardando assinatura abre direto na assinatura, já logado
+- 🛠️ Menos erros e fechamentos inesperados
+
+## Correções
+
+- Celulares com **Android 9** voltam a conectar ao Símix Ponto. Desde a versão 4.1, nesses aparelhos o login, a sincronização e a verificação facial davam "Sem conexão", mesmo com a internet funcionando.
+- Abrir um espelho aguardando assinatura leva direto à tela de assinatura, já logado. Antes piscava a tela de login e ficava preta.
+- O carregamento do Painel aparece inteiro no Android, e o "Aguardando" dos espelhos e documentos fica legível no tema escuro.
+- Os totais do mês para clientes PcPonto não dão mais erro quando o servidor não consegue calcular: ficam os últimos recebidos.
+- O aplicativo não fecha mais ao sair da câmera, ao voltar do comprovante ou ao abrir os logs.
+
+- Antes, no Android 9, o login dava "Sem conexão":
+
+  ![image](imagens/app_pr540_imagem1.png)
+
+- Depois, o pedido chega ao servidor:
+
+  ![image](imagens/app_pr540_imagem2.png)
+
+- O carregamento do Painel aparece inteiro:
+
+  ![image](imagens/app_pr538_imagem1.png)
+
+- "Aguardando" legível no tema escuro:
+
+  ![image](imagens/app_pr538_imagem2.png)
+
 # 08/12/2026
 
 Versão **4.1.04** do aplicativo (Android, iOS e Windows).

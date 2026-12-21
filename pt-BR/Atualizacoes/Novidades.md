@@ -1,3 +1,956 @@
+# 18/12/2026
+
+## Resumo
+
+- 🔀 Reorganizar os horários dos colaboradores em lote, direto pela escala
+- 🕒 Linha do tempo nas células, 1º e 2º DSR, sofá nas folgas e novas teclas de atalho na escala
+- 🔗 Compartilhar a escala por link, Seguir o padrão e Desfazer sugestão
+- 🗓️ Escala 5x2: horários em lote por grupo, Reduzir para 5x2 no cadastro e minutos no último dia da semana
+- 🧹 Organizar cadastros: unificar setores, cargos, departamentos e estabelecimentos repetidos
+- 👥 Troca de cargo, estabelecimento, departamento e setor de vários colaboradores de uma vez
+- ⏳ Máquina do tempo repaginada e Manutenção lado a lado, em cartões
+- 📄 Pedido de documentos ao colaborador, por um link sem login
+- 🖼️ Mural de notas com imagem, vídeo ou link do YouTube
+- 🧮 Novas opções no cálculo de domingos e feriados trocados e nas regras de prêmio
+- 📂 Exportação da folha com percentual na linha customizada, faltas integrais e parciais e período do VT e do VR
+- 🔌 Integrações: escalas e horários dos colaboradores por planilha, histórico e cópia entre ambientes
+
+## Reorganizar horários pela escala ✨
+
+O planejamento de escala ganhou um modo para organizar o quadro de horários dos colaboradores: ver lado a lado o que a escala prevê e o horário do cadastro, trocar o horário de vários colaboradores e gravar tudo de uma vez.
+
+- **Ferramentas › Reorganizar horários em lote**, no painel lateral do planejamento: a grade passa a só selecionar e navegar, e a coluna do dia selecionado fica mais larga, com a escala do dia, o horário padrão do cadastro naquele dia (em laranja quando não bate com a escala) e o horário novo escolhido.
+- O painel mostra o horário padrão atual (descrição, turnos por dia com as horas e DSR), com atalhos para editar e ver quem usa. Dá para trocar para um horário existente ou criar um novo digitando os turnos, com DSR, 2º DSR, descrição sugerida e **Sugerir pela escala da semana**. O horário escolhido vale na hora para os colaboradores selecionados.
+- A hora pode ser digitada sem os minutos (8, 08, 8h, 0800 ou 08:00). Abaixo dos turnos aparece o resumo do dia ("Turno de 4h · intervalo de 1h · turno de 4h24"), com os avisos de intervalo fora de 1h a 2h e de dia acima de 8h; com só três horas digitadas, o painel sugere como fechar o dia em 8h ou 8h24.
+- Para não criar horário repetido, o painel lista os horários com os mesmos turnos e os parecidos (cada marcação a até 1h da digitada), com Em uso por, Editar, **Duplicar** e **Usar este**.
+- **Ctrl+C** e **Ctrl+V** copiam o horário de um colaborador para os selecionados, e a tecla **Espaço** marca as células como conferidas (um check verde no canto), para acompanhar quem já foi revisado. Ao trocar de colaborador, o painel mostra o que já foi escolhido para ele.
+- **Salvar reorganização** (botão laranja no topo) mostra todas as alterações para conferir, grava o horário do mês do plano em diante, recalcula os colaboradores alterados e volta para a escala na mesma célula. Recarregar ou fechar a aba com escolhas ainda não gravadas pede confirmação.
+- No menu ⋮ (Avançado) do painel, **Copiar alterações** copia o horário atual e o novo de cada colaborador escolhido, para conferir ou repassar antes de gravar.
+
+- Painel com o horário atual e um horário novo digitado, já mostrando o horário existente com os mesmos turnos:
+
+  ![image](imagens/cloud_pr4059_imagem1.png)
+
+- Dois colaboradores com horário novo (o segundo colado com Ctrl+V) e o Salvar em laranja no topo:
+
+  ![image](imagens/cloud_pr4059_imagem2.png)
+
+- Prévia ao salvar, com todas as alterações marcadas:
+
+  ![image](imagens/cloud_pr4059_imagem3.png)
+
+- Três horas digitadas com as sugestões para fechar 8h e 8h24, e duas células marcadas como conferidas:
+
+  ![image](imagens/cloud_pr4063_imagem1.png)
+
+- Depois de escolher 8h24: resumo do dia, horários com os mesmos turnos e horários parecidos:
+
+  ![image](imagens/cloud_pr4063_imagem2.png)
+
+- Reorganizando os horários, a linha do tempo aparece sozinha e mostra os turnos do horário novo:
+
+  ![image](imagens/cloud_pr4061_imagem5.png)
+
+## Escalas
+
+### Grade e aparência
+
+- **Linha do tempo**, nova opção do Exibir: uma régua do dia em cada célula, das 05:00 às 22:00, com os turnos pintados nas cores do dia (amarelo e laranja de manhã, violeta à tarde e azul-escuro à noite) e um risco vermelho no meio-dia. Ela não aparece em dia sem turno.
+- O dia de descanso sem sigla própria (DSR do cartão, segunda folga da semana, horário de descanso com sigla "-") mostra um **sofá** no lugar do traço, também na legenda e na lista de horários por dia.
+- Cada folga mostra se é o **1º ou o 2º DSR** da semana, com a explicação na dica, no painel do dia e nas legendas. O horário por dia marcado como DSR e a folga que veio de uma troca de dia aparecem como o DSR do quadro, na grade e na impressão.
+- **Configuração Web › Tela de Escalas**: cada empresa escolhe o texto e o ícone do DSR e da folga (dia sem trabalho que não é DSR, como feriado) e se o "1º"/"2º" aparece. Vale na grade, na impressão (com a legenda) e no Excel; em branco, fica como antes.
+- A célula atual fica em destaque: a linha do colaborador e o cabeçalho do dia em azul. Dia com horário por dia mostra os turnos e o total como os demais.
+- A grade abre já no dia de hoje e, no mês, vai sempre até o domingo da última semana, para ver a semana inteira e aplicar as regras semanais (também nas regras e na aprovação).
+- Colaborador admitido ou demitido no período aparece como **Inativo** nos dias antes da admissão e depois da demissão, sem deixar editar. O filtro de Setores lista os setores de todos os colaboradores da escala, e ao filtrar volta a aparecer a faixa do setor com a quantidade de colaboradores.
+- O saldo de banco de horas zerado ou vazio não aparece mais na escala nem no relatório.
+
+- Linha do tempo na escala:
+
+  ![image](imagens/cloud_pr4061_imagem1.png)
+
+- Detalhe: turnos no degradê e o risco vermelho do meio-dia:
+
+  ![image](imagens/cloud_pr4061_imagem2.png)
+
+- Linha do tempo com a tarde em violeta:
+
+  ![image](imagens/cloud_pr4063_imagem3.png)
+
+- Linha e dia da célula atual em destaque:
+
+  ![image](imagens/cloud_pr4061_imagem3.png)
+
+- Separador antes de Ferramentas no painel:
+
+  ![image](imagens/cloud_pr4061_imagem4.png)
+
+- Sofá nos dias de descanso, inclusive na segunda folga da semana:
+
+  ![image](imagens/cloud_pr3980_imagem1.png)
+
+- 1º e 2º DSR na grade, com o painel explicando o dia selecionado:
+
+  ![image](imagens/cloud_pr4044_imagem3.png)
+
+- Legendas com o 1º e o 2º DSR:
+
+  ![image](imagens/cloud_pr4044_imagem4.png)
+
+- Configuração do DSR como "F" e da folga como "FG", com ícone:
+
+  ![image](imagens/cloud_pr4070_imagem3.png)
+
+- Grade com o DSR como "F":
+
+  ![image](imagens/cloud_pr4070_imagem4.png)
+
+- Com o "1º/2º" ligado e os feriados com o ícone e "FG":
+
+  ![image](imagens/cloud_pr4070_imagem5.png)
+
+- Impressão da escala com a legenda:
+
+  ![image](imagens/cloud_pr4070_imagem6.png)
+
+- Folga que veio de troca desenhada como o DSR:
+
+  ![image](imagens/cloud_pr4083_imagem2.png)
+
+- Filtro de Setores com todos os setores do planejamento:
+
+  ![image](imagens/cloud_pr4035_imagem1.png)
+
+- Dias "Inativo" antes da admissão e depois da demissão:
+
+  ![image](imagens/cloud_pr4035_imagem2.png)
+
+- Setor filtrado com a quantidade de colaboradores:
+
+  ![image](imagens/cloud_pr4088_imagem1.png)
+
+### Sugerir, compartilhar e imprimir
+
+- **Seguir o padrão**, nova opção do Sugerir: monte a(s) primeira(s) semana(s) e o resto do mês repete o mesmo horário em cada dia da semana. Feriado, afastamento, troca e dia travado ficam como estão, e o Ctrl+Z desfaz tudo de uma vez.
+- **Somente trocas**, no "Mudar horários" do Sugerir: nenhum horário novo entra, os horários e as folgas de cada semana só trocam de dia entre si.
+- **Desfazer sugestão**, na seta do Sugerir: volta todos os dias que vieram do Sugerir, do Seguir o padrão e do Assistente ao que eram antes, mesmo depois de salvo. O que foi alterado à mão fica, e a tela mostra antes quantos dias voltam.
+- **Compartilhar escala**: um link para mandar aos gerentes e fiscais, que veem o relatório da escala sem entrar no sistema e sem poder alterar. A tela se atualiza sozinha a cada 5 minutos, o link vale por 1, 7, 15, 30 ou 60 dias, leva os estabelecimentos e setores escolhidos e não mostra o CPF.
+- **Imprimir › Escala de…**: imprime só os dias escolhidos, no formato da Escala do período.
+- O Exibir ganhou a seção **Na impressão** (CPF, Cargo, Assinatura e Legendas), e a impressão tem o botão **Exibir** com as mesmas opções; a escolha fica salva para o usuário. Sem a assinatura e as legendas, a largura fica para os dias.
+- **Salvar** sem nada pendente mostra "Tudo salvo".
+- Novo botão **Novidades** na barra da escala, com cada melhoria recente, onde fica e um print. Um ponto laranja avisa enquanto a leva nova não foi aberta.
+
+- Seguir o padrão, com a semana montada já escolhida:
+
+  ![image](imagens/cloud_pr4026_imagem5.png)
+
+- A semana de 04 a 10/01 repetida no mês inteiro:
+
+  ![image](imagens/cloud_pr4026_imagem6.png)
+
+- Continuando das semanas antes do planejamento; o Natal e os sábados de folga ficam como estão:
+
+  ![image](imagens/cloud_pr4026_imagem7.png)
+
+- Desfazer sugestão, na seta do Sugerir:
+
+  ![image](imagens/cloud_pr4088_imagem2.png)
+
+- Compartilhar: escolha da validade e link copiado:
+
+  ![image](imagens/cloud_pr4088_imagem3.png)
+
+- O link aberto sem login, só para leitura:
+
+  ![image](imagens/cloud_pr4088_imagem4.png)
+
+- Imprimir › Escala de… e o diálogo das datas:
+
+  ![image](imagens/cloud_pr4083_imagem3.png)
+
+  ![image](imagens/cloud_pr4083_imagem4.png)
+
+- Escala de 17/12 a 23/12, no formato da Escala do período:
+
+  ![image](imagens/cloud_pr4083_imagem5.jpg)
+
+- Tudo salvo:
+
+  ![image](imagens/cloud_pr4083_imagem1.jpg)
+
+- Novidades nas escalas:
+
+  ![image](imagens/cloud_pr4084_imagem1.png)
+
+### Teclas e edição
+
+- As teclas de atalho da escala valem só depois de clicar na grade; no painel lateral, as teclas voltam a ser do próprio campo.
+- **A** e **S** trocam o dia com o DSR mais próximo (na 5x2, o sábado antes do domingo), também com vários dias selecionados; **D** troca com o DSR seguinte só o horário por dia, sem data de troca.
+- **P** coloca nos dias selecionados o horário por dia do último dia trabalhado do mesmo colaborador.
+- **Shift + arrastar** um dia até outro do mesmo colaborador troca os dois dias, cada um com a data de troca do outro.
+- A data de troca liga os dois dias (→12 e ←10); limpar a troca, marcar "Indefinida" ou usar o Delete tira a troca dos dois.
+- Copiar e colar um dia que vem do cartão grava o horário por dia com os mesmos turnos, criando o cadastro quando ainda não existe.
+- Ao alterar o cadastro do colaborador pelo menu do avatar, a escala atualiza só a linha dele, já com o mês recalculado.
+- Painel lateral: botão **+** em Horários por dia, com **Novo horário** e **Importar de uma lista digitada** (vários de uma vez, um por linha, com prévia); turnos de referência que podem ser recolhidos; filtros Favoritos e Recentes na lista. Mover um dia fica só nos botões « » do painel.
+
+- Data de troca nos dois dias:
+
+  ![image](imagens/cloud_pr3992_imagem1.png)
+
+- Limpar no dia 10 tira a troca dos dois dias:
+
+  ![image](imagens/cloud_pr3992_imagem2.png)
+
+- Tecla P: a folga de terça recebe o horário por dia de segunda:
+
+  ![image](imagens/cloud_pr4078_imagem1.png)
+
+- Shift + arrastar: domingo e segunda trocados:
+
+  ![image](imagens/cloud_pr4078_imagem2.png)
+
+- Painel lateral com os turnos de referência recolhidos e os filtros Favoritos e Recentes:
+
+  ![image](imagens/cloud_pr4078_imagem3.png)
+
+- Botão + em Horários por dia:
+
+  ![image](imagens/cloud_pr3980_imagem2.png)
+
+- Prévia da importação por lista digitada:
+
+  ![image](imagens/cloud_pr3980_imagem3.png)
+
+### Coberturas, demanda e Assistente
+
+- **Sugerir coberturas pelas vendas do PDV**, além do histórico de presença: com faixas de 30 min a 4 h, cada faixa recebe as pessoas que a venda de um dia comum pede, pelo padrão de produtividade do setor.
+- **Apagar coberturas** (⋮ › Avançado, na aba Coberturas): de uma, várias ou todas as lojas, tudo ou só as faixas da semana, com confirmação.
+- **Editar cobertura** no ⋮ de cada setor do rodapé e no detalhe do dia; o rodapé passa a mostrar quantas pessoas faltam no pior momento do dia.
+- O cadastro de coberturas vira um mapa de calor, e o detalhe do dia mostra o mínimo no eixo, os cupons previstos em verde e, quando não há previsão de vendas, o motivo e o atalho que resolve (padrão de produtividade, volumes ou prever agora).
+- Na aba Volumes da Demanda, as integrações que gravam as vendas do PDV aparecem ao lado de "Importar planilha".
+- Assistente da escala: sugestões novas ("domingos com mais de 8h", domingos trabalhados com horas diferentes do dia da semana), datas que abrem a grade direto na célula e diferenças com sinal e cor.
+- O planejamento de uma loja traz quem está trabalhando nela no mês (estabelecimento atual), inclusive quem foi emprestado de outra loja.
+
+- ⋮ do setor no rodapé de cobertura e a edição que ele abre:
+
+  ![image](imagens/cloud_pr4083_imagem6.png)
+
+  ![image](imagens/cloud_pr4083_imagem7.jpg)
+
+### Escalas intermitentes
+
+- Nova opção **Não lançar horário no dia de DSR** em Escalas › Gerar escalas, para as intermitentes: o dia de DSR do quadro fica sem horário, mesmo com marcação, e não conta na carga semanal; o trabalho nele é calculado como trabalho no DSR.
+
+- A opção em Gerar escalas:
+
+  ![image](imagens/cloud_pr3999_imagem1.png)
+
+- Escalas intermitentes geradas:
+
+  ![image](imagens/cloud_pr3999_imagem2.png)
+
+- No cartão, os domingos ficam sem horário e as horas deles saem como extras 100%:
+
+  ![image](imagens/cloud_pr3999_imagem3.png)
+
+## Escala 5x2 e horários
+
+### Assistente de horários da 5x2
+
+- **Horários em lote por grupo**: escolhida a loja, os colaboradores aparecem por setor e pelo horário em que estão hoje. Para cada grupo: manter, escolher um horário existente ou digitar os turnos e o DSR de um horário novo, com prévia antes de gravar e a data em que passam ao horário novo.
+- Nova opção **No último dia trabalhado da semana (saída)** em "Onde entram os minutos": com 8h48 de segunda a sexta e meta de 42h, a sexta fica com 6h48.
+- Na prévia, clicar num dia muda os turnos só daquele dia daquele horário; a prévia refaz a conta da semana e avisa quando ela sai da meta.
+- **Trocar o quadro** com outra data: quem já tem horário por período no intervalo não fica mais de fora, o período antigo sai ou é cortado e o novo entra.
+- A prévia do Recriar horários e da troca de quadro já avisa a permissão que falta e bloqueia o Gravar.
+- Ao terminar, aparece a lista dos colaboradores alterados, com atalhos para a manutenção do mês da mudança e o cadastro de cada um.
+
+- Horários em lote por grupo:
+
+  ![image](imagens/cloud_pr4047_imagem1.jpg)
+
+- Grupo indo para um horário novo pelos turnos digitados:
+
+  ![image](imagens/cloud_pr4047_imagem2.jpg)
+
+- Grupo indo para um horário que já existe:
+
+  ![image](imagens/cloud_pr4047_imagem3.jpg)
+
+- Prévia antes de gravar:
+
+  ![image](imagens/cloud_pr4047_imagem4.jpg)
+
+- Minutos no último dia trabalhado da semana:
+
+  ![image](imagens/cloud_pr4026_imagem1.png)
+
+  ![image](imagens/cloud_pr4026_imagem2.png)
+
+- Turnos de um dia digitados só para um horário, e a prévia com o dia editado tracejado:
+
+  ![image](imagens/cloud_pr4026_imagem3.png)
+
+  ![image](imagens/cloud_pr4026_imagem4.png)
+
+- Troca de quadro para quem já tinha horário por período:
+
+  ![image](imagens/cloud_pr4070_imagem1.png)
+
+- Os períodos antigos saíram e entraram os novos:
+
+  ![image](imagens/cloud_pr4070_imagem2.png)
+
+- Aviso de permissão no Recriar horários:
+
+  ![image](imagens/cloud_pr3975_imagem3.png)
+
+- Colaboradores alterados no fim do assistente:
+
+  ![image](imagens/cloud_pr3992_imagem3.png)
+
+- O atalho abre a manutenção no mês da mudança, já com o horário novo:
+
+  ![image](imagens/cloud_pr3992_imagem4.png)
+
+- Calculadora aberta pelo painel da Escala 5x2:
+
+  ![image](imagens/cloud_pr3992_imagem5.png)
+
+### Cadastro de horários
+
+- **Reduzir para 5x2** no cadastro do horário, com as mesmas opções do assistente; mostra a semana antes e depois, e só grava ao salvar.
+- Grade da semana mais compacta: os dois dias de DSR marcados direto na grade, com o sofá; horas de cada turno e botões para completar 8h ou 8h24 embaixo da linha em edição; local discreto, escolhido por um menu; "Copiar seg. a sex." e "Copiar seg. a sáb." direto na tela. O que é digitado não se perde ao trocar de linha.
+- A carga horária semanal é sempre a soma da grade, com a carga mensal ao lado. Com o desconto do lanche, ela não desconta mais o lanche duas vezes.
+- **Em uso por N colaboradores** no cadastro, na lista e na pesquisa de horários: o clique abre quem usa o horário no mês atual.
+- Pesquisa de horários com 30 itens por página e, no filtro Alterados, o período Hoje e o usuário que alterou. Os horários por período do colaborador usam a mesma pesquisa.
+- Botão **Novidades** no cadastro do horário, com os prints de cada melhoria.
+
+- Cadastro de horário com o total em negrito e a cópia direto na tela:
+
+  ![image](imagens/cloud_pr4045_imagem1.jpg)
+
+- Reduzir para 5x2: semana antes e depois:
+
+  ![image](imagens/cloud_pr4045_imagem2.jpg)
+
+- Horário depois de reduzir para 40h:
+
+  ![image](imagens/cloud_pr4045_imagem3.jpg)
+
+- Lista de horários com o Em uso por como link:
+
+  ![image](imagens/cloud_pr4045_imagem4.jpg)
+
+- Pesquisa de horário sem a carga mensal:
+
+  ![image](imagens/cloud_pr4045_imagem5.jpg)
+
+- DSR na grade, botão Novidades e carga semanal com a mensal ao lado:
+
+  ![image](imagens/cloud_pr4067_imagem1.png)
+
+- Linha em edição com as horas de cada turno e a sugestão de 8h ou 8h24:
+
+  ![image](imagens/cloud_pr4067_imagem2.png)
+
+- Local discreto, com o menu de locais:
+
+  ![image](imagens/cloud_pr4067_imagem3.png)
+
+- Em uso no cadastro e a lista aberta pelo link:
+
+  ![image](imagens/cloud_pr4081_imagem1.jpg)
+
+  ![image](imagens/cloud_pr4081_imagem2.jpg)
+
+- A segunda mantém as horas ao passar a edição para a terça:
+
+  ![image](imagens/cloud_pr4081_imagem3.jpg)
+
+- Novidades nos horários:
+
+  ![image](imagens/cloud_pr4084_imagem2.jpg)
+
+### Horário por dia
+
+- Ao digitar a descrição com os turnos ("08:00-12:00, 13:00-17:00" ou "8 as 12 e 13 as 17"), as horas são preenchidas; o botão ao lado sugere a descrição pelos turnos.
+- Embaixo das horas, o tempo de cada turno, o intervalo e o total, com os botões 8h e 8:24 para completar o dia.
+- Nova **Tecla de atalho**: na grade da escala, a letra aplica o horário nos dias selecionados, como nos afastamentos. O cadastro avisa quando a letra é reservada ou já é de outro cadastro.
+- Ao gravar uma mudança que altera o cálculo, o horário por dia e o horário colocam na fila o cálculo do mês atual dos colaboradores que usam o horário.
+- Cadastro em guias laterais, com início e fim do dia, Sobrescrever e Ignorar horas faltas na guia Avançado.
+
+- Turnos pela descrição:
+
+  ![image](imagens/cloud_pr4080_imagem1.jpg)
+
+- Sugestão de 8h e 8:24:
+
+  ![image](imagens/cloud_pr4080_imagem2.png)
+
+- Tecla de atalho:
+
+  ![image](imagens/cloud_pr4080_imagem3.jpg)
+
+- Guias laterais:
+
+  ![image](imagens/cloud_pr4080_imagem4.png)
+
+- Guia Avançado:
+
+  ![image](imagens/cloud_pr4080_imagem5.png)
+
+- Descrição sugerida pelos turnos:
+
+  ![image](imagens/cloud_pr4080_imagem6.png)
+
+## Cadastros
+
+- **Organizar cadastros** (botão Organizar nas listas de Estabelecimentos, Departamentos, Setores e Cargos): mostra os repetidos (mesmo nome, ou mesmo CNPJ no estabelecimento), os sem uso e os nunca usados.
+  - **Unificar** os repetidos, ou os parecidos marcados à mão, escolhendo o que fica: os colaboradores passam a ele do mês escolhido em diante, com coletores, coberturas, planejamentos e filtros salvos.
+  - **Inativar** os sem uso e **excluir** os nunca usados.
+  - **Trocar colaboradores** abre a alteração em lote já filtrada pelo cadastro marcado.
+- **Alteração em lote de colaboradores**: marque vários (ou todos os filtrados) e troque o cargo, o estabelecimento, o departamento ou o setor do mês escolhido em diante; os meses seguintes acompanham e o cálculo é refeito.
+- **Estabelecimentos**: guias laterais, campo Bairro (preenchido também pelo CEP), atalhos para bairro, cidade e grupo, nova guia Avançado (fuso horário, código externo, cor e ordem) e as colunas Grupo, Bairro, Cidade e CEP nas visões. O coletor recebe o endereço completo.
+- **Colaboradores**: nova coluna **Estab. atual**, o Horário como link para o cadastro, pesquisa pelo código na folha e PIS formatado. Trocar o setor ou o horário recalcula o mês na hora, e a alteração no mês atual passa para os seguintes sem perguntar. O cadastro abre mais rápido.
+- **Visões das listas**: a nova visão já vem como "Minha visão", com pesquisa de campos e a ordem das colunas arrastando a linha.
+- **Datas**: a barra entra sozinha ao digitar (1509 vira 15/09/) e, sem o ano, vale o ano atual.
+
+- Organizar cadastros, com os repetidos:
+
+  ![image](imagens/cloud_pr4070_imagem7.png)
+
+- Unificar setores, escolhendo o que fica:
+
+  ![image](imagens/cloud_pr4070_imagem8.png)
+
+- Alteração em lote, com dois colaboradores marcados e o novo setor:
+
+  ![image](imagens/cloud_pr4044_imagem1.png)
+
+- Coluna Grupo na lista de estabelecimentos:
+
+  ![image](imagens/cloud_pr4004_imagem2.png)
+
+- Bairro, cidade e grupo com atalho no cadastro do estabelecimento:
+
+  ![image](imagens/cloud_pr4004_imagem3.png)
+
+- Guia Avançado do estabelecimento:
+
+  ![image](imagens/cloud_pr4082_imagem1.jpg)
+
+- Pesquisa pelo código na folha:
+
+  ![image](imagens/cloud_pr4094_imagem1.png)
+
+- Admissão e demissão lado a lado no cadastro do colaborador:
+
+  ![image](imagens/cloud_pr4067_imagem4.png)
+
+- Nova visão com o nome "Minha visão" e a pesquisa de campos:
+
+  ![image](imagens/cloud_pr4026_imagem8.png)
+
+- Pesquisa sem acento:
+
+  ![image](imagens/cloud_pr4026_imagem9.png)
+
+- Arrastando a coluna CEP para cima de Grupo, e a visão salva:
+
+  ![image](imagens/cloud_pr4026_imagem10.png)
+
+  ![image](imagens/cloud_pr4026_imagem11.png)
+
+## Manutenção
+
+- **Máquina do tempo** pelo menu Ferramentas (ou Ctrl+T), com uma faixa acima da grade: quantas alterações há no período e a legenda. Cada alteração mostra a rotina e quem fez; o chip abre o detalhe (antes, depois, usuário, data e rotina) e o ⋮ desfaz ou refaz, gravando ao salvar.
+- **Lado a lado**: novo botão para ver os colaboradores em cartões (foto, nome, cargo, horas trabalhadas, saldo do mês e banco de horas). A escolha fica gravada no navegador.
+- O aviso de alterações não salvas ganhou **Não salvar**, e o Voltar, a troca de colaborador e a de mês também perguntam antes de descartar.
+- Apagar uma marcação já gravada pede a justificativa, registrada no histórico do dia. A observação das marcações e dos turnos passa a ser gravada.
+- No dia de DSR, uma lixeira tira a data de troca.
+- **Manutenção em lote › Horário › Voltar ao horário padrão**: remove o horário trocado dos dias de vários colaboradores; a prévia mostra só os dias com troca, e o afastamento continua.
+- **Fórmulas**: total com horas vezes um valor sai em moeda (ex.: "Valor de extras" 2299,87, não 2299:52); cada linha da calculadora escolhe o formato (Automático, Hora ou Decimal); um botão "Adicionar campo"; os campos mostram o valor no cartão aberto; e a calculadora acompanha o Próximo e o Anterior.
+
+- Máquina do tempo:
+
+  ![image](imagens/cloud_pr4024_imagem1.jpg)
+
+- Detalhe da alteração:
+
+  ![image](imagens/cloud_pr4024_imagem2.png)
+
+- Alteração desfeita, no modo denso:
+
+  ![image](imagens/cloud_pr4024_imagem3.jpg)
+
+- Manutenção lado a lado:
+
+  ![image](imagens/cloud_pr4069_imagem2.png)
+
+- Aviso de alterações não salvas com "Não salvar":
+
+  ![image](imagens/cloud_pr4069_imagem3.png)
+
+- Voltar com marcação editada e não salva:
+
+  ![image](imagens/cloud_pr4044_imagem5.png)
+
+- Aviso ao sair do plano de escala, com Salvar, Sair sem salvar e Cancelar:
+
+  ![image](imagens/cloud_pr4044_imagem6.png)
+
+- Justificativa ao excluir marcação:
+
+  ![image](imagens/cloud_pr4004_imagem1.png)
+
+- Observação digitada e mantida depois de recarregar:
+
+  ![image](imagens/cloud_pr4007_imagem1.png)
+
+  ![image](imagens/cloud_pr4007_imagem2.png)
+
+- Lixeira da data de troca no DSR:
+
+  ![image](imagens/cloud_pr4103_imagem2.png)
+
+- Voltar ao horário padrão, a prévia e o resultado:
+
+  ![image](imagens/cloud_pr4099_imagem1.png)
+
+  ![image](imagens/cloud_pr4099_imagem2.png)
+
+  ![image](imagens/cloud_pr4099_imagem3.png)
+
+- Total em moeda e a fórmula com o valor de cada campo:
+
+  ![image](imagens/cloud_pr4038_imagem1.png)
+
+- Formato do resultado na linha:
+
+  ![image](imagens/cloud_pr4038_imagem2.png)
+
+- "Adicionar total" nas opções dos totais:
+
+  ![image](imagens/cloud_pr4038_imagem3.png)
+
+- Adicionar campo:
+
+  ![image](imagens/cloud_pr4038_imagem4.png)
+
+- Calculadora acompanhando o Próximo e o Anterior:
+
+  ![image](imagens/cloud_pr4038_imagem5.gif)
+
+## Cálculo e prêmios
+
+- **Extras a partir de**, no horário (guia DSR, "Domingos e feriados trabalhados (para trocas)"): no domingo ou feriado trocado, entre as Horas e o "Extras a partir de" o saldo fica zerado, e só o que passa vira extra. **Troca c/ dia menor**: quando a troca é por um dia com menos horas previstas, as previstas assumem esse valor e o que passa vira extra.
+- **Regras do horário por período**: marcada no horário do mês, os dias que ficam com outro horário por período (troca de horário no meio do período) usam as horas de domingo e as opções de troca do horário daquele dia.
+- **Descontar DSR com afastamento no dia do DSR**: a semana com falta desconta o DSR mesmo quando o próprio domingo tem um afastamento "Não descontar". Vem desmarcada.
+- Atraso exatamente no limite da regra volta a ser acusado, o mesmo atraso em dois turnos conta duas vezes, e o dia com data de troca em outro mês usa o horário daquele mês.
+- **Regras de prêmio por dia**: "Somente domingo que não é feriado", tipo "domingo ou feriado" (o domingo que cai num feriado conta uma vez só) e a condição **Dias trabalhados seguidos** (ex.: dia em dobro no domingo ou feriado depois de 7 dias seguidos).
+- Regra "Total de manutenções" com justificativa: cada marcação manual conta pela própria justificativa, e as saídas manuais também contam. Ao recalcular meses em aberto, quem tem saídas manuais com a justificativa da regra pode ter o prêmio menor.
+
+- Campos no quadro de horário:
+
+  ![image](imagens/cloud_pr3915_imagem1.png)
+
+- Com "Extras a partir de" 08:00, só o que passa de 08:00 vira extra:
+
+  ![image](imagens/cloud_pr3915_imagem2.png)
+
+- Com "Troca c/ dia menor" 06:00, o que passa das 06:00 vira extra:
+
+  ![image](imagens/cloud_pr3915_imagem3.png)
+
+- Regras do horário por período no horário:
+
+  ![image](imagens/cloud_pr4031_imagem1.png)
+
+- Os domingos trocados ficam com as horas do horário do período:
+
+  ![image](imagens/cloud_pr4031_imagem2.png)
+
+- Descontar DSR com afastamento no dia do DSR e a ajuda da opção:
+
+  ![image](imagens/cloud_pr3948_imagem1.png)
+
+  ![image](imagens/cloud_pr3948_imagem2.png)
+
+- Sem a opção, o DSR não é descontado e o dia mostra o aviso:
+
+  ![image](imagens/calc_pr620_imagem1.png)
+
+- Com a opção marcada, o DSR é descontado:
+
+  ![image](imagens/calc_pr620_imagem2.png)
+
+- Tipo "domingo ou feriado" na regra por dia:
+
+  ![image](imagens/cloud_pr4092_imagem1.png)
+
+- Condição "Dias trabalhados seguidos":
+
+  ![image](imagens/cloud_pr4092_imagem2.png)
+
+- Regra "Dia em dobro":
+
+  ![image](imagens/cloud_pr4092_imagem3.png)
+
+- Resumo da regra na lista:
+
+  ![image](imagens/cloud_pr4092_imagem4.png)
+
+- Total de manutenções, antes e depois:
+
+  ![image](imagens/calc_pr632_imagem1.png)
+
+  ![image](imagens/calc_pr632_imagem2.png)
+
+## Exportação para a folha
+
+- Na linha customizada, o campo pode levar o **percentual da faixa** (ex.: só as extras de 50%), mostrado na grade do layout.
+- Novos campos **Dias faltas integral** e **Horas faltas parcial (com as sem comp.)**; o dia só com a entrada fica nas horas, para completar na manutenção. Novas condições **Horas de faltas** e **Sigla do afastamento**.
+- **Período do VT** e **Período do VR** (aba Avançado): "Próximo mês", como hoje, ou "Mesmo mês do período".
+- Prêmio que soma horas sai no **Prêmio Formato para horas** do layout (23:48 sai "2348").
+- **Importar layout**: um filtro escolhe entre **Modelos** (padrão, já listados) e **De clientes**; a observação aparece na importação e numa coluna da lista, e passa a ser gravada.
+- A exportação voltou a funcionar nos bancos em que o código da folha do layout de totais é texto.
+
+- Campos do layout com as extras separadas por percentual:
+
+  ![image](imagens/cloud_pr3984_imagem1.png)
+
+- Inserindo as horas extras só da faixa de 50%:
+
+  ![image](imagens/cloud_pr3984_imagem2.png)
+
+- Condições com "Horas de faltas" e "Sigla do afastamento":
+
+  ![image](imagens/cloud_pr3984_imagem3.png)
+
+- Exportação gerada e o arquivo:
+
+  ![image](imagens/cloud_pr3984_imagem4.png)
+
+  ![image](imagens/cloud_pr3984_imagem5.png)
+
+- Período do VT e do VR no layout da folha:
+
+  ![image](imagens/cloud_pr3915_imagem4.png)
+
+- Formato de horas do prêmio no layout:
+
+  ![image](imagens/calc_pr619_imagem1.png)
+
+- Lista de layouts com a coluna Observação e a observação no cadastro:
+
+  ![image](imagens/cloud_pr3993_imagem1.png)
+
+  ![image](imagens/cloud_pr3993_imagem2.png)
+
+- Importar layout em Modelos:
+
+  ![image](imagens/cloud_pr3993_imagem3.png)
+
+- De clientes, como a equipe Símix vê e como o cliente vê (agrupado por ramo de atividade, sem o nome):
+
+  ![image](imagens/cloud_pr3993_imagem4.png)
+
+  ![image](imagens/cloud_pr3993_imagem5.png)
+
+- Versões do layout no grupo:
+
+  ![image](imagens/cloud_pr3993_imagem6.png)
+
+## Afastamentos
+
+- "Disponível Web" passou a se chamar **Disponível Portal Colaborador** e já vem marcado no afastamento novo. Quem só lança afastamento (colaborador e gestor de loja) vê só os marcados; quem cadastra afastamentos vê todos os ativos.
+- O filtro de estabelecimentos do afastamento é uma multisseleção, e o afastamento com estabelecimentos escolhidos só aparece para os colaboradores deles.
+- A lista mostra a ação por extenso (Descontar, Não descontar, Ignorar), e o "Totalizar formato" virou a escolha entre Horas e Dias.
+
+- Filtro de estabelecimentos e a coluna "Disponível Portal Colaborador":
+
+  ![image](imagens/cloud_pr4041_imagem3.jpg)
+
+- Lançamento de afastamento com só os disponíveis no portal:
+
+  ![image](imagens/cloud_pr4041_imagem4.jpg)
+
+- Gerente de loja vê só os afastamentos marcados; Gestão vê todos:
+
+  ![image](imagens/cloud_pr4072_imagem1.png)
+
+  ![image](imagens/cloud_pr4072_imagem2.png)
+
+- Afastamentos com a ação por extenso:
+
+  ![image](imagens/cloud_pr3993_imagem7.png)
+
+- Totalizar formato em lista:
+
+  ![image](imagens/cloud_pr3993_imagem8.png)
+
+## Colaborador e portal
+
+- **Pedir documentos**, em Documentos do colaborador: escolha os tipos e mande o link por WhatsApp, e-mail ou copiado. O colaborador abre sem login, pelo celular, e anexa a foto ou o PDF de cada documento, que entra direto na categoria pedida.
+- O colaborador **cancela a própria solicitação** de registro ou pedido de afastamento enquanto aguarda aprovação, pela Consulta de ponto ou pelas listas do portal.
+- O espelho aguardando assinatura, aberto pelo aplicativo, entra direto na tela de assinatura, já logado. No celular, o espelho aparece inteiro e o quadro "Assine aqui" cabe na tela (também em documentos e EPI).
+- **Mural de notas** com imagem, vídeo MP4 ou link do YouTube e do Vimeo, para campanhas e datas comemorativas. No tema escuro, o cartão fica escuro.
+
+- Pedir documentos no cadastro do colaborador:
+
+  ![image](imagens/cloud_pr3968_imagem3.png)
+
+- Página que o colaborador abre pelo link:
+
+  ![image](imagens/cloud_pr3968_imagem4.png)
+
+- O RH vê o que já chegou:
+
+  ![image](imagens/cloud_pr3968_imagem5.png)
+
+- Cancelar solicitação, a confirmação e o dia sem a pendência:
+
+  ![image](imagens/cloud_pr3990_imagem1.jpg)
+
+  ![image](imagens/cloud_pr3990_imagem2.jpg)
+
+  ![image](imagens/cloud_pr3990_imagem3.jpg)
+
+- Lista de solicitações do portal com o botão de cancelar:
+
+  ![image](imagens/cloud_pr3990_imagem4.jpg)
+
+- Aberto pelo aplicativo, já logado:
+
+  ![image](imagens/cloud_pr3969_imagem1.png)
+
+- O espelho na tela do celular:
+
+  ![image](imagens/cloud_pr3969_imagem2.png)
+
+- Assinatura antes e depois:
+
+  ![image](imagens/cloud_pr3969_imagem3.png)
+
+  ![image](imagens/cloud_pr3969_imagem4.png)
+
+- Nota com imagem e a prévia:
+
+  ![image](imagens/cloud_pr4069_imagem4.png)
+
+- Mural com imagem, vídeo e YouTube, no tema claro e no escuro:
+
+  ![image](imagens/cloud_pr4069_imagem5.png)
+
+  ![image](imagens/cloud_pr4069_imagem6.png)
+
+## Integrações e coletores
+
+- **Horário dos colaboradores (escala)**, novo destino na importação de planilhas: lê o colaborador, o mês, os turnos, os dias trabalhados e o DSR, usando um horário já cadastrado com os mesmos turnos ou criando um novo. A importação de colaboradores ganhou o **Estabelecimento atual**.
+- **Escalas**, novo destino: a planilha mensal de folgas por colaborador vai para o planejamento de escala da loja ("F" é folga, turnos viram horário).
+- **Filtro de guias** (expressão regular) na importação de planilhas, com a guia de cada linha nos erros. CSV salvo pelo Excel volta a ser lido.
+- Os cadastros gravados por uma integração aparecem no histórico, com o layout que gravou, e o histórico das execuções mostra quem disparou.
+- **Copiar e colar** um layout, uma conexão ou uma integração de um ambiente para outro (do demo para o oficial).
+- Vendas do PDV: a loja é achada pelo **código externo** do estabelecimento.
+- A consulta de turnover e absenteísmo da API aceita também o usuário logado, além da chave de API.
+- **AFD por pendrive**: o relógio é reconhecido pelo número de fabricação no próprio arquivo e o cadastro dele é atualizado; a próxima importação começa da última marcação.
+- Sincronizar coletores pela tela não espera mais a importação de AFD de outros coletores.
+
+- Histórico do cadastro gravado pela integração e o painel com a última execução:
+
+  ![image](imagens/cloud_pr4033_imagem1.png)
+
+  ![image](imagens/cloud_pr4033_imagem2.png)
+
+- Aba Consulta da conexão com os layouts que a usam:
+
+  ![image](imagens/cloud_pr4033_imagem3.png)
+
+- Layout colado em outro ambiente, sem e com a conexão de mesmo nome:
+
+  ![image](imagens/cloud_pr4033_imagem4.png)
+
+  ![image](imagens/cloud_pr4033_imagem5.png)
+
+- Conexão colada em outro ambiente e a consulta dela:
+
+  ![image](imagens/cloud_pr4033_imagem6.png)
+
+  ![image](imagens/cloud_pr4033_imagem7.png)
+
+- Cadastro gravado depois de colar:
+
+  ![image](imagens/cloud_pr4033_imagem8.png)
+
+- Integração colada com o layout pelo nome, e com layout inexistente:
+
+  ![image](imagens/cloud_pr4033_imagem9.png)
+
+  ![image](imagens/cloud_pr4033_imagem10.png)
+
+- Aviso de campos já mapeados:
+
+  ![image](imagens/cloud_pr4033_imagem11.png)
+
+- Turnover pelo Swagger, logado:
+
+  ![image](imagens/cloud_pr3977_imagem1.jpg)
+
+- AFD do pendrive reconhecido pelo relógio, o resultado e os arquivos importados:
+
+  ![image](imagens/cloud_pr4005_imagem1.png)
+
+  ![image](imagens/cloud_pr4005_imagem2.png)
+
+  ![image](imagens/cloud_pr4005_imagem3.png)
+
+## Usuários e acessos
+
+- Pesquisa da tela de permissões traz também as ações de cada permissão, com os níveis recuados.
+- Nova permissão **Acessar calendário**, para o botão do Calendário aparecer para as roles do cliente.
+- A lista de Usuários acha pelo nome do colaborador vinculado, sem depender de acento nem da ordem das palavras. No Enviar acessos, as quantidades acompanham a pesquisa e, quando a pessoa está em outra situação, aparece **Ver em Todos**.
+- No envio de acessos, quem já tem usuário recebe no e-mail do usuário. Tirar o colaborador vinculado no cadastro do usuário passa a desfazer o vínculo.
+
+- Pesquisando "cadastro mensal" nas permissões:
+
+  ![image](imagens/cloud_pr3975_imagem1.png)
+
+- Permissão em três níveis:
+
+  ![image](imagens/cloud_pr3975_imagem2.png)
+
+- Calendário na barra do topo:
+
+  ![image](imagens/cloud_pr4103_imagem1.png)
+
+- Usuários pesquisados pelo nome do colaborador:
+
+  ![image](imagens/cloud_pr4096_imagem1.png)
+
+- Enviar acessos com a pessoa em outra situação, e depois do Ver em Todos:
+
+  ![image](imagens/cloud_pr4096_imagem2.png)
+
+  ![image](imagens/cloud_pr4096_imagem3.png)
+
+## Assistente
+
+- Explica em que dias ficaram as extras, faltas ou horas negativas do mês e mostra em horas os totais que o cálculo dá em decimal.
+- Cadastra grupos de estabelecimentos, troca a lotação e o cargo de vários colaboradores, copia o departamento para o setor (ou o contrário) e prepara a manutenção em lote para voltar ao horário padrão.
+- Cria e altera regras de inconsistência com os campos que o sistema tem, e acha também os demitidos.
+- A resposta não se perde ao sair da Manutenção no meio dela.
+
+- Totais em horas:
+
+  ![image](imagens/cloud_pr3968_imagem7.png)
+
+- Grupos de estabelecimentos e troca de lotação:
+
+  ![image](imagens/cloud_pr4004_imagem4.png)
+
+  ![image](imagens/cloud_pr4004_imagem5.png)
+
+- Troca de cargo, com o antes e o depois:
+
+  ![image](imagens/cloud_pr4044_imagem2.png)
+
+- Resposta concluída depois de sair da Manutenção:
+
+  ![image](imagens/cloud_pr4076_imagem1.png)
+
+- Cópia do departamento para o setor:
+
+  ![image](imagens/cloud_pr4076_imagem2.png)
+
+- Regra de inconsistência criada pelo assistente:
+
+  ![image](imagens/cloud_pr4076_imagem3.png)
+
+## Dashboards
+
+- Os dados do colaborador nos dashboards trazem cada colaborador uma vez só, com o nome, o estabelecimento e o cargo atuais, e as tabelas contam as páginas certas.
+- No editor de campos, **Somar** fica desabilitado em coluna que não é numérica, com a sugestão da coluna certa.
+- Filtro de data digitado no widget funciona em qualquer formato de data do banco.
+- O widget **Vencimento de contrato** filtra pelo período do dashboard.
+- O relatório de auxílio combustível da loja volta a abrir.
+
+- Sugestão da coluna decimal para somar:
+
+  ![image](imagens/rx_pr191_imagem1.png)
+
+- Somar liberado em coluna numérica e recusado em texto:
+
+  ![image](imagens/rx_pr191_imagem2.jpg)
+
+  ![image](imagens/rx_pr191_imagem3.jpg)
+
+- Vencimentos filtrados por dias exatos:
+
+  ![image](imagens/cloud_pr4103_imagem4.png)
+
+- Relatório de auxílio combustível:
+
+  ![image](imagens/cloud_pr4006_imagem1.png)
+
+## Aplicativo 📱
+
+Versão **4.1.05**: celulares com Android 9 voltam a conectar, o espelho abre direto na assinatura e o app fica mais estável. [Novidades do aplicativo](Aplicativo.md)
+
+## Outras melhorias e correções
+
+- Cadastro de VT em lote aceita vários VTs de uma vez, cada um com a sua quantidade por dia.
+- Pesquisa por CPF ou PIS aceita o número com pontos e traço.
+- Configurações › Relatórios: "Imprimir estabelecimento em vez de empresa no cabeçalho" fica salva.
+- A calculadora volta a abrir na tela de escala.
+- Cadastro que não consegue abrir mostra "Não foi possível abrir o cadastro." com o motivo, no lugar do erro que travava a tela.
+- Gerar o espelho acha também os colaboradores inativos e demitidos.
+- Aba Implantação do Início só para quem pode cadastrar colaboradores, estabelecimentos e horários, com o novo passo **Layout da folha**.
+- Cópia avançada do colaborador mostra o nome nos registros.
+- Bloqueio automático de períodos agenda um "Processar sugestões" só para vários períodos com o mesmo horário.
+- Contrato de experiência 30x60 com o vencimento do 1º período no calendário.
+- Seta dos botões do menu principal sempre visível, e o modo denso deixa a barra da grade mais compacta.
+
+- Cadastro com a leitura falhando:
+
+  ![image](imagens/cloud_pr3959_imagem1.png)
+
+  ![image](imagens/cloud_pr3959_imagem2.jpg)
+
+- VT em lote com mais de um VT:
+
+  ![image](imagens/cloud_pr3968_imagem2.png)
+
+- Calculadora na escala:
+
+  ![image](imagens/cloud_pr3968_imagem1.png)
+
+- Opção do cabeçalho salva em Configurações:
+
+  ![image](imagens/cloud_pr3968_imagem6.png)
+
+- Aba Implantação para o gestor e para o administrador:
+
+  ![image](imagens/cloud_pr4041_imagem1.jpg)
+
+  ![image](imagens/cloud_pr4041_imagem2.jpg)
+
+- Cópia avançada com o nome:
+
+  ![image](imagens/cloud_pr4103_imagem3.png)
+
+- Um Processar sugestões agendado:
+
+  ![image](imagens/cloud_pr4044_imagem9.png)
+
+- Contrato 30x60 e o vencimento no calendário:
+
+  ![image](imagens/cloud_pr4044_imagem7.png)
+
+  ![image](imagens/cloud_pr4044_imagem8.png)
+
+- Setas do menu:
+
+  ![image](imagens/cloud_pr4024_imagem4.jpg)
+
 # 08/12/2026
 
 ## Resumo
@@ -1159,896 +2112,3 @@
 
 - Versão **4.0.07**: o link do app abre a tela de entrada com a empresa e o usuário preenchidos.
 - Detalhes em **[Novidades do aplicativo](Aplicativo.md)**.
-
-# 27/11/2026
-
-## Resumo
-
-- 📅 Página Escala 5x2, com o passo a passo da virada e o assistente que ajusta os horários em massa
-- 🗓️ Escalas: regra de folguista, copiar coberturas entre lojas, turnos por dia da semana e dias sem folga
-- 🧾 Espelho do ponto e exportação da folha de um intervalo de dias
-- 🔍 Conferência da folha: o que foi para o arquivo, colaborador a colaborador
-- 📄 Modelos de documento: advertência, suspensão, comunicado e ocorrências acumuladas
-- 🧩 Manutenção em lote em etapas, com modelos salvos
-- 👁️ Visões, impressão e consultas relacionadas na Consulta diária, nas Inconsistências e na Manutenção
-- 📊 Dashboards: filtro OU e dia da semana, pausas de lanche e entre turnos, domingos e feriados por departamento
-- 🗄️ Integração por banco de dados pelo agente local, e turnover e views na API
-- ⏰ Excedente diário nas faixas de extras e horas previstas fora do feriado na virada do dia
-- 🏦 Desconto em folha do saldo do mês do banco de horas
-- 📟 AFD das marcações do aplicativo e da web
-- 🔔 Testar regras de alerta e notificações em janela
-- 🔄️ Integração com modelo Biometrus Passfinger 2040 pelo agente
-
-## Escala 5x2 ✨
-
-Tudo o que é preciso para passar da escala 6x1 para a 5x2 num lugar só, com um assistente que adequa os horários em massa.
-
-- Novo botão **Escala 5x2** no menu Principal, com atalhos para Horários para a 5x2, Simulador da redução, Regras e coberturas, Planejamento, Transição 6x1 → 5x2 e Trocas/Afastamentos.
-- Página **Escala 5x2** com as datas da virada (16/12/2026 e 16/12/2027, com os dias que faltam) e o limite diário de 8h, o passo a passo no sistema (ajustar os horários, importar a convenção, montar a escala, trocas e domingos), as ferramentas (simulador, acompanhamento da transição e a Calculadora, que abre numa janela com os exemplos da 5x2) e a documentação, com o guia "Escala 5x2 na prática". Cada passo tem o botão da tela, o "Como fazer" e a demonstração guiada.
-- Assistente **Horários para a 5x2**, com prévia antes de gravar: nos horários de uma carga semanal, escolhe o dia do 2º DSR e aumenta ou diminui os minutos dos turnos (fixos ou até a meta de 42h ou 40h), na saída, na entrada, nas duas pontas ou no retorno do intervalo. A prévia mostra a semana antes e depois e avisa dia acima de 8h e descanso menor que 11h.
-- Grava alterando os horários a partir de um mês (os anteriores ficam numa cópia inativa) ou criando horários novos "(5x2)", e troca o quadro de quem está no horário antigo a partir de um mês ou de uma data, com o recálculo na fila e o histórico de cada gravação.
-- A pesquisa global acha a página por 6x1, 5x2, EC 141, 42 horas e redução de jornada.
-
-- Página Escala 5x2: datas, passo a passo e documentação:
-
-  ![image](imagens/cloud_pr3705_imagem1.jpg)
-
-- Botão Escala 5x2 no menu Principal:
-
-  ![image](imagens/cloud_pr3705_imagem2.jpg)
-
-- Horários para a 5x2: prévia do ajuste, com o sábado de 2º DSR e a meta de 42h:
-
-  ![image](imagens/cloud_pr3705_imagem3.jpg)
-
-- Prévia da troca de quadro a partir de 16/12/2026:
-
-  ![image](imagens/cloud_pr3705_imagem4.jpg)
-
-- Histórico das gravações do assistente:
-
-  ![image](imagens/cloud_pr3705_imagem5.jpg)
-
-- Calculadora em janela na página, com os exemplos da 5x2:
-
-  ![image](imagens/cloud_pr3730_imagem1.jpg)
-
-- O assistente de horários no passo 2:
-
-  ![image](imagens/cloud_pr3730_imagem2.jpg)
-
-## Escalas
-
-- Nova regra **Folguista**: o folguista só trabalha no dia em que um dos titulares que ele cobre não trabalha. Como obrigatória, vira pendência que bloqueia; como preferência, só avisa. O gerador distribui as folgas dos titulares em dias diferentes para o folguista ter onde entrar.
-- **Coberturas**: **Copiar de outra loja** no editor do setor e **Copiar para outra loja** com os setores escolhidos.
-- **Turno de referência por dia da semana** (e nos feriados): o turno de domingo reduzido não entra mais nos dias da semana. Na regra de Folgas, os **dias sem folga** (por exemplo, o sábado de maior movimento).
-- O gerador espalha a falta entre os horários e evita horário sem ninguém; quem tem contrato de até 30h por semana ou é aprendiz recebe turno com a jornada do próprio horário; a semana que começa no mês anterior usa o planejamento daquele mês; e o resumo explica a falta nos domingos e avisa aprendiz com vínculo diferente no cadastro.
-- Feriado de folga não conta mais como DSR da semana, e a regra de folgas que começa no meio da semana vale na semana inteira. Nova regra de folga a mais para quem trabalha um mínimo de domingos no período, lida também da convenção.
-- **Importar convenção**: a leitura dos PDFs roda em segundo plano (dá para fechar a janela e voltar pelo aviso da tarefa), gravar uma política com um PDF novo gera as regras das cláusulas, e a política que ficou sem regras tem o botão "Gerar regras pelos PDFs".
-- O relatório de escalas ganhou o filtro **Setor** na barra, e o Assistente abre o relatório do setor no mês pedido.
-- As demonstrações guiadas das escalas foram separadas por tela (Regras e coberturas, Demanda, Planejamento e Trocas/Afastamentos), cada uma no Treinamentos da própria tela, e atualizadas com as opções novas.
-
-- Cadastro da regra Folguista:
-
-  ![image](imagens/cloud_pr3625_imagem1.png)
-
-- A folguista trabalhando com as titulares também trabalhando: cada dia vira pendência:
-
-  ![image](imagens/cloud_pr3625_imagem2.png)
-
-- Com a folga das titulares, os dias da folguista deixam de ter pendência:
-
-  ![image](imagens/cloud_pr3625_imagem3.png)
-
-- Copiar coberturas para outra loja:
-
-  ![image](imagens/cloud_pr3637_imagem1.png)
-
-- Copiar de outra loja no editor do setor:
-
-  ![image](imagens/cloud_pr3637_imagem2.png)
-
-- Faixas copiadas, prontas para salvar:
-
-  ![image](imagens/cloud_pr3637_imagem3.png)
-
-- Domingo gerado sem horário vazio:
-
-  ![image](imagens/cloud_pr3637_imagem4.png)
-
-- Regra de folga por domingos trabalhados:
-
-  ![image](imagens/cloud_pr3637_imagem5.png)
-
-- Aviso de quem completou os domingos do período:
-
-  ![image](imagens/cloud_pr3637_imagem6.png)
-
-- Turno de domingo com os dias marcados:
-
-  ![image](imagens/cloud_pr3679_imagem1.png)
-
-- Lista de turnos com a coluna Dias:
-
-  ![image](imagens/cloud_pr3679_imagem2.png)
-
-- Regra de Folgas com o sábado sem folga:
-
-  ![image](imagens/cloud_pr3679_imagem3.png)
-
-- Resumo da geração sem pendência que bloqueia:
-
-  ![image](imagens/cloud_pr3679_imagem4.png)
-
-- Todos trabalhando nos sábados, com as folgas da semana do Ano Novo em outros dias:
-
-  ![image](imagens/cloud_pr3679_imagem5.png)
-
-- Aviso dos aprendizes com outro vínculo no cadastro:
-
-  ![image](imagens/cloud_pr3679_imagem6.png)
-
-- Os aprendizes com turnos de 4h:
-
-  ![image](imagens/cloud_pr3679_imagem7.png)
-
-- Botões de turno no domingo, com o turno de domingo:
-
-  ![image](imagens/cloud_pr3679_imagem8.png)
-
-- E na segunda, sem ele:
-
-  ![image](imagens/cloud_pr3679_imagem9.png)
-
-- Convenção marcada na importação, com o "Ler e montar regras" liberado:
-
-  ![image](imagens/cloud_pr3649_imagem1.png)
-
-- Conferência da convenção com os municípios e as lojas:
-
-  ![image](imagens/cloud_pr3649_imagem2.png)
-
-- O aviso da tarefa reabre a conferência:
-
-  ![image](imagens/cloud_pr3649_imagem3.png)
-
-- "Gerar regras pelos PDFs" na política:
-
-  ![image](imagens/cloud_pr3649_imagem4.png)
-
-- Relatório de escalas filtrado pelo setor:
-
-  ![image](imagens/cloud_pr3696_imagem1.png)
-
-- Treinamentos de Regras e coberturas, só com a demonstração dela:
-
-  ![image](imagens/cloud_pr3664_imagem1.png)
-
-- Passo do Importar convenção:
-
-  ![image](imagens/cloud_pr3664_imagem2.png)
-
-- Cobertura de um setor, faixa por faixa:
-
-  ![image](imagens/cloud_pr3664_imagem3.png)
-
-- Demanda: a previsão com a curva do dia:
-
-  ![image](imagens/cloud_pr3664_imagem4.png)
-
-- Treinamentos do Planejamento:
-
-  ![image](imagens/cloud_pr3664_imagem5.png)
-
-- Na grade, pelo Ajuda › Treinamentos:
-
-  ![image](imagens/cloud_pr3664_imagem6.png)
-
-- Detalhe do dia com o Editar:
-
-  ![image](imagens/cloud_pr3664_imagem7.png)
-
-- Trocas/Afastamentos: os dias que compensam no Trocar domingos:
-
-  ![image](imagens/cloud_pr3664_imagem8.png)
-
-- Card das Escalas inteligentes abrindo a demonstração do Planejamento:
-
-  ![image](imagens/cloud_pr3664_imagem9.png)
-
-## Espelho e folha de um intervalo de dias ✨
-
-- **Espelho de um intervalo de dias**: na Manutenção, a seta ao lado do Imprimir traz "Intervalo de dias…", e na geração dos espelhos, a opção "Gerar só um intervalo de dias". O intervalo pode ir até 30 dias antes e depois do período; com até 31 dias sai num espelho só, com os mesmos totais da Manutenção para o intervalo. Ele não substitui o espelho do mês nem vai para assinatura.
-- **Exportar para a folha um intervalo de dias**: o seletor de período da exportação ganhou o intervalo de datas, e os arquivos saem só com aqueles dias, com os totais da Manutenção. O intervalo fica no histórico e volta ao carregar uma exportação anterior, que agora traz também o layout e os filtros.
-- Com a grade carregada num intervalo, o Imprimir da Manutenção gera o espelho do intervalo.
-
-- O Intervalo de dias no menu do Imprimir:
-
-  ![image](imagens/cloud_pr3636_imagem1.png)
-
-- O calendário limitado ao período carregado:
-
-  ![image](imagens/cloud_pr3636_imagem2.png)
-
-- Espelho de 01/11 a 09/11, com os totais desses dias:
-
-  ![image](imagens/cloud_pr3636_imagem3.png)
-
-- A opção de intervalo na geração dos espelhos:
-
-  ![image](imagens/cloud_pr3636_imagem4.png)
-
-- Intervalo além do período na Manutenção:
-
-  ![image](imagens/cloud_pr3666_imagem1.png)
-
-- Exportação da folha de um intervalo de dias:
-
-  ![image](imagens/cloud_pr3678_imagem1.png)
-
-## Folha de pagamento
-
-- **Conferência da folha** (Fechamento › Exportar para folha › Conferência da folha): cada exportação fica gravada com mês, layout, filtros, arquivos e quem gerou, e cada item exportado com o colaborador, o evento, o valor e a linha exatamente como saiu no arquivo — inclusive os eventos zerados que não foram para o arquivo. A tela tem totais, filtros e respeita o filtro global, e o dashboard **Exportação da folha** está na loja.
-- Campos novos no layout: **Horas extras intrajornada**, **Horas de sobreaviso**, as extras de sobreaviso e de viagem (úteis/não úteis, diurnas/noturnas, com a faixa do percentual) e **Horas trabalhadas na data do feriado**, que na jornada que passa da meia-noite conta só o trecho dentro do feriado (também nas regras de prêmio).
-- Formato **Dia (Int)** no afastamento: o afastamento em dias sai como hora (1 dia = `0100`), direto pelo código na folha.
-- "Dias de afastamentos" e "Horas de afastamento" com a condição de sigla mandam só os dias daquela sigla.
-- Horas de sobreaviso descontam as extras de sobreaviso mesmo trabalhadas fora da faixa.
-
-- Conferência da exportação, com a linha como saiu no arquivo:
-
-  ![image](imagens/cloud_pr3641_imagem1.jpg)
-
-- Só os eventos não exportados:
-
-  ![image](imagens/cloud_pr3641_imagem2.png)
-
-- Atalho para a conferência na tela de exportação:
-
-  ![image](imagens/cloud_pr3641_imagem3.png)
-
-- Dashboard da exportação da folha:
-
-  ![image](imagens/rx_pr174_imagem1.png)
-
-- Campo Horas extras intrajornada no layout:
-
-  ![image](imagens/cloud_pr3605_imagem1.png)
-
-- Linha configurada com o evento:
-
-  ![image](imagens/cloud_pr3605_imagem2.png)
-
-- Prévia da exportação com as extras intrajornada:
-
-  ![image](imagens/cloud_pr3605_imagem3.png)
-
-- Campos de extras de sobreaviso e viagem no layout:
-
-  ![image](imagens/cloud_pr3682_imagem1.png)
-
-- Horas de sobreaviso já descontadas das extras de sobreaviso:
-
-  ![image](imagens/cloud_pr3682_imagem2.png)
-
-- Campo Horas trabalhadas na data do feriado:
-
-  ![image](imagens/cloud_pr3733_imagem1.png)
-
-- Exportação com o campo novo:
-
-  ![image](imagens/cloud_pr3733_imagem2.png)
-
-- Antes: o dia de atestado saía como inteiro:
-
-  ![image](imagens/cloud_pr3726_imagem1.png)
-
-- Formato na folha Dia (Int):
-
-  ![image](imagens/cloud_pr3726_imagem2.png)
-
-- Depois: 1 dia sai 0100:
-
-  ![image](imagens/cloud_pr3726_imagem3.png)
-
-- O evento do atestado com a condição de sigla, igual ao sistema anterior:
-
-  ![image](imagens/calc_pr591_imagem1.png)
-
-## Horários, cálculo e banco de horas
-
-- **Excedente no dia** (Horários › Extras 1): o que passa das horas configuradas num dia útil é pago no percentual da linha, fora das faixas e do saldo do período — por exemplo, 50% até 35 horas no mês, 75% depois e 100% para o que passar de 2 horas no dia.
-- **Horas previstas fora do feriado na virada do dia** (Extras 2): na jornada que passa da meia-noite com só um dos lados no feriado, as previstas são só as de fora do feriado, e o trabalhado no feriado vira extra não útil. Funciona com Início e Fim do dia.
-- **Desconto em folha do saldo do mês do banco de horas**: na configuração de BH, avisar no início do mês quem passou do limite mínimo (descontar o saldo negativo) ou do máximo (pagar o positivo). O aviso abre a quitação com a nova opção **Saldo do mês**, que lança as horas com o sinal trocado e deixa de fora quem já teve o lançamento.
-- Trocar o horário a partir de uma data de um mês seguinte mantém o mês aberto com o horário anterior.
-- Horário com escala especial volta a abrir na Manutenção e a calcular, e períodos de banco de horas sobrepostos (colaborador duas vezes em BH › Totais) são corrigidos.
-- Layout de totais: guias verticais e, em cada item, **Vale em** (Manutenção e espelho, Só na Manutenção ou Só no espelho), para esconder ou renomear um total só no espelho.
-
-- Seção Excedente no dia no horário:
-
-  ![image](imagens/cloud_pr3581_imagem1.png)
-
-- Opção no cadastro do horário:
-
-  ![image](imagens/cloud_pr3697_imagem1.png)
-
-- Dia de feriado calculado pela opção:
-
-  ![image](imagens/cloud_pr3697_imagem2.png)
-
-- Início do dia no horário:
-
-  ![image](imagens/cloud_pr3697_imagem3.png)
-
-- O mesmo dia calculado com o Início do dia:
-
-  ![image](imagens/cloud_pr3697_imagem4.png)
-
-- Configuração de BH com a opção do saldo negativo:
-
-  ![image](imagens/cloud_pr3506_imagem1.png)
-
-- Quitação pelo saldo do mês:
-
-  ![image](imagens/cloud_pr3506_imagem2.png)
-
-- Resultado da quitação:
-
-  ![image](imagens/cloud_pr3506_imagem3.png)
-
-- Troca de horário a partir de 13/12:
-
-  ![image](imagens/cloud_pr3658_imagem1.png)
-
-- Novembro mantido com o horário anterior:
-
-  ![image](imagens/cloud_pr3658_imagem2.jpg)
-
-- Dezembro com o horário novo:
-
-  ![image](imagens/cloud_pr3658_imagem3.jpg)
-
-- O horário anterior por período até a véspera:
-
-  ![image](imagens/cloud_pr3658_imagem4.png)
-
-- Layout de totais com guias verticais e o Vale em:
-
-  ![image](imagens/cloud_pr3630_imagem3.png)
-
-- Total marcado para valer só no espelho:
-
-  ![image](imagens/cloud_pr3630_imagem4.png)
-
-- Coluna vazia que pode ser excluída:
-
-  ![image](imagens/cloud_pr3630_imagem5.png)
-
-## Documentos e advertências ✨
-
-- **Modelos de documento** (Documentos › Modelos): o texto usa os dados do colaborador como campos e formatação (negrito, títulos, tabelas, linhas de assinatura), com o documento pronto ao lado. Finalidades geral, comunicado, aniversário, advertência e suspensão, cada uma com um texto inicial.
-- **Gerar documento** no menu do colaborador (lista, Manutenção, Inconsistências e Consulta diária): na advertência e na suspensão escolhem-se as inconsistências do período; o PDF vai para os documentos do colaborador, pode pedir assinatura, fica no histórico e pode ir por e-mail. **Documentos › Enviar** faz o mesmo para vários colaboradores.
-- **Ocorrências acumuladas** (Ponto › Inconsistências › Acumuladas): quantidade e horas de cada tipo por colaborador, zerando a cada advertência, com a advertência gerada direto dos marcados.
-- Painel do colaborador aberto pelo cadastro: o documento pendente abre só para ver. O cadastro de categorias tem a categoria restrita, as roles e a finalidade.
-
-- Cadastro do modelo com a pré-visualização:
-
-  ![image](imagens/cloud_pr3729_imagem1.png)
-
-- Gerar advertência escolhendo as inconsistências:
-
-  ![image](imagens/cloud_pr3729_imagem2.png)
-
-- Gerar suspensão com os dias e a data de retorno:
-
-  ![image](imagens/cloud_pr3729_imagem3.png)
-
-- Ocorrências acumuladas:
-
-  ![image](imagens/cloud_pr3729_imagem4.png)
-
-- Advertência gerada a partir dos marcados:
-
-  ![image](imagens/cloud_pr3729_imagem5.png)
-
-- Cadastro da categoria com a restrição, as roles e a finalidade:
-
-  ![image](imagens/cloud_pr3661_imagem1.png)
-
-- Documento aguardando assinatura no painel do colaborador:
-
-  ![image](imagens/cloud_pr3661_imagem2.png)
-
-- Tela de assinatura só para ver:
-
-  ![image](imagens/cloud_pr3661_imagem3.png)
-
-- Janela rápida de categorias:
-
-  ![image](imagens/cloud_pr3661_imagem4.png)
-
-- Barra no lugar do "Authorizing…":
-
-  ![image](imagens/cloud_pr3661_imagem5.png)
-
-## Manutenção em lote em etapas
-
-- A Manutenção em lote passa a ter quatro etapas — **Colaboradores**, **Dias**, **O que alterar** e **Conferir e aplicar** —, com o que foi escolhido no título de cada uma e o Avançar só com a etapa completa.
-- **Modelos**: o lançamento pode ser salvo como modelo (o horário de um departamento, a licença amamentação…) e carregado depois, para todos ou só para quem criou.
-
-- Etapa Colaboradores com os modelos:
-
-  ![image](imagens/cloud_pr3684_imagem1.png)
-
-- Modelo sem período abre na etapa Dias:
-
-  ![image](imagens/cloud_pr3684_imagem2.png)
-
-- O que alterar, preenchido pelo modelo:
-
-  ![image](imagens/cloud_pr3684_imagem3.png)
-
-- Conferir e aplicar com a prévia:
-
-  ![image](imagens/cloud_pr3684_imagem4.png)
-
-- Menu Modelos:
-
-  ![image](imagens/cloud_pr3684_imagem5.png)
-
-- Salvar como modelo:
-
-  ![image](imagens/cloud_pr3684_imagem6.png)
-
-## Consultas, visões e filtros
-
-- **Visões** na Consulta diária, nas Inconsistências e na Manutenção, como nas listas: as do sistema e as personalizadas, que podem guardar o filtro da tela. A impressão sai com as colunas da visão aberta.
-- Botão **Imprimir** na Consulta diária, nas Inconsistências e na lista de Manutenções, com os mesmos filtros e ordem da tela, e **Consultas relacionadas**, com os widgets dos dashboards que usam a mesma consulta. **Criar consulta personalizada** monta um widget com as colunas da tela. A pesquisa global acha dashboards e widgets.
-- Filtros: a lista de usuários mostra o filtro de cada um; a opção **(Meu)** vale a lotação do colaborador ligado ao usuário; o campo **Código na folha** acha quem está sem o código; e a visão da lista pode guardar um filtro.
-- Espelhos com o botão de filtro das outras telas, valendo na lista, nos totais e nas ações.
-- Pendências do ponto: com o controle de justificativa ligado, o motivo é obrigatório ao incluir ou alterar a solicitação.
-- **Campos customizáveis**: o nome não muda mais ao editar, aparece sem o "CC", tem filtro de situação, e o inativo some da guia do colaborador e da edição em lote, que segue o filtro global.
-- **Histórico do colaborador**: botão Imprimir na guia Histórico e o widget na loja de dashboards.
-- **Contatos adicionais** do colaborador: botões por tipo, telefone formatado, atalho para ligar, WhatsApp ou e-mail e o tipo "Contato de emergência". Campos de CPF, PIS, CNPJ e RG aceitam o documento colado de qualquer jeito.
-
-- Seletor de visão da Consulta diária:
-
-  ![image](imagens/cloud_pr3736_imagem1.png)
-
-- Os filtros do dia dentro do botão de filtro:
-
-  ![image](imagens/cloud_pr3736_imagem2.png)
-
-- Nova visão guardando o filtro da tela:
-
-  ![image](imagens/cloud_pr3736_imagem3.png)
-
-- Visão das inconsistências reaberta já filtrada:
-
-  ![image](imagens/cloud_pr3736_imagem4.png)
-
-- Impressão com as colunas da visão:
-
-  ![image](imagens/cloud_pr3736_imagem5.png)
-
-- Visão gravada na Manutenção:
-
-  ![image](imagens/cloud_pr3736_imagem6.png)
-
-- Consultas relacionadas na Consulta diária:
-
-  ![image](imagens/cloud_pr3662_imagem1.png)
-
-- Criar consulta personalizada:
-
-  ![image](imagens/cloud_pr3662_imagem2.png)
-
-- O widget criado no dashboard:
-
-  ![image](imagens/cloud_pr3662_imagem3.png)
-
-- Impressão da Consulta diária:
-
-  ![image](imagens/cloud_pr3662_imagem4.png)
-
-- Fim da impressão, com os totais:
-
-  ![image](imagens/cloud_pr3662_imagem5.png)
-
-- Impressão das Inconsistências:
-
-  ![image](imagens/cloud_pr3662_imagem6.png)
-
-- Impressão da lista de Manutenções:
-
-  ![image](imagens/cloud_pr3662_imagem7.png)
-
-- Pesquisa global encontrando dashboards e widgets:
-
-  ![image](imagens/cloud_pr3662_imagem8.png)
-
-- Coluna Filtro na lista de usuários:
-
-  ![image](imagens/cloud_pr3640_imagem1.png)
-
-- "(Meu)" no filtro de setor:
-
-  ![image](imagens/cloud_pr3640_imagem2.png)
-
-- Filtro por código na folha vazio:
-
-  ![image](imagens/cloud_pr3640_imagem3.png)
-
-- Visão com filtro:
-
-  ![image](imagens/cloud_pr3640_imagem4.png)
-
-- Colaboradores sem código da folha:
-
-  ![image](imagens/cloud_pr3640_imagem5.png)
-
-- Espelhos com o botão de filtro:
-
-  ![image](imagens/cloud_pr3630_imagem1.png)
-
-- Espelhos filtrados por estabelecimento:
-
-  ![image](imagens/cloud_pr3630_imagem2.png)
-
-- Motivo obrigatório ao incluir uma pendência:
-
-  ![image](imagens/cloud_pr3630_imagem6.png)
-
-- Motivo obrigatório no Inserir marcação:
-
-  ![image](imagens/cloud_pr3630_imagem7.png)
-
-- Lista de campos customizáveis:
-
-  ![image](imagens/cloud_pr3686_imagem1.png)
-
-- Edição de campo com o nome travado:
-
-  ![image](imagens/cloud_pr3686_imagem2.png)
-
-- Novo campo:
-
-  ![image](imagens/cloud_pr3686_imagem3.png)
-
-- Filtro de inativos:
-
-  ![image](imagens/cloud_pr3686_imagem4.png)
-
-- Atalhos na guia Customizável do colaborador:
-
-  ![image](imagens/cloud_pr3686_imagem5.png)
-
-- Edição em lote com o filtro global:
-
-  ![image](imagens/cloud_pr3686_imagem6.png)
-
-- Imprimir na guia Histórico do colaborador:
-
-  ![image](imagens/cloud_pr3613_imagem1.png)
-
-- Folha A4 do histórico:
-
-  ![image](imagens/cloud_pr3613_imagem2.png)
-
-- Widget Histórico do Colaborador:
-
-  ![image](imagens/cloud_pr3613_imagem3.png)
-
-## Dashboards
-
-- **Filtro OU** nos widgets (domingo OU feriado, por exemplo) e **dia da semana** nos campos de data, com os filtros avançados em chips e a opção de desligar sem apagar.
-- **Pausas de lanche acima do limite** e **pausas entre turnos** (café registrado como saída e entrada), por pausa e por colaborador, seguindo a regra "Lanche acima de 10min", nova sugestão nas regras de inconsistência.
-- **Domingos e feriados trabalhados** por colaborador e por departamento, com os horários do dia, **Folgas por data de troca** e o dashboard "Domingos, feriados e folgas" na loja.
-- Nos Dashboards Gerenciais, o filtro global em uso aparece ao lado do título, com o botão para trocar. Campos customizáveis inativos não aparecem mais na lista dos widgets, e valores decimais saem com vírgula.
-- O rodapé do espelho usa a observação das Configurações (ou a do horário, ou a dos motoristas), em várias linhas, mantendo a página única.
-
-- Filtro domingo OU feriado:
-
-  ![image](imagens/cloud_pr3740_imagem1.png)
-
-- Os domingos e feriados na tabela:
-
-  ![image](imagens/cloud_pr3740_imagem2.png)
-
-- Filtro desligado:
-
-  ![image](imagens/cloud_pr3740_imagem3.png)
-
-- Dia da semana no filtro da coluna Data:
-
-  ![image](imagens/cloud_pr3740_imagem4.png)
-
-- Sugestão "Lanche acima de 10min":
-
-  ![image](imagens/cloud_pr3654_imagem1.png)
-
-- Pausas de lanche nas inconsistências:
-
-  ![image](imagens/cloud_pr3654_imagem2.png)
-
-- Widget das pausas de lanche:
-
-  ![image](imagens/cloud_pr3654_imagem3.png)
-
-- Pausas de lanche por colaborador:
-
-  ![image](imagens/cloud_pr3654_imagem4.jpg)
-
-- Pausas de lanche por dia:
-
-  ![image](imagens/cloud_pr3654_imagem5.jpg)
-
-- Pausas entre turnos acima do limite:
-
-  ![image](imagens/cloud_pr3742_imagem1.jpg)
-
-- Pausas entre turnos por colaborador:
-
-  ![image](imagens/cloud_pr3742_imagem2.jpg)
-
-- Domingos e feriados trabalhados:
-
-  ![image](imagens/cloud_pr3660_imagem1.png)
-
-- Domingos e feriados por departamento:
-
-  ![image](imagens/cloud_pr3660_imagem2.png)
-
-- Folgas por data de troca:
-
-  ![image](imagens/cloud_pr3660_imagem3.png)
-
-- Widget de domingos e feriados por departamento, com os horários:
-
-  ![image](imagens/cloud_pr3724_imagem1.png)
-
-- Os widgets novos na loja:
-
-  ![image](imagens/rx_pr177_imagem1.png)
-
-- Widget de folgas e o dashboard na loja:
-
-  ![image](imagens/rx_pr177_imagem2.png)
-
-- Dashboard Domingos, feriados e folgas:
-
-  ![image](imagens/rx_pr177_imagem3.png)
-
-- A loja com a capa nova:
-
-  ![image](imagens/rx_pr179_imagem2.png)
-
-- Filtro global ao lado do título no Gerencial:
-
-  ![image](imagens/cloud_pr3655_imagem1.png)
-
-- Campos sem os inativos:
-
-  ![image](imagens/cloud_pr3655_imagem2.png)
-
-- Espelho com a observação das Configurações:
-
-  ![image](imagens/cloud_pr3695_imagem1.png)
-
-- Observação do horário no rodapé:
-
-  ![image](imagens/cloud_pr3695_imagem2.png)
-
-- Espelho dos motoristas com observação longa, em retrato:
-
-  ![image](imagens/cloud_pr3695_imagem3.png)
-
-- E em paisagem:
-
-  ![image](imagens/cloud_pr3695_imagem4.png)
-
-## Integrações e API
-
-- **Integração por banco de dados**: em Integrações › Conexões de banco de dados, o banco de outro sistema (SQL Server, PostgreSQL, MySQL, Firebird ou Oracle) com a consulta que o agente local vai rodar — só leitura, com a senha guardada protegida e o "Testar consulta". O layout de integração pode ler da conexão em vez de um arquivo, e o agente consulta sozinho nos horários escolhidos; resultado igual ao anterior não é gravado de novo.
-- API e MCP: consulta de **turnover e absenteísmo** por estabelecimento ou departamento, e consulta de **qualquer view do banco pelo nome**, com uma permissão para cada na chave de API. Horas a partir de 100 não saem mais cortadas.
-- **AFD do aplicativo e da web** (Arquivos fiscais): o arquivo fiscal das marcações do aplicativo e/ou da web, no layout da Portaria 671, com a assinatura digital.
-
-- Cadastro da conexão:
-
-  ![image](imagens/cloud_pr3627_imagem1.png)
-
-- Testar consulta:
-
-  ![image](imagens/cloud_pr3627_imagem2.png)
-
-- Origem dos dados na importação:
-
-  ![image](imagens/cloud_pr3627_imagem3.png)
-
-- Sugerir campos pelas colunas da consulta:
-
-  ![image](imagens/cloud_pr3627_imagem4.png)
-
-- Teste do layout:
-
-  ![image](imagens/cloud_pr3627_imagem5.png)
-
-- Card do painel com Consultar o banco:
-
-  ![image](imagens/cloud_pr3627_imagem6.png)
-
-- Execução com Consultar de novo:
-
-  ![image](imagens/cloud_pr3627_imagem7.png)
-
-- Integração do agente do tipo Consulta a banco de dados:
-
-  ![image](imagens/cloud_pr3627_imagem8.png)
-
-- Arquivos recebidos da rodada agendada:
-
-  ![image](imagens/cloud_pr3627_imagem9.png)
-
-- No tema escuro:
-
-  ![image](imagens/cloud_pr3627_imagem10.png)
-
-- As permissões novas na chave de API:
-
-  ![image](imagens/cloud_pr3685_imagem1.png)
-
-- Arquivos fiscais com a opção AFD:
-
-  ![image](imagens/cloud_pr3643_imagem1.png)
-
-- AFD gerado:
-
-  ![image](imagens/cloud_pr3643_imagem2.png)
-
-## Coletores
-
-- O **envio de colaboradores** ao coletor mostra cada colaborador (enviado, enviando, falta ou falhou, com o motivo) e o resumo no fim; depois confere os desligados que continuam no equipamento e oferece o **Excluir desligados**.
-- Coletor **Biometrus Passfinger 2040** pelo agente local: marcações, status, relógio e cadastro de colaboradores. O campo Marca mostra se cada marca funciona direto, pelo agente ou pelos dois.
-
-- Envio em andamento, colaborador a colaborador:
-
-  ![image](imagens/cloud_pr3738_imagem1.png)
-
-- Resultado com as falhas e o aviso dos desligados:
-
-  ![image](imagens/cloud_pr3738_imagem2.png)
-
-- Excluir desligados:
-
-  ![image](imagens/cloud_pr3738_imagem3.png)
-
-- Lista de marcas com o suporte de cada uma:
-
-  ![image](imagens/cloud_pr3713_imagem1.jpg)
-
-- Pesquisa por "direto":
-
-  ![image](imagens/cloud_pr3713_imagem2.png)
-
-## Alertas e notificações
-
-- **Testar a regra** no cadastro do alerta: um aviso de exemplo, sem dado real, para um e-mail informado (que recebe também a lista de quem receberia) ou para os perfis da regra. Dá para testar antes de salvar.
-- Notificações podem abrir numa **janela**, que aparece sozinha no próximo acesso; o aviso de feedback concluído também abre em janela.
-
-- Testar a regra pelos perfis:
-
-  ![image](imagens/cloud_pr3647_imagem1.png)
-
-- Teste com e-mail:
-
-  ![image](imagens/cloud_pr3647_imagem2.png)
-
-- A notificação aberta numa janela:
-
-  ![image](imagens/cloud_pr3663_imagem1.png)
-
-- Notificação lida no sino:
-
-  ![image](imagens/cloud_pr3663_imagem2.png)
-
-- Aviso de feedback aberto na janela:
-
-  ![image](imagens/cloud_pr3663_imagem4.png)
-
-## Assistente e calculadora
-
-- O Assistente abre a Manutenção do colaborador para imprimir o espelho, monta a visão do espelho com as colunas pedidas (só o Saldo, sem Extras e Faltas) e mostra quem está sem código na folha. A visão do espelho ganhou as colunas Extras, Faltas e Saldo.
-- Calculadora: exemplo de **adicional noturno**, horas de um dia para outro (`23:00 às 05:00` = 6:00) e hora dividida por hora dando número.
-
-- Cartão do Assistente que abre a Manutenção para imprimir o espelho:
-
-  ![image](imagens/cloud_pr3624_imagem1.png)
-
-- Cartão com o link do relatório de escalas do setor:
-
-  ![image](imagens/cloud_pr3696_imagem2.png)
-
-- Visão do espelho proposta pelo Assistente:
-
-  ![image](imagens/cloud_pr3696_imagem3.png)
-
-- Editor da visão com os campos novos:
-
-  ![image](imagens/cloud_pr3696_imagem4.png)
-
-- Espelho só com o Saldo nos dias:
-
-  ![image](imagens/cloud_pr3696_imagem5.png)
-
-- Assistente com quem está sem código na folha:
-
-  ![image](imagens/cloud_pr3640_imagem6.png)
-
-- Menu Exemplos com o Adicional noturno:
-
-  ![image](imagens/cloud_pr3623_imagem1.png)
-
-- Exemplo do adicional noturno calculado:
-
-  ![image](imagens/cloud_pr3623_imagem2.png)
-
-- Virada do dia na calculadora:
-
-  ![image](imagens/cloud_pr3623_imagem3.png)
-
-## Permissões e segurança
-
-- Nova permissão **Acessar portal do colaborador**: libera o portal para as permissões criadas pelo cliente (como "Líder de setor"). As permissões que já existem recebem a nova permissão na atualização, e dentro do portal quem também usa a gestão tem o botão para voltar a ela.
-
-- Antes: sem o botão do portal:
-
-  ![image](imagens/cloud_pr3744_imagem1.png)
-
-- O modelo Colaborador marcando a permissão:
-
-  ![image](imagens/cloud_pr3744_imagem2.png)
-
-- Depois: o botão do portal na barra do topo:
-
-  ![image](imagens/cloud_pr3744_imagem3.png)
-
-- O portal com o botão de volta para a gestão:
-
-  ![image](imagens/cloud_pr3744_imagem4.png)
-
-## Outras melhorias e correções
-
-- Balão de ajuda legível no tema escuro, e campos cortados ajustados em vários cadastros (layout da folha, horários, justificativa de extras).
-- Pendências: a coluna "Usuário" volta a mostrar quem aprovou ou recusou, médico e CID só nos afastamentos que pedem, e as listas não abrem mais sem as informações dos registros.
-- O chat do suporte carrega só quando é aberto, e o sistema abre mais rápido para quem acessa mais de um cliente no mesmo navegador.
-
-- Balão de ajuda no tema escuro, antes:
-
-  ![image](imagens/cloud_pr3610_imagem1.png)
-
-- E depois:
-
-  ![image](imagens/cloud_pr3610_imagem2.png)
-
-- Campos do layout da folha:
-
-  ![image](imagens/cloud_pr3610_imagem3.png)
-
-- Grade de horários com o Local:
-
-  ![image](imagens/cloud_pr3610_imagem4.png)
-
-- Adicional noturno:
-
-  ![image](imagens/cloud_pr3610_imagem5.png)
-
-- Tolerância por entrada e saída:
-
-  ![image](imagens/cloud_pr3610_imagem6.png)
-
-- Pendências com as colunas dos registros preenchidas:
-
-  ![image](imagens/cloud_pr3741_imagem1.jpg)
-
-- Chat do suporte aberto pelo menu:
-
-  ![image](imagens/cloud_pr3718_imagem1.png)

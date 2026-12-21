@@ -1,3 +1,16 @@
+# 16/12/2026
+
+Versão **1.0.33** do Símix Agente (Windows). No canal beta, saiu como 1.0.34.
+
+## Resumo
+
+- 🔄 Sincronização de vários coletores de uma vez volta a enviar as marcações de todos
+
+## Correções
+
+- O agente volta a enviar as marcações de **todos os coletores** para o Símix Ponto, sincronizando todos de uma vez (pelo horário agendado ou pelo botão) ou um por vez, quantas vezes for preciso. Antes, só o primeiro envio de cada sincronização passava e os demais coletores mostravam erro.
+- Quando o endereço da nuvem ou o tempo de espera mudam, a conexão é refeita e o login acontece de novo, em vez de dar erro.
+
 # 30/11/2026
 
 Versão **1.0.31** do Símix Agente (Windows). No canal beta, saiu como 1.0.32.

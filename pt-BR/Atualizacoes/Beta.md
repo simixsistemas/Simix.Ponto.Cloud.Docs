@@ -347,7 +347,11 @@ Primeira entrega do módulo de férias: saldo por período aquisitivo calculado 
 - **Pedido de férias pelo colaborador**: no portal (item Férias), o colaborador escolhe o período, o início, os dias, a venda e o adiantamento do 13º, já vendo as regras de antecedência e as datas que não podem iniciar. O pedido vai para a guia **Férias** das Pendências e segue a aprovação da empresa (simples, dupla com gestor e RH, ou automática); aprovado, as férias são programadas e vão para o espelho. O colaborador acompanha e pode cancelar enquanto não for aprovado, e os avisos chegam ao gestor e ao colaborador.
 - O **Calendário** mostra as férias programadas, com chip para filtrar. Novo evento de alerta "Programada, remarcada ou cancelada", e a rotina Férias oferece os eventos do pedido.
 - O **"Tirar até"** mostra a data real: o último dia para começar as férias e ainda terminar dentro do período concessivo. A contagem, os cards Vencidas e A vencer e os alertas contam por ela, e o ajuste manual na ficha passou a se chamar "Alterar fim do concessivo". Ajuste de saldo lançado errado pode ser excluído na ficha.
-- **Início das férias (data-base)** no cadastro do colaborador (guia Principal, em Contrato de trabalho), para o estagiário efetivado no mesmo cadastro: a admissão continua a do estágio e os períodos aquisitivos contam da data informada. Vazio, as férias contam da admissão. Ao salvar, as férias são recalculadas na hora; período antigo com parcelas ou ajustes fica marcado como divergência para o RH revisar. A ficha de férias mostra a data-base ao lado da admissão, e a importação de colaboradores não apaga a data-base.
+- **Início das férias (data-base)** no cadastro do colaborador (guia Complementar), para o estagiário efetivado no mesmo cadastro: a admissão continua a do estágio e os períodos aquisitivos contam da data informada. Vazio, as férias contam da admissão. Ao salvar, as férias são recalculadas na hora; período antigo com parcelas ou ajustes fica marcado como divergência para o RH revisar. A ficha de férias mostra a data-base ao lado da admissão, e a importação de colaboradores não apaga a data-base.
+- Corrigir a data de admissão ou a data-base não duplica mais o período aquisitivo: o período cujas datas mudaram em até 31 dias leva os ajustes de saldo, as férias lançadas e o histórico para o período com as datas novas, e o histórico registra "Datas do período alteradas".
+- **Pedir com menos antecedência**, nova opção da Política de férias (vem ligada): no portal, o pedido sem a antecedência mínima mostra o aviso e só é enviado depois que o colaborador confirma. Quem aprova vê que o pedido foi feito em cima da hora, e ele sempre espera alguém decidir, mesmo com aprovação automática.
+- **Afastamento usado no espelho**, na Política de férias, lista também os afastamentos de férias sem tipo (ex.: um que não desconta o VR). Ao trocar, o sistema pergunta se troca também nas férias em andamento e nas futuras.
+- A parcela com o 13º marcado mostra "com adiantamento do 13º", na ficha e em "Minhas férias", no portal.
 
 > **Atenção (integrações externas):** os totais de dias de férias e de INSS do cálculo deixam de sair zerados para quem tinha afastamentos sem tipo. Exportações de folha e dashboards que usam esses campos podem mudar de valor depois do próximo cálculo.
 
@@ -454,6 +458,46 @@ Primeira entrega do módulo de férias: saldo por período aquisitivo calculado 
 - Ficha de férias com a data-base e o período antigo em divergência:
 
   ![image](imagens/cloud_pr3920_imagem4.png)
+
+- Ficha de férias antes e depois de corrigir a admissão:
+
+  ![image](imagens/cloud_pr3985_imagem1.png)
+
+  ![image](imagens/cloud_pr3985_imagem2.png)
+
+- Início das férias na guia Complementar do cadastro:
+
+  ![image](imagens/cloud_pr4067_imagem5.png)
+
+- Opção de pedir com menos antecedência na Política de férias:
+
+  ![image](imagens/cloud_pr4054_imagem1.jpg)
+
+- Pedido com 20 dias de antecedência, antes e depois de confirmar:
+
+  ![image](imagens/cloud_pr4054_imagem2.jpg)
+
+  ![image](imagens/cloud_pr4054_imagem3.jpg)
+
+- Como chega para quem aprova:
+
+  ![image](imagens/cloud_pr4054_imagem4.jpg)
+
+- Afastamento usado no espelho e a pergunta ao trocar:
+
+  ![image](imagens/cloud_pr4056_imagem1.jpg)
+
+  ![image](imagens/cloud_pr4056_imagem2.jpg)
+
+- Férias já programadas no novo afastamento, na Manutenção:
+
+  ![image](imagens/cloud_pr4056_imagem3.jpg)
+
+- Parcela com adiantamento do 13º, na ficha e no portal:
+
+  ![image](imagens/cloud_pr4057_imagem1.jpg)
+
+  ![image](imagens/cloud_pr4057_imagem2.jpg)
 
 ## Módulo de adiantamento salarial ✨
 
