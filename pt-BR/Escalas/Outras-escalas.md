@@ -10,6 +10,10 @@ Além do planejamento, o menu **Escalas** tem as telas das escalas que se repete
 
 - **Mês**: o período a gerar.
 - **Sobrescrever**: com a opção marcada, os dias já preenchidos são refeitos; sem ela, só os dias vazios recebem a escala. Por isso a geração não apaga o que o planejamento aprovou.
+- **Para quem**: antes de gerar, o quadro **Será gerada para N colaborador(es) · M escala(s)** mostra quem recebe a escala no mês, com o horário e a escala de cada um. Entram os colaboradores do filtro cujo horário do mês tem escala no cadastro (com **Escalas intermitentes**, só os intermitentes). A lista muda com o mês, o filtro e a opção de intermitentes. Depois de gerar, o quadro passa a dizer **Gerada para** e a mensagem traz a quantidade de colaboradores.
+
+![Gerar escalas: o mês, as opções, o quadro com os colaboradores, o horário e a escala de cada um e a mensagem depois de gerar](img/gerar-escalas-lista.png)
+
 - No cadastro da escala fixa, o campo **Início** diz onde ela vale: no **período inteiro** (o padrão) ou só na **última semana cheia** do período (os sete dias de segunda a domingo). Dia sem horário fica como folga; os demais dias do período ficam sem escala.
 
 > Não confunda com o **Gerar escala** da grade do planejamento: aquele é o [gerador da escala inteligente](Gerador.md), que monta a escala cumprindo as regras e a cobertura. Os dois convivem.

@@ -79,7 +79,7 @@ Com tudo certo, **Aprovar** leva o planejado para o cartão de ponto. Se ainda h
 | Tela | Para que serve | Página |
 |---|---|---|
 | **Planejamento** | Montar a escala do mês numa grade, conferir e aprovar | [Planejamento](Planejamento.md) |
-| **Trocas/Afastamentos** | Trocar folgas, lançar afastamentos e trocar domingos direto no cartão, sem planejamento | [Trocas e domingos](Trocas-e-domingos.md) |
+| **Trocas/Afastamentos** | Trocar folgas, lançar afastamentos e trocar descansos trabalhados (domingo, 2º DSR, feriado) direto no cartão, sem planejamento | [Trocas e domingos](Trocas-e-domingos.md) |
 | **Sobreaviso** | Escalas de sobreaviso por estabelecimento | [Outras escalas](Outras-escalas.md) |
 | **Home office** | Dias de home office de cada colaborador | [Outras escalas](Outras-escalas.md) |
 | **Gerar escalas** | Gerar as escalas fixas e variáveis do cadastro no período | [Outras escalas](Outras-escalas.md) |

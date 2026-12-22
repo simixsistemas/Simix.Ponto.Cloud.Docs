@@ -32,7 +32,7 @@ O resumo diz o motivo, faixa por faixa: nenhum turno alcança o horário, uma re
 
 ### Domingo no comércio: o que o sistema confere?
 
-Folga no domingo pelo menos a cada 3 semanas (Lei 10.101/2000) e, para mulheres, a cada 2 semanas (CLT, art. 386). Uma regra de convenção pode deixar mais rígido. Para compensar domingos já trabalhados, use **Trocar domingos**.
+Folga no domingo pelo menos a cada 3 semanas (Lei 10.101/2000) e, para mulheres, a cada 2 semanas (CLT, art. 386). Uma regra de convenção pode deixar mais rígido. Para compensar domingos já trabalhados (e também o 2º DSR ou o feriado), use **Trocar descansos**.
 
 ### E o trabalho em feriado?
 
@@ -40,7 +40,7 @@ Sem uma regra de **Feriado** da convenção, a escala bloqueia o trabalho no fer
 
 ### Quantas pessoas cabem na grade?
 
-100 colaboradores por página, com a pesquisa no cabeçalho *Colaborador*. A aprovação sem seleção vale para o planejamento inteiro, não só para a página aberta. O **Gerar escala** e o **Trocar domingos** com **Todos do filtro** carregam todos numa página só antes de agir.
+100 colaboradores por página, com a pesquisa no cabeçalho *Colaborador*. A aprovação sem seleção vale para o planejamento inteiro, não só para a página aberta. O **Gerar escala** e o **Trocar descansos** com **Todos do filtro** carregam todos numa página só antes de agir.
 
 ### Posso ter dois planejamentos no mesmo mês?
 
@@ -57,6 +57,18 @@ Não. Ele propõe e você confirma. O que ele aplica entra circulado na grade e 
 ### O que muda em 16/12/2026?
 
 Nas semanas que começam a partir de 16/12/2026, o limite cai para **42 horas** e passam a ser **2 folgas por semana**; a partir de 16/12/2027, **40 horas**. O sistema aplica cada limite na data certa, sem configuração. Para planejar a transição, veja o [Simulador da redução](Simulador.md) e o guia [Escala 5x2 na prática](../Guias/Escala-5x2.md).
+
+### Como ajusto um horário de 44h para 42h (ou 40h)?
+
+No cadastro do horário, o botão **Reduzir para 5x2** escolhe o dia do **2º DSR** e mostra a semana antes e depois; nada é gravado até você salvar o horário. Para vários horários de uma vez, use o assistente **Horários para a 5x2**, no menu **Escala 5x2**, com as mesmas opções. Em **Minutos nos turnos**:
+
+- **Até a meta da semana**: os dias que sobram ganham ou perdem minutos, divididos por igual, até a meta (42h, 40h…);
+- **Redistribuir horas na semana**: todos os dias trabalhados ficam com o mesmo total, **08:24** (42h em 5 dias) ou **08:00** (40h). Um dia de turno só, como o sábado de meio período, recebe os turnos do primeiro dia com intervalo, com aviso, para não passar de 6h sem intervalo;
+- **Minutos fixos por dia**: a mesma quantidade de minutos a mais ou a menos em cada dia.
+
+Em **Onde entram os minutos**, escolha a entrada, a saída, metade em cada, o retorno do intervalo ou o último dia trabalhado da semana.
+
+![Reduzir para 5x2 com Redistribuir horas na semana: segunda vira o 2º DSR e terça a sábado ficam com 08:24](img/redistribuir-horas-semana.png)
 
 ### Onde vejo uma demonstração?
 
