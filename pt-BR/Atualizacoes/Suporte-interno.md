@@ -1,3 +1,16 @@
+# 22/12/2026
+
+- **Simulador de jornada 5x2** na página `/downloads/pcponto`: **Abrir simulador** abre em outra aba, sem instalação e sem login, e **Ver vídeo** leva ao [passo a passo no YouTube](https://youtu.be/pOdOvoGtMbQ).
+- **Painel admin**: a tela **Uso** não conta mais os bancos de demonstração, e **Exemplos › Bancos** mostra só eles (nome começando por `demo-` ou com a tag Demonstração).
+
+- Simulador de jornada 5x2 na página de downloads do PcPonto:
+
+  ![image](imagens/cloud_pr4148_imagem1.jpg)
+
+- Bancos de demonstração:
+
+  ![image](imagens/cloud_pr4130_imagem1.png)
+
 # 21/12/2026
 
 - **Enviar para o PcPonto** (Horários › Ferramentas) leva também o horário do mês dos colaboradores que usam os horários (do mês atual em diante), os horários por período vigentes e o 2º DSR. Sem nenhum horário marcado, envia todos os do filtro da lista, de todas as páginas (acima de 5000, avisa para filtrar).

@@ -1,13 +1,81 @@
-# 22/12/2026
+# 23/12/2026
 
 ## Resumo
 
+- 🔁 Folgas pela escala do colaborador: semanas de folga alternadas sobre o mesmo horário
+- 🩺 Diagnóstico dos horários para a Escala 5x2
+- 📥 Horários da 5x2 e folgas alternadas a partir de uma planilha
+- ⏱️ Dia de até 8h24 sem alerta na escala
+- 🔔 Alerta de contrato perto de vencer
 - 🧪 Simulador de cálculos: teste uma opção do horário antes de gravar
 - 🏆 Prêmio com dia de início diferente do ponto
 - 📅 Regras de domingos e feriados trocados só no domingo e no feriado
 - 📂 Faltas limitadas a 07:20 por dia na exportação da folha e faltas sem compensação em horas no espelho
 - 🔢 Escalas: Ordenar, quantas pessoas entram em cada horário e o link compartilhado com a própria grade
 - ⚡ Planejamento de escalas mais rápido em planos grandes
+
+## Folgas pela escala do colaborador ✨
+
+Para quem folga em dias diferentes a cada semana: o horário diz os turnos, e a escala diz as folgas.
+
+- A folga da escala é o dia com um horário marcado como **DSR** na lista da semana. Com mais de uma semana, elas se alternam de domingo a sábado, sem recomeçar na virada do mês, e a tela mostra qual é a atual.
+- No cadastro do colaborador, **Escala (trocas, folgas ou home)** fica ao lado do Horário, com o resumo das folgas de cada semana e um aviso quando a escala trabalha em um dia sem turnos no horário.
+- **Início do ciclo da escala**: quem folga na semana contrária usa a mesma escala, com o início uma semana depois.
+- Com algum DSR na escala, os turnos continuam os do horário e os DSRs do horário deixam de valer; o repouso remunerado é dividido pelas folgas da semana. Sem nenhum, a escala só define o local, como antes. O horário lançado no dia continua valendo primeiro.
+- O home office da escala alterna conforme a semana do ciclo, e o quadro de horários do espelho mostra as folgas de cada semana.
+- **Ajustar escalas de trocas/folgas**, painel novo no passo a passo e no submenu da Escala 5x2: lista os colaboradores com horário, escala, início do ciclo e folgas, com filtros por estabelecimento e setor. Altera um ou vários de uma vez, do mês escolhido em diante, e recalcula os cartões.
+- Cadastro de escalas mais compacto, com guias na lateral. A lista de escalas tem **Tags** (também na pesquisa) e a data de alteração, e "Escalas" entrou no menu Colaboradores.
+- O horário usado com a escala precisa ter turnos em todos os dias em que ela trabalha e ficar sem DSR marcado. A escala inteligente ainda usa as folgas do horário, não as da escala do colaborador.
+
+- Escala com folga domingo e quarta em uma semana, quinta e sábado na outra:
+
+  ![image](imagens/cloud_pr4145_imagem1.jpg)
+
+- Escala ao lado do horário no cadastro do colaborador, com o resumo e o aviso:
+
+  ![image](imagens/cloud_pr4145_imagem2.png)
+
+- Ajustar escalas de trocas/folgas:
+
+  ![image](imagens/cloud_pr4145_imagem3.jpg)
+
+## Escala 5x2
+
+- **Diagnóstico dos horários**, ferramenta nova no painel: mostra os horários ativos que ainda não estão prontos para a 5x2 e o que fazer em cada caso. Por padrão, confere só os usados no mês atual, dentro do filtro da barra do topo.
+  - **44h ou mais na semana**: leva direto ao Ajustar horários.
+  - **Um DSR só, com menos de 44h**: sugere como 2º DSR o dia sem trabalho e corrige os marcados de uma vez, já com a média do repouso do horista dividida por 5.
+  - **Dois DSR com a média do repouso do horista dividida por 6**: corrige para dividida por 5.
+  - **Nome diferente do horário**: o nome cita turnos, 5x2/6x1 ou carga que não são os do cadastro. Mostra o que não bate e o nome sugerido, e o **Renomear marcados** abre o Renomear horários com o modelo novo "Atualizar a jornada e a carga no nome".
+  - **DSR em dia com turnos**: mostra o dia e os turnos, e o nome abre o cadastro para corrigir.
+- As correções ficam no histórico dos horários e criam um ponto de restauração; o cálculo do mês anterior em diante vai para a fila.
+- **Recriar horários** importa uma planilha com os horários e as folgas alternadas. Ela só monta a tela, e nada é gravado antes de confirmar.
+- Ao trocar o horário e replicar para os meses seguintes, o simulador da redução de jornada não mostra mais o contrato antigo. Os meses já gravados assim foram acertados.
+
+- Horários com 44h ou mais:
+
+  ![image](imagens/cloud_pr4135_imagem1.png)
+
+- Horários com um DSR só, com o 2º DSR sugerido, e a confirmação antes de gravar:
+
+  ![image](imagens/cloud_pr4135_imagem2.png)
+
+  ![image](imagens/cloud_pr4135_imagem3.png)
+
+- Depois de corrigir a média do repouso, o caso fica vazio:
+
+  ![image](imagens/cloud_pr4135_imagem4.png)
+
+- Nome diferente do horário, com o que não bate e o nome sugerido:
+
+  ![image](imagens/cloud_pr4135_imagem5.png)
+
+- Renomear horários aberto pelo diagnóstico, só com os marcados:
+
+  ![image](imagens/cloud_pr4135_imagem6.png)
+
+- DSR em dia com turnos:
+
+  ![image](imagens/cloud_pr4135_imagem9.png)
 
 ## Simulador de cálculos ✨
 
@@ -39,6 +107,10 @@ Para ver o efeito de uma opção do horário no cálculo antes de gravar.
 - Linha em edição com o chip de inconsistência:
 
   ![image](imagens/cloud_pr3927_imagem5.png)
+
+- Card do Simulador na página de Novidades, com o passo a passo:
+
+  ![image](imagens/cloud_pr4131_imagem1.jpg)
 
 ## Cálculo e prêmios
 
@@ -85,11 +157,38 @@ Para ver o efeito de uma opção do horário no cálculo antes de gravar.
 - Gerar a escala não dá mais erro quando o horário do dia já foi criado pelo colar ou pela tecla P.
 - Planejamento mais rápido em planos grandes: aplicar uma sugestão não congela mais a grade, salvar e abrir o plano ficaram mais leves, e gerar, aprovar e calcular começam logo depois do clique.
 - O botão Novidades da escala traz as melhorias de 18/12, e os avisos do sistema passam a aparecer no alto da tela, ao centro.
+- O dia de **até 8h24** não gera mais o alerta de "acima de 8h por dia", mesmo sem convenção ou acordo, de 16/12/2026 a 15/12/2027. Acima de 8h24 continua o aviso de compensação ou hora extra, e aprendiz continua em 6h. A geração da escala, a sugestão de regras e o ajuste de horários para a 5x2 seguem o mesmo limite.
+- **Jornada de 8h para 8h24**, em Regras e coberturas e no botão Regras da escala: lista as regras que limitam o dia em 8h e altera de uma vez as marcadas. As da convenção e as de colaborador vêm desmarcadas, porque a cláusula pode fixar as 8h.
+- O relatório de escalas mostra, no cabeçalho do setor, quantos colaboradores entram em cada horário, como na grade.
+- A escolha do horário por dia mostra sigla, turnos e horas, com filtros de recentes, folga e inativos.
+- O Sugerir escala abre com **Somente trocas** marcada, e a situação do planejamento ganhou ícone.
+
+- Jornada de 8h para 8h24, com a regra da convenção desmarcada, e as regras depois de aplicar:
+
+  ![image](imagens/cloud_pr4151_imagem1.jpg)
+
+  ![image](imagens/cloud_pr4151_imagem2.jpg)
+
+- Relatório com os colaboradores por horário de entrada:
+
+  ![image](imagens/cloud_pr4145_imagem4.jpg)
+
+- Escolha do horário por dia:
+
+  ![image](imagens/cloud_pr4145_imagem5.jpg)
 
 ## Horários
 
 - Horário em uso não pode mais ser excluído: a exclusão é recusada quando ele está nos **Horários por período** de algum colaborador ou foi usado em **qualquer mês**, inclusive anteriores e de demitidos. A mensagem lista quem usa e orienta desmarcar **Ativo** para tirá-lo das listas.
 - O cadastro do horário por dia não avisa mais o dia acima de 8h (a escala continua avisando), e salvar o colaborador não mostra mais o aviso de dados replicados.
+- Marcar como DSR um dia que tem turnos pergunta se pode limpar os turnos, e preencher turno num dia de DSR pergunta se ele deixa de ser DSR. O horário não é salvo com DSR num dia com turnos, e a mensagem diz quais dias corrigir.
+- "Copiar seg. a sex." e "Copiar seg. a sáb." não levam mais os turnos para os dias de DSR.
+
+- Marcar DSR em dia com turnos, e o salvar recusado com os dias a corrigir:
+
+  ![image](imagens/cloud_pr4135_imagem7.png)
+
+  ![image](imagens/cloud_pr4135_imagem8.png)
 
 - Período usando o horário no cadastro do colaborador, e a exclusão recusada:
 
@@ -103,10 +202,44 @@ Para ver o efeito de uma opção do horário no cálculo antes de gravar.
 
   ![image](imagens/cloud_pr4112_imagem2.jpg)
 
+## Manutenção
+
+- **Abrir cadastro** do horário por dia abre o cadastro do horário daquele dia e, ao salvar, recalcula o cartão.
+- Totais filtrados e Simulador, no fim da grade, ficam só com o ícone, à esquerda.
+- A Consulta diária e a Manutenção mostram cada dia uma vez só para quem tem escala de várias semanas.
+- **Manutenção em lote**: o aviso explica como apagar afastamentos. O campo fica em branco e, na etapa Dias, escolhe-se Sim em "Dias com afastamento"; só os dias com afastamento são apagados.
+
+- Aviso na etapa "O que alterar", e a dica na etapa Dias:
+
+  ![image](imagens/cloud_pr4141_imagem1.jpg)
+
+  ![image](imagens/cloud_pr4141_imagem2.jpg)
+
 ## Outras melhorias e correções
 
+- **Alertas**: nova rotina **Contratos**, com o evento **Perto de vencer**. Avisa quando faltam os "Dias antes" configurados no contrato e de novo no dia do vencimento, para cada período (ex.: 30x60).
+- **Assistente**: procura widgets, dashboards e telas antes de dizer que uma lista ou relatório não existe, e devolve os links para abrir (ex.: "lista de funcionários menores de idade").
+- **Cadastros com ícones** nos campos de Colaboradores, Horários e Horários por dia, e o menu ⋮ e a ajuda mais perto do campo. O logo da barra do topo fica com um gorro de Natal de 01/12 a 26/12.
+- Importação de colaboradores: cargo, departamento, setor ou estabelecimento com código que não existe é achado pela descrição, em vez de recusar a linha.
+- A importação de AFD voltou a funcionar nos bancos em que falhava.
+- Banco de horas: alguns lançamentos eram gravados com o fim antes do início; isso foi corrigido, e essa data passa a ser recusada com uma mensagem clara.
+- A pesquisa de campos volta a achar o Horário do colaborador.
 - Integrações de colaboradores (inclusive pelo agente): quem foi readmitido com um código novo é cadastrado com esse código.
 - Pesquisa rápida: o aviso não abre mais uma segunda janela por cima da pesquisa, e o endereço não fica com o código dela.
+
+- Aviso de contrato perto de vencer no sino:
+
+  ![image](imagens/cloud_pr4136_imagem1.png)
+
+- Assistente achando widgets para a lista de menores de idade:
+
+  ![image](imagens/cloud_pr4142_imagem1.jpg)
+
+- Cadastro de colaborador com os ícones, e o logo com o gorro:
+
+  ![image](imagens/cloud_pr4146_imagem2.png)
+
+  ![image](imagens/cloud_pr4146_imagem1.png)
 
 # 18/12/2026
 

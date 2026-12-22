@@ -16,45 +16,62 @@ REPOS_LIBERADOS_PELO_MAIN=" Simix.Ponto.Cloud Simix.Ponto.App "
 # estes liberam pela dev, com um commit "Release vX.Y.Z" a cada versão (Velopack); em_main diz se o PR já saiu numa versão
 REPOS_LIBERADOS_POR_RELEASE=" Simix.Agente.Cloud Simix.Ponto.Suporte "
 
+PARALELO=6
+
 # último commit "Release vX.Y.Z" da dev: "<sha> <versão> <data>"
 ultima_release() {
   gh api "repos/$ORG/$1/commits?sha=dev&per_page=100" \
     --jq '[.[] | select(.commit.message | test("^Release v[0-9]"))][0] | "\(.sha) \(.commit.message | capture("^Release v(?<v>[0-9.]+)").v) \(.commit.committer.date[0:10])"' 2>/dev/null
 }
 
+# uma linha do prs.tsv, gravada em <partes>/<ordem do repositório>_<PR>
+linha_pr() {
+  local partes="$1" ordem="$2" repo="$3" prefixo="$4" release="$5" n="$6" quando="$7" base="$8" oid="$9" titulo="${10}"
+  local em_main="-" nas_notas="" ref=""
+  if [[ "$REPOS_LIBERADOS_PELO_MAIN" == *" $repo "* ]]; then ref=main; else ref="$release"; fi
+  if [ "$oid" != - ] && [ -n "$ref" ]; then
+    em_main="?"
+    case "$(gh api "repos/$ORG/$repo/compare/$ref...$oid" --jq .status 2>/dev/null)" in
+      behind|identical) em_main=sim ;;
+      ahead|diverged) em_main=não ;;
+    esac
+  fi
+  # PR com print já usado em alguma nota; PR sem print não deixa esse rastro
+  grep -qxF "${prefixo}_pr${n}_" "$partes/usadas" && nas_notas=sim
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$repo" "$prefixo" "$n" "$quando" "$base" "$em_main" "$nas_notas" "$titulo" > "$partes/$(printf '%02d_%06d' "$ordem" "$n")"
+}
+
+listar_repo() {
+  local desde="$1" partes="$2" ordem="$3" repo="$4" prefixo="$5" release=""
+  [[ "$REPOS_LIBERADOS_POR_RELEASE" == *" $repo "* ]] && release=$(ultima_release "$repo" | cut -d' ' -f1)
+  # os merges de liberação (dev -> main, main -> main-lkg) ficam de fora
+  gh pr list --repo "$ORG/$repo" --state merged --search "merged:>=$desde" --limit 300 \
+    --json number,mergedAt,baseRefName,mergeCommit,title \
+    --jq '.[] | select(.title | test("^(dev|main) -> ") | not) | [.number, .mergedAt, .baseRefName, (.mergeCommit.oid // "-"), .title] | @tsv' \
+    > "$partes/lista_$prefixo" || { echo "$repo" >> "$partes/falhas"; return; }
+  while IFS=$'\t' read -r n quando base oid titulo; do
+    while [ "$(jobs -rp | wc -l)" -ge "$PARALELO" ]; do wait -n; done
+    linha_pr "$partes" "$ordem" "$repo" "$prefixo" "$release" "$n" "$quando" "$base" "$oid" "$titulo" &
+  done < "$partes/lista_$prefixo"
+  wait
+}
+
 listar() {
-  local desde="$1" pasta="$2" tsv par repo prefixo
+  local desde="$1" pasta="$2" tsv partes par ordem=0
   mkdir -p "$pasta"
-  tsv="$pasta/prs.tsv"
-  printf '# repo\tprefixo\tpr\tmesclado_em\tbase\tem_main\tnas_notas\ttitulo\n' > "$tsv"
+  tsv="$pasta/prs.tsv"; partes=$(mktemp -d)
+  grep -ohE --include='*.md' -r '[a-z]+_pr[0-9]+_' "$ATUALIZACOES" | sort -u > "$partes/usadas"
+  # um repositório por vez, com até PARALELO consultas de PR ao mesmo tempo
   for par in $REPOS; do
-    repo=${par%%:*}; prefixo=${par##*:}
-    local release=""
-    [[ "$REPOS_LIBERADOS_POR_RELEASE" == *" $repo "* ]] && release=$(ultima_release "$repo" | cut -d' ' -f1)
-    # os merges de liberação (dev -> main, main -> main-lkg) ficam de fora
-    gh pr list --repo "$ORG/$repo" --state merged --search "merged:>=$desde" --limit 300 \
-      --json number,mergedAt,baseRefName,mergeCommit,title \
-      --jq '.[] | select(.title | test("^(dev|main) -> ") | not) | [.number, .mergedAt, .baseRefName, (.mergeCommit.oid // ""), .title] | @tsv' \
-    | sort -n | while IFS=$'\t' read -r n quando base oid titulo; do
-        local em_main="-" nas_notas=""
-        if [ -n "$oid" ] && [[ "$REPOS_LIBERADOS_PELO_MAIN" == *" $repo "* ]]; then
-          em_main="?"
-          case "$(gh api "repos/$ORG/$repo/compare/main...$oid" --jq .status 2>/dev/null)" in
-            behind|identical) em_main=sim ;;
-            ahead|diverged) em_main=não ;;
-          esac
-        elif [ -n "$oid" ] && [ -n "$release" ]; then
-          em_main="?"
-          case "$(gh api "repos/$ORG/$repo/compare/$release...$oid" --jq .status 2>/dev/null)" in
-            behind|identical) em_main=sim ;;
-            ahead|diverged) em_main=não ;;
-          esac
-        fi
-        # PR com print já usado em alguma nota; PR sem print não deixa esse rastro
-        grep -rqs --include='*.md' "${prefixo}_pr${n}_" "$ATUALIZACOES" && nas_notas=sim
-        printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$repo" "$prefixo" "$n" "$quando" "$base" "$em_main" "$nas_notas" "$titulo" >> "$tsv"
-      done
+    ordem=$((ordem+1))
+    listar_repo "$desde" "$partes" "$ordem" "${par%%:*}" "${par##*:}"
   done
+  if [ -s "$partes/falhas" ]; then
+    echo "Falha ao listar os PRs de: $(tr '\n' ' ' < "$partes/falhas")" >&2; rm -rf "$partes"; exit 1
+  fi
+  printf '# repo\tprefixo\tpr\tmesclado_em\tbase\tem_main\tnas_notas\ttitulo\n' > "$tsv"
+  cat "$partes"/[0-9][0-9]_* >> "$tsv" 2>/dev/null
+  rm -rf "$partes"
   local versao
   versao=$(gh api "repos/$ORG/Simix.Ponto.App/contents/src/Platforms/Android/AndroidManifest.xml?ref=main" --jq .content | base64 -d | grep -o 'versionName="[^"]*"' | cut -d'"' -f2)
   cat "$tsv"
