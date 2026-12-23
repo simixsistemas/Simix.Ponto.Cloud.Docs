@@ -76,7 +76,7 @@ Tudo o que você lança vale para a **seleção inteira**: com 40 células marca
 - **Trocar com o domingo**: a tecla **A** troca o dia selecionado com o domingo anterior e a **S**, com o próximo domingo. São os botões **Anterior** e **Próximo** do painel lateral.
 - **Limpar e desfazer**: **Del** limpa o que foi planejado; **Ctrl + Z** desfaz a última alteração.
 
-As teclas de letra só valem com a grade em foco: digitar no Assistente, num filtro ou num diálogo não lança afastamento nem troca domingos. Por isso **A** e **S** não podem ser a tecla de atalho de um afastamento na grade.
+As teclas de letra só valem com a grade em foco: digitar no Assistente, num filtro ou num diálogo não lança afastamento nem troca descansos. Por isso **A** e **S** não podem ser a tecla de atalho de um afastamento na grade.
 
 ### O editor do dia
 
@@ -99,8 +99,8 @@ O horário criado pelo Início rápido não entra na lista de horários do dia d
 
 À direita da grade, com a largura ajustável (arraste a divisória; duplo clique volta ao padrão):
 
-- **No topo**: **Desfazer** (Ctrl + Z), **Conferir** (as regras de inconsistência da empresa, veja [Validação e aprovação](Validacao-e-aprovacao.md#conferir-com-a-calc)) e o botão que recolhe o painel. Recolhido, sobra só um ícone na borda da grade para abrir de novo.
-- **Domingos**: **Trocar domingos** (a troca automática, veja [Trocas e domingos](Trocas-e-domingos.md)) e **Anterior (A)** e **Próximo (S)**, que trocam o dia selecionado com o domingo anterior ou o próximo. A dica do botão diz o dia e o domingo.
+- **No topo**: **Desfazer** (Ctrl + Z) e o botão que recolhe o painel. Recolhido, sobra só um ícone na borda da grade para abrir de novo.
+- **Descansos e domingos**: **Trocar descansos** (a troca automática do domingo, do 2º DSR e do feriado trabalhados, veja [Trocas e domingos](Trocas-e-domingos.md#troca-automática-de-descansos-trabalhados)) e **Anterior (A)** e **Próximo (S)**, que trocam o dia selecionado com o domingo anterior ou o próximo. A dica do botão diz o dia e o domingo. No menu **⋮**, no fim da linha, fica o **Conferir** (as regras de inconsistência da empresa, veja [Validação e aprovação](Validacao-e-aprovacao.md#conferir-com-a-calc)).
 - **Sugestões** para o dia selecionado: inserir o último afastamento e o último horário usados.
 - **Horários**: os horários do dia da empresa, com filtro. Um clique aplica na seleção, e o **…** da linha abre o cadastro do horário (gravado, a grade passa a usar o horário alterado).
 - **Afastamentos**: cada um com a sua cor e a sua tecla de atalho.
@@ -153,7 +153,7 @@ A contagem é do setor inteiro; as barras são das pessoas da página. Quando a 
 
 A barra tem duas linhas. Em cima fica de onde é a escala e as ferramentas; embaixo, o período, as pendências e as ações.
 
-![A barra da grade em duas linhas e o topo do painel lateral: Desfazer, Conferir, Trocar domingos, Anterior (A) e Próximo (S)](img/barra-grade.png)
+![A barra da grade em duas linhas e o topo do painel lateral: Desfazer, Trocar descansos, Anterior (A) e Próximo (S)](img/barra-grade.png)
 
 **Linha de cima**
 
@@ -180,7 +180,7 @@ A barra tem duas linhas. Em cima fica de onde é a escala e as ferramentas; emba
 | **Salvar** | Grava o planejamento |
 | **Aprovar** (e **Reprovar seleção**, na seta) | Leva o planejado para o cartão. Veja [Validação e aprovação](Validacao-e-aprovacao.md) |
 
-**Desfazer**, **Conferir**, **Trocar domingos**, **Anterior (A)** e **Próximo (S)** ficam no topo do [painel lateral](#o-painel-lateral).
+**Desfazer**, **Trocar descansos**, **Anterior (A)**, **Próximo (S)** e o **Conferir** (no menu **⋮**) ficam no topo do [painel lateral](#o-painel-lateral).
 
 ## Exibir
 
