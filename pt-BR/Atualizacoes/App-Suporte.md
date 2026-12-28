@@ -1,3 +1,35 @@
+# 24/12/2026
+
+Versão **1.0.20** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.21.
+
+## Resumo
+
+- 👥 Instalar para todos os usuários do computador
+- 🔄 Data de troca da escala no envio para o PcPonto
+
+## Novidades
+
+- Ao terminar de instalar, o Suporte pergunta quem vai usá-lo neste computador: **Só eu**, como já era, ou **Todos os usuários**.
+- Em **Todos os usuários**, o Windows pede o administrador uma única vez, e cada usuário recebe o Suporte ao entrar no Windows. Quem está com a sessão aberta recebe quando sair e entrar de novo. Não vale para quem abre só um programa pelo servidor (RemoteApp), sem a área de trabalho.
+- A opção também fica em **Configurações**. Ao desligar, novos usuários deixam de receber, e quem já tem continua com o Suporte.
+- Cada usuário tem a própria instalação, então as atualizações continuam sem pedir administrador.
+- **Enviar para o PcPonto**: a troca de dias da escala vai como data de troca no cartão, junto do horário por dia quando houver, inclusive a troca Indefinida. A conferência mostra a troca e avisa quando o outro dia está fora do planejamento, e o Desfazer volta tudo.
+- **Enviar para o PcPonto**: em computador com fuso diferente do de Brasília, o dia da escala não é mais gravado na véspera.
+
+- Pergunta na primeira abertura, logo depois de instalar:
+
+  ![image](imagens/suporte_pr20_imagem1.png)
+
+- A opção nas Configurações, desligada e ligada:
+
+  ![image](imagens/suporte_pr20_imagem2.png)
+
+  ![image](imagens/suporte_pr20_imagem3.png)
+
+- Conferência do envio da escala, com a data de troca:
+
+  ![image](imagens/suporte_pr20_imagem4.png)
+
 # 18/12/2026
 
 Versão **1.0.19** do Símix Ponto Suporte (Windows), por enquanto só no canal beta.

@@ -11,9 +11,11 @@ Trilhas de treinamento para aprender o sistema e para os treinamentos da própri
 - **Turmas presenciais**: data, local, instrutor e vagas, chamada, lista de presença em PDF para assinar e presença registrada pelo QR da turma no celular.
 - **Só dentro da jornada**: os itens obrigatórios só abrem no horário previsto do colaborador, e o tempo de estudo fora da jornada vai para o acompanhamento, para lançar no espelho como afastamento "Treinamento" ou desconsiderar com justificativa.
 - Tela **Acompanhamento**: quem concluiu, quem está atrasado e quem precisa reciclar, por pessoa e por trilha, com troca de prazo, conclusão registrada pelo RH, "lembrar agora", exportação para Excel, a guia **Conformidade** por cargo e o **dossiê de treinamentos** do colaborador em PDF.
-- **Modelos prontos** de prevenção ao assédio e à violência no trabalho, integração de novos colaboradores e LGPD: "Usar modelo" cria a trilha da empresa para completar e publicar. Além das três trilhas da Símix (Primeiros passos, Fechamento do mês e Banco de horas), a empresa monta as próprias em **Módulos › Trilhas** e atribui a colaboradores ou usuários.
+- **Modelos prontos** de prevenção ao assédio e à violência no trabalho, integração de novos colaboradores e LGPD: "Usar modelo" cria a trilha da empresa para completar e publicar. Além das trilhas da Símix (Treinamento inicial, Primeiros passos, Fechamento do mês e Banco de horas), a empresa monta as próprias em **Módulos › Trilhas** e atribui a colaboradores ou usuários.
 - **Pontos e conquistas**: cada item concluído vale pontos, o nível sobe com a soma, e as conquistas saem sozinhas (primeira trilha, nota máxima, conclusão no prazo…). A empresa cria as suas conquistas e liga ou desliga os pontos e o ranking do mês, do ano e geral, que mostra o nome abreviado e só a própria unidade.
 - **Comentários e dúvidas** em cada item: quem faz a trilha pergunta e a gestão responde, também numa tela própria com todos os itens comentados.
+- Trilha **Treinamento inicial**, com 10 módulos na ordem do treinamento de implantação: boas-vindas e ajuda, cadastro de colaboradores, estabelecimentos, cargos, setores e afastamentos, quadro de horários, formas de registro, dia a dia, manutenção do ponto, fechamento do mês, portal do colaborador, e documentos e avisos. Quem conclui ganha a conquista "Pronto para começar".
+- Ao terminar uma demonstração da trilha, o aviso oferece **Começar** a próxima, e a trilha segue como uma aula.
 - No portal do colaborador, o item **Trilhas** com as obrigatórias pendentes e as **Conquistas**; na barra do topo, o andamento dos **Primeiros passos**, com o que falta e o atalho para cada tela.
 
 > Perfis **DP** já existentes nos clientes não recebem sozinhos as permissões de Trilhas: é preciso concedê-las em Permissões, inclusive as novas "Conquistas" e "Gamificação e ranking".
@@ -149,6 +151,18 @@ Trilhas de treinamento para aprender o sistema e para os treinamentos da própri
 - A resposta no próprio item:
 
   ![image](imagens/cloud_pr3398_imagem29.png)
+
+- Treinamento inicial entre as trilhas disponíveis:
+
+  ![image](imagens/cloud_pr3838_imagem1.jpg)
+
+- Os módulos do Treinamento inicial:
+
+  ![image](imagens/cloud_pr3838_imagem2.jpg)
+
+- Fim de um módulo, com o próximo oferecido:
+
+  ![image](imagens/cloud_pr3838_imagem4.jpg)
 
 
 ## Uniformes e EPIs ✨
