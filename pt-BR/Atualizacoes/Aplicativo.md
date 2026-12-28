@@ -1,3 +1,27 @@
+# 24/12/2026
+
+Versão **4.1.06** do aplicativo (Android, iOS e Windows).
+
+## Do PcPonto para o Símix Ponto ✨
+
+- Quem usa o aplicativo com o PcPonto, e a empresa já foi para o Símix Ponto, vê um aviso na tela de registro e no quiosque. Um toque em **Continuar** passa o acesso, o cadastro e as marcações pendentes, sem pedir senha.
+- Uma confirmação vale para todos os colaboradores da mesma empresa no aparelho.
+- O registro fica bloqueado até a confirmação, para as marcações não irem para o sistema antigo. Sem internet, ou se a troca falhar, a pessoa registra normalmente.
+- Quem não for encontrado no Símix Ponto vê o botão **Entrar**, que abre o login com o usuário e a empresa preenchidos. Enquanto não entra, registra normalmente.
+- Os comprovantes e as fotos das marcações enviadas antes da troca terminam de subir normalmente.
+
+- O aviso com o registro bloqueado e a tela depois de Continuar:
+
+  ![image](imagens/app_pr543_imagem1.png)
+
+- Colaborador não encontrado, com o botão Entrar e o login preenchido:
+
+  ![image](imagens/app_pr543_imagem2.png)
+
+- Aviso no quiosque:
+
+  ![image](imagens/app_pr543_imagem3.png)
+
 # 18/12/2026
 
 Versão **4.1.05** do aplicativo (Android, iOS e Windows).

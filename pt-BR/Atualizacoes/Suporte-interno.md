@@ -1,4 +1,35 @@
-# 22/12/2026
+# 24/12/2026
+
+- **Enviar para o PcPonto**: a escala pode ser enviada **sem aprovar**, com todos os dias salvos do planejamento, menos os reprovados. Com alteração por salvar, a opção pede para salvar antes.
+- A troca de dias vai como **data de troca** nos dois dias, junto do horário por dia quando houver, e a troca Indefinida também vai. Isso depende da próxima versão do Símix Ponto Suporte; na atual, o envio continua só com o horário por dia.
+- O envio é recusado, com o motivo, quando um dia ainda não aprovado está em outro planejamento aberto ou quando o planejamento está reprovado. Colaborador excluído, demitido antes ou admitido depois do período não é enviado.
+- **Acesso do suporte**: a tarja deu lugar a um botão na barra do topo, com o nome de quem está acessando, a opção de encerrar o acesso e as ferramentas do suporte, que saíram das Preferências. No portal do colaborador a tarja continua.
+- **Uso das escalas** mostra os planejamentos Aprovados e Rascunhos, no total e por cliente, depois da atualização diária dos dados.
+- **Exemplos**: a guia Bancos vem primeiro e filtra por tags, como em Clientes.
+- O disparo de pesquisas não tem mais limite de clientes e é feito em lotes de 100.
+- **Assistente**: toda resposta interrompida ou com erro grava o motivo, e a interrupção pela pessoa ou a perda de conexão não conta como falha.
+
+- Enviar para o PcPonto desabilitado até salvar:
+
+  ![image](imagens/cloud_pr4174_imagem1.png)
+
+- Conferência no Símix Ponto Suporte, com a data de troca nos dois dias:
+
+  ![image](imagens/cloud_pr4174_imagem2.png)
+
+- Botão do acesso do suporte:
+
+  ![image](imagens/cloud_pr4178_imagem6.png)
+
+- Aprovados e rascunhos no Uso das escalas:
+
+  ![image](imagens/cloud_pr4175_imagem5.png)
+
+- Bancos de exemplo filtrados por tag:
+
+  ![image](imagens/cloud_pr4178_imagem7.png)
+
+# 23/12/2026
 
 - **Simulador de jornada 5x2** na página `/downloads/pcponto`: **Abrir simulador** abre em outra aba, sem instalação e sem login, e **Ver vídeo** leva ao [passo a passo no YouTube](https://youtu.be/pOdOvoGtMbQ).
 - **Painel admin**: a tela **Uso** não conta mais os bancos de demonstração, e **Exemplos › Bancos** mostra só eles (nome começando por `demo-` ou com a tag Demonstração).
