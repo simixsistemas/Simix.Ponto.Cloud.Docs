@@ -1,3 +1,20 @@
+# 29/12/2026
+
+Versão **1.0.22** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.23.
+
+## Resumo
+
+- 📤 Envio de horários ao PcPonto troca o período antigo e leva as faixas de extras
+
+## Novidades
+
+- **Horários por período**: no envio para o PcPonto, o período antigo sai e entra o do Símix Ponto. Antes o antigo continuava valendo no cálculo.
+- Vão todos os períodos dos colaboradores envolvidos, do mês atual em diante. O que é de meses passados não muda.
+- A conferência mostra os períodos de cada colaborador como estão e como vão ficar, antes de gravar.
+- **Faixas de extras** vão junto com o horário que ainda não tem nenhuma no PcPonto. O que já tem faixa lá fica como está.
+- A conferência avisa que quem tem período só no PcPonto continua com ele, e que fica de fora quem usa um horário que o PcPonto não tem ou um período sem data final.
+- O **Desfazer** volta também os períodos que saíram e tira as faixas que o envio criou.
+
 # 24/12/2026
 
 Versão **1.0.20** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.21.

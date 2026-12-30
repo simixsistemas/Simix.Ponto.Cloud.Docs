@@ -1,3 +1,246 @@
+# 30/12/2026
+
+## Resumo
+
+- 📋 Copiar dados mensais dos colaboradores de um mês para outro
+- 🛋️ Planejamento e cartão seguem os DSRs da escala de folgas
+- 💡 Diagnóstico dos horários com sugestão e correção dos colaboradores marcados
+- 💰 Pagar parte do saldo positivo do banco de horas como extra
+- ⏱️ Opção para não gerar faltas nos dias trabalhados
+- 🔗 Atalhos e filtros novos na Manutenção
+- 📏 Limite de dias seguidos configurável na escala
+- 🖨️ Espelho pela Manutenção e Gerar novamente corrigidos
+- 🔒 Sem a permissão Excluir, a Manutenção só permite incluir marcações
+
+## Copiar dados mensais ✨
+
+Copia o cadastro mensal dos colaboradores de um mês para outro. Fica em Ferramentas da Escala 5x2 e na pesquisa.
+
+- Escolha o mês de origem, o de destino e o que copiar: horário, escala de folgas, lotação, cargo, centro de custo, regime, salário e prêmio.
+- A prévia mostra só quem muda, com o valor de hoje e o novo, e cada colaborador pode ser desmarcado.
+- Só o mês de destino muda, e ele é recalculado em seguida. Período bloqueado não é alterado.
+- O salário só aparece para quem tem permissão de ver, e os campos customizáveis não são copiados. O histórico do colaborador mostra que a alteração veio da cópia.
+
+- Copiar dados mensais, com a prévia de quem muda:
+
+  ![image](imagens/cloud_pr4200_imagem1.png)
+
+- O card em Ferramentas da Escala 5x2:
+
+  ![image](imagens/cloud_pr4200_imagem2.png)
+
+## Escalas de folgas
+
+- Quem tem escala de folgas segue **só os DSRs da escala**, que substituem os do quadro de horário. O dia que era DSR no quadro e passou a ser trabalhado mostra os turnos e as horas previstas do primeiro dia da semana com turnos.
+- A escala vale **a partir do início do ciclo** do colaborador. Antes dessa data ficam os DSRs do quadro, e sem data de início ela vale sempre.
+- **Atenção**: o cartão só muda ao recalcular o mês. Quem tem o início do ciclo no meio do mês volta aos DSRs do quadro nos dias anteriores.
+- Horário por dia, troca e feriado continuam como foram lançados. O sofá e o 1º/2º aparecem só em dia de DSR.
+- No planejamento, os botões **« »** movem o início do ciclo uma semana, para quem tem escala com mais de uma semana. A troca abre na Escala de folgas em lote e só é gravada em Salvar escalas.
+- As mesmas regras valem na prévia do Ajustar escalas de folgas e na importação da planilha. Para a turma que folga na semana contrária, o início do ciclo passa a ser uma semana antes, e não uma depois.
+- O cadastro da escala mostra quantos colaboradores a usam no mês atual e abre a lista deles.
+- A escala criada pela planilha fica só com as folgas, sem os dias vazios da semana, e as linhas de Ajustar escalas de folgas têm cores alternadas.
+- O quadro de horários do espelho não mostra mais a folga de uma semana como se fosse de todas.
+
+- Início do ciclo movido uma semana, de 20/12 para 27/12:
+
+  ![image](imagens/cloud_pr4205_imagem1.png)
+
+- Quantos colaboradores usam a escala, no cadastro:
+
+  ![image](imagens/cloud_pr4205_imagem2.png)
+
+- Antes do início da escala, em 16/12, valem os DSRs do quadro:
+
+  ![image](imagens/cloud_pr4216_imagem1.png)
+
+- Depois do início, valem os DSRs da escala, e os sábados trabalhados mostram o horário previsto:
+
+  ![image](imagens/cloud_pr4216_imagem2.png)
+
+- Linhas com cores alternadas em Ajustar escalas de folgas:
+
+  ![image](imagens/cloud_pr4200_imagem4.png)
+
+## Planejamento e geração de escalas
+
+- **Dias seguidos** é um novo tipo de regra em Escalas › Regras e coberturas: de 1 a 6 dias, por política ou por colaborador. Como obrigatória, bloqueia a aprovação até corrigir ou justificar; como preferência, só pede atenção. O limite da lei continua: o 7º dia seguido bloqueia como antes.
+- A sugestão automática segue o limite cadastrado e conta os dias trabalhados antes do planejamento. O Assistente cria a regra a partir de um pedido como "No máximo 5 dias seguidos de trabalho".
+- **Só o horário**, no editor do dia (ou Shift + Del), apaga só o horário por dia dos dias selecionados. Troca, afastamento e observação ficam. Vale no planejamento e em Trocas/Afastamentos, e o Del continua limpando tudo.
+- O horário por dia apagado pelo usuário não volta mais na geração automática da madrugada.
+- Quando o quadro muda no meio do mês, a escala nova entra só a partir da data da troca. Dias já preenchidos errado não são limpos por uma nova geração.
+- **Gerar escalas** completa só os dias vazios por padrão, e refaz os já lançados quando a opção é marcada. A geração libera cada grupo de 10 colaboradores ao terminar e, se falhar, mostra o colaborador, o motivo e quantos já foram gerados.
+- A dica do dia com "—" diz por que não há horas previstas, como "sem horas previstas (Natal)".
+
+- Apagar só o horário por dia de três dias selecionados:
+
+  ![image](imagens/cloud_pr4209_imagem1.png)
+
+- Geração de escalas interrompida, com o motivo e o que já foi gerado:
+
+  ![image](imagens/cloud_pr4201_imagem5.png)
+
+## Diagnóstico dos horários e troca para a 5x2
+
+- Dois casos novos, por colaborador e com atalho para o Cadastro e a Manutenção: **sem horário por período em dezembro** e **com horário por período sem 2 DSRs**, com as datas em que falta.
+- **Aplicar sugestão**: em Colaboradores sem horário por período em dezembro, cada linha mostra o que fazer, e o botão grava nos marcados. O horário anterior entra por período, do início do cartão até 15/12, e o horário do mês não muda.
+- O horário anterior sugerido é o último com mais de 42h na semana, e a linha mostra as horas e de onde ele veio. Sem nenhum, a sugestão fica desmarcada, com aviso.
+- Se o horário do mês tem um DSR só, o dia livre vira o 2º DSR para todos que usam esse horário. Nos casos que pedem conferência, a linha só orienta.
+- A gravação fica no histórico e pode ser desfeita pelos pontos de restauração.
+- Em "Menos de 44h com um DSR só", o dia sem turnos, como o sábado, passa a ser sugerido como 2º DSR.
+- **Inverter horários por período** ganhou em cada linha o menu com Cadastro e Manutenção.
+
+- Colaboradores sem horário por período em dezembro, com o filtro por situação:
+
+  ![image](imagens/cloud_pr4209_imagem2.png)
+
+- Sugestão para cada colaborador, com o Aplicar sugestão:
+
+  ![image](imagens/cloud_pr4229_imagem4.png)
+
+- 2º DSR sugerido no dia sem turnos:
+
+  ![image](imagens/cloud_pr4229_imagem3.png)
+
+- Menu da linha em Inverter horários por período:
+
+  ![image](imagens/cloud_pr4197_imagem1.png)
+
+## Banco de horas e faltas
+
+- **Pagar como extra (% do saldo positivo)**, na guia Banco de horas do quadro de horários: com 50%, um saldo de 20:00 no período fica com 10:00 no banco de horas e 10:00 em extras na 1ª faixa. Vale para quadros com banco de horas e compensação por dia e mês. Saldo negativo ou zerado continua como hoje.
+- **Não gerar faltas nos dias trabalhados**, na aba Controles do quadro: o dia trabalhado a menos não gera horas faltas nem debita o banco de horas. O dia sem marcação e o afastamento que desconta continuam com falta, e o atraso continua registrado. Vem desmarcada.
+
+- 50% do saldo positivo pago como extra, no quadro de horários. O campo "A partir do mês" do print não existe mais, e a regra segue o horário do colaborador em cada mês:
+
+  ![image](imagens/cloud_pr4219_imagem1.png)
+
+- O mesmo cartão antes, com o saldo de +04:56 todo no banco de horas, e depois, com 02:28 em extras:
+
+  ![image](imagens/cloud_pr4219_imagem2.png)
+
+  ![image](imagens/cloud_pr4219_imagem3.png)
+
+- A opção de não gerar faltas no quadro de horários:
+
+  ![image](imagens/cloud_pr4207_imagem1.png)
+
+- Antes, os dias trabalhados a menos geravam faltas; depois, só o dia sem marcação (21/12) fica com falta:
+
+  ![image](imagens/cloud_pr4207_imagem2.png)
+
+  ![image](imagens/cloud_pr4207_imagem3.png)
+
+## Manutenção
+
+- **Atalhos** na barra, com os cadastros que influenciam o cartão (colaboradores, horários, escalas, feriados, fórmulas, banco de horas…). Cada tela abre em nova guia e só aparece para quem tem permissão. **Exportar para folha** já abre com o colaborador e o mês do cartão.
+- Filtros novos na lista: **Com extras** por percentual (50, 100…) e **Desligamentos**, com a demissão dentro do período. O Anterior/Próximo e a impressão seguem o mesmo filtro.
+- O resumo mostra a **escala de folga** do colaborador, com botão para abrir o cadastro dela. Sem escala própria, aparece a do horário.
+- O botão **Novidades** apresenta as melhorias de dezembro, e o Voltar abre a lista em nova guia com o botão do meio do mouse.
+- A barra flutuante acompanha melhor o mouse e também pode ser arrastada pelo toque.
+- Se o cartão estiver sendo gravado por outra operação, a tela avisa em cerca de 15 segundos e mantém as alterações para salvar de novo.
+- Abrir a Manutenção sem estar logado leva para o login. Quem está no usuário de colaborador e abre o cartão de outra pessoa vê um aviso, com atalho para o próprio ponto e para entrar com outro usuário.
+
+- Atalhos e Novidades na barra da Manutenção:
+
+  ![image](imagens/cloud_pr4229_imagem2.png)
+
+- Filtros da lista, com o percentual das extras e os desligamentos:
+
+  ![image](imagens/cloud_pr4229_imagem1.png)
+
+- Escala de folga no resumo:
+
+  ![image](imagens/cloud_pr4200_imagem3.png)
+
+- Cartão em uso por outra operação ao salvar:
+
+  ![image](imagens/cloud_pr4201_imagem4.png)
+
+- Usuário de colaborador abrindo o cartão de outra pessoa:
+
+  ![image](imagens/cloud_pr4201_imagem1.png)
+
+## Espelho do ponto
+
+- O espelho impresso pela Manutenção volta a abrir, sem ficar parado em "Gerando espelho de ponto…", e começa a ser gerado em cerca de 1 segundo.
+- **Gerar novamente** gera sempre, mostra o andamento e atualiza a lista quando termina. O resultado fica na tela até fechar, e o histórico mostra quem pediu.
+- Quando algum espelho não sai, o aviso traz o nome e o motivo.
+
+- Espelho aberto pela Manutenção:
+
+  ![image](imagens/cloud_pr4223_imagem1.png)
+
+- Andamento da geração na lista de espelhos:
+
+  ![image](imagens/cloud_pr4223_imagem2.png)
+
+- Resultado da geração, com a nova data e quem pediu:
+
+  ![image](imagens/cloud_pr4223_imagem3.png)
+
+- Aviso de espelho não gerado, com o motivo:
+
+  ![image](imagens/cloud_pr4223_imagem4.png)
+
+## Coletores
+
+- Nas ações de admissão e desligamento, o envio e a exclusão mostram o **motivo** quando não dá certo, equipamento por equipamento.
+- A exclusão encontra o colaborador pelo CPF ou pelo PIS, e quem não estava no equipamento não aparece mais como falha.
+- Colaborador admitido em um mês seguinte já pode ser enviado. Coletor que só lê arquivos de uma pasta saiu da lista de envio.
+- A tela de sincronização sempre mostra o andamento e o resultado, em até cerca de 10 segundos após o término. O mesmo vale para as outras telas que acompanham tarefas, como calcular dados e folha.
+
+- Exclusão nos equipamentos, com o motivo de cada um:
+
+  ![image](imagens/cloud_pr4201_imagem2.png)
+
+- Envio para os equipamentos:
+
+  ![image](imagens/cloud_pr4201_imagem3.png)
+
+- Sincronização em andamento e concluída:
+
+  ![image](imagens/cloud_pr4230_imagem1.png)
+
+  ![image](imagens/cloud_pr4230_imagem2.png)
+
+## Permissões e usuários
+
+- Sem a permissão **Excluir** de "Manutenção do ponto e registros", a Manutenção só permite **incluir** marcações: as já gravadas não podem ser apagadas, alteradas nem levadas para outro dia. Mudar de coluna no mesmo dia continua permitido.
+- **Importar usuários por planilha**, nas Integrações: nome, usuário, e-mail, permissão, loja (vira filtro fixo) e senha inicial opcional. Permissão que ainda não existe é criada sem nenhum acesso marcado, para ser definida depois. E-mail repetido fica com o primeiro usuário, e os demais recebem um provisório e entram pelo nome de usuário.
+
+- Aviso de marcação gravada para quem não tem a permissão Excluir:
+
+  ![image](imagens/cloud_pr4227_imagem1.png)
+
+- Resultado da importação de usuários:
+
+  ![image](imagens/cloud_pr4210_imagem1.png)
+
+## Outras melhorias e correções
+
+- **Pendências**: o afastamento que começa em um período e termina em outro aparece nos dois. O assistente de fechamento usa o mesmo período do cartão, e ordenar por nome não dá mais erro.
+- **Feriados**: o filtro de ano mostra o próximo ano e os anos com feriado cadastrado.
+- **Assistente**: respostas longas não são mais cortadas, e a pergunta que chega ao limite de consultas termina com o que já foi encontrado. Em pedidos em lote, ele procura a lista inteira de nomes e separa os encontrados, os com mais de um cadastro e os não encontrados.
+- **Configurações do app**: saiu o campo "Dias disponíveis para consulta", que não tinha efeito. Quem define o limite do portal é o "Meses para consulta no portal".
+- Importação de planilhas aceita arquivos com imagens de identificação repetida.
+- O sistema usa menos memória e conexões ao navegar entre as telas.
+
+- Assistente de fechamento com as pendências do período do cartão:
+
+  ![image](imagens/cloud_pr4235_imagem1.jpg)
+
+- Pendências de afastamentos e do ponto ordenadas por nome:
+
+  ![image](imagens/cloud_pr4235_imagem2.jpg)
+
+  ![image](imagens/cloud_pr4235_imagem3.jpg)
+
+- Anos do filtro de feriados, e o filtro por um ano futuro:
+
+  ![image](imagens/cloud_pr4220_imagem1.jpg)
+
+  ![image](imagens/cloud_pr4220_imagem2.jpg)
+
 # 28/12/2026
 
 ## Resumo
@@ -181,254 +424,3 @@ A tela **Ajustar escalas de folgas** (antes "Ajustar escalas de trocas/folgas") 
 - O Assistente continua respondendo normalmente, e o botão Parar interrompe a resposta:
 
   ![image](imagens/cloud_pr4185_imagem1.jpg)
-
-# 24/12/2026
-
-## Resumo
-
-- 🕘 Histórico das escalas: quem alterou, o que mudou e desfazer com um clique
-- 🏬 Planejamento de escala com vários estabelecimentos
-- 🔁 Escala de folgas em lote e pela planilha da folha
-- 🔄 Trocar descansos: domingo, 2º DSR e feriado
-- 🧾 Recibos de VT e VR pelos modelos de documento
-- 💰 VTs e VRs somados na exportação da folha, com código próprio
-- 📆 Regras do horário por período também no DSR e nas faixas de extras
-- 👤 Portal do colaborador: meses para consulta e opção de não exibir a escala
-- 📥 AFD de programa de ponto (REP-P)
-
-## Histórico das escalas ✨
-
-A guia **Histórico** da grade do planejamento funciona como a máquina do tempo da Manutenção.
-
-- Mostra os salvamentos, do mais novo para o mais antigo, com a data, quem alterou, o que era e o que passou a ser. O filtro escolhe entre **Colaborador** (o da célula selecionada) e **Tudo** (o planejamento inteiro).
-- **Clicar em um dia desfaz a alteração**, e clicar de novo refaz. A seta do salvamento faz o mesmo com todos os dias dele, inclusive de colaboradores em outra página da grade.
-- Antes de desfazer vários dias, a tela diz quantos voltam e quantos ficam como estão, com o motivo: já no cartão, travado, fora do contrato ou alterado depois.
-- Nada é gravado na hora: os dias ficam pendentes na grade, Ctrl+Z volta atrás e o Salvar grava.
-- Os dias gravados no cartão pela aprovação também aparecem, só para consulta, com o nome de quem aprovou. As aprovações antigas continuam como "Não identificado".
-
-- Tudo o que mudou no planejamento, com o que já foi desfeito riscado:
-
-  ![image](imagens/cloud_pr4168_imagem1.png)
-
-- Só as alterações do colaborador selecionado:
-
-  ![image](imagens/cloud_pr4168_imagem2.png)
-
-- Confirmação antes de desfazer um salvamento, e os dias de volta na grade, pendentes até salvar:
-
-  ![image](imagens/cloud_pr4168_imagem3.png)
-
-  ![image](imagens/cloud_pr4168_imagem4.png)
-
-- Depois de aprovar, os dias gravados no cartão e quem aprovou:
-
-  ![image](imagens/cloud_pr4168_imagem5.png)
-
-## Planejamento de escala
-
-- **Vários estabelecimentos**: o planejamento continua com um por padrão, e a opção permite escolher mais de um. Com mais de uma loja, a grade, o relatório e o Excel agrupam por loja e setor, e a grade filtra por loja.
-- **Trocar descansos** (antes "Trocar domingos"): além do domingo, entram o DSR trabalhado em outro dia, como o 2º DSR da 5x2, e, se escolhido, o feriado trabalhado. A sugestão aparece ao abrir e se refaz a cada opção alterada.
-- **Semana começa no domingo**, no menu Exibir: a visão Semana vai de domingo a sábado, inclusive na impressão. As regras continuam contando de segunda a domingo, e a janela de geração informa o período considerado.
-- **Gerar escalas** mostra antes para quem a escala vai ser gerada, com o horário e a escala de cada um, e depois a quantidade gerada.
-- O nome do planejamento não pode mais se repetir, e o aviso diz quem criou o existente. Os antigos com nome repetido continuam podendo ser editados.
-- A dica da situação mostra quem alterou o planejamento por último, com data e hora.
-- A aprovação não fica mais presa por um colaborador excluído, demitido antes do período ou admitido depois dele: os dias ainda não aplicados saem do planejamento, e a mensagem diz de quem e o motivo.
-- Salvar ficou mais rápido, inclusive o salvamento automático. **Ver todas do plano**, nos alertas, confere as regras na hora em que é aberto.
-- Quem aprova um planejamento em que também está escalado não recebe mais o aviso da própria escala.
-
-- Novo planejamento com vários estabelecimentos:
-
-  ![image](imagens/cloud_pr4178_imagem1.png)
-
-- Trocar descansos, com o 2º DSR trabalhado na quarta trocado com a falta do sábado:
-
-  ![image](imagens/cloud_pr4154_imagem4.png)
-
-- Semana começando no domingo, e a geração considerando de segunda a domingo:
-
-  ![image](imagens/cloud_pr4159_imagem1.jpg)
-
-  ![image](imagens/cloud_pr4159_imagem2.jpg)
-
-- Gerar escalas, antes e depois de gerar:
-
-  ![image](imagens/cloud_pr4154_imagem1.png)
-
-  ![image](imagens/cloud_pr4154_imagem2.png)
-
-- Aviso de nome repetido:
-
-  ![image](imagens/cloud_pr4160_imagem1.jpg)
-
-## Escalas de folga e Escala 5x2
-
-- **Escala de folgas em lote**, nas Ferramentas do planejamento: mostra a escala atual e o início de cada colaborador, troca vários de uma vez, recalcula os cartões e atualiza a grade. O card do colaborador mostra a escala embaixo do horário.
-- **Importar planilha**, em Ajustar escalas de trocas/folgas: lê o relatório da folha, mostra o que muda, cria as escalas de folga que faltam e preenche a tela. Os colaboradores só são gravados ao salvar.
-- Na mesma tela, o colaborador é um link para o cadastro, e os campos de horário e escala têm Novo e Editar.
-- O cadastro da escala avisa quando um dia está sem horário e sem local, porque ele não vira folga no cálculo, e oferece marcar como folga. Início e Tags ficam na guia **Avançado**.
-- Novo e Editar do horário por dia voltaram a abrir o cadastro a partir da escala, e o horário criado ali já aparece com as horas previstas e entra na média semanal.
-- **Redistribuir horas na semana**, no Reduzir para 5x2 do horário e no assistente da Escala 5x2: todos os dias trabalhados ficam com 08:24 (42h em 5 dias) ou 08:00 (40h).
-- **Diagnóstico dos horários** aponta também a escala de 42h com 8h24 por dia e as horas de domingo abaixo de 8h, com a correção para 8h24. Colaborador e horário são links para o cadastro.
-- O Diagnóstico e o Ajustar para a escala 5x2 trazem marcada a opção **Criar ponto de restauração**, que guarda todos os horários do período atual em diante antes de gravar.
-
-- Importar planilha:
-
-  ![image](imagens/cloud_pr4166_imagem1.png)
-
-- Aviso de dia sem horário e a guia Avançado no cadastro da escala:
-
-  ![image](imagens/cloud_pr4166_imagem2.png)
-
-- Novo horário por dia aberto pelo campo da escala:
-
-  ![image](imagens/cloud_pr4166_imagem3.png)
-
-- Redistribuir horas na semana: segunda vira o 2º DSR, e de terça a sábado ficam 08:24:
-
-  ![image](imagens/cloud_pr4154_imagem3.png)
-
-- Diagnóstico dos horários com o caso de 42h e a opção do ponto de restauração:
-
-  ![image](imagens/cloud_pr4178_imagem3.png)
-
-## Horários e cálculo
-
-- **Regras do horário por período**, na aba DSR do horário do mês, vale agora também para o repouso e o desconto do DSR e para as faixas de extras. Cada semana usa as horas de repouso do horário vigente no 1º dia de DSR, e os dias do período seguem as faixas do horário daquele período.
-- **Atenção**: os horários que já usavam essa opção passam a seguir também as regras novas. Na condição Misto, o repouso deixa de ter o ajuste pelas horas previstas.
-- Faixas de extras do horário por dia: cada faixa respeita o próprio limite de horas.
-- A lista de horários ganhou o menu **Ferramentas** com atalhos para o Diagnóstico de horários e o Ajustar para a escala 5x2, e filtros por tags e carga semanal.
-- **Cópia avançada**: a lista de destinos mostra tags, carga semanal e data de alteração, e a seleção dos campos ficou mais clara.
-- Restaurar um ponto não mostra mais como alterados os textos com acento que não mudaram.
-- O **simulador do horário** ganhou os campos que faltavam, com cenário de exemplo: Regras do horário por período, Somente domingos e feriados, Extras a partir de, Troca c/ dia menor e Descontar DSR com afastamento no dia do DSR.
-- Os limites de saldo do **banco de horas** aceitam mais de 24h (até 999:59), por exemplo 120:00.
-
-- Repouso, desconto do DSR e faixas de extras pelo horário por período. Os prints são de antes de as duas opções virarem uma só, a Regras do horário por período:
-
-  ![image](imagens/cloud_pr4176_imagem1.png)
-
-  ![image](imagens/cloud_pr4176_imagem2.png)
-
-- Cartão com horário por período a partir de 10/12, com as faixas de 30% e 75% desse horário:
-
-  ![image](imagens/cloud_pr4176_imagem3.png)
-
-- Atalhos no menu Ferramentas dos horários:
-
-  ![image](imagens/cloud_pr4178_imagem2.png)
-
-- Seleção dos campos na cópia avançada:
-
-  ![image](imagens/cloud_pr4178_imagem4.png)
-
-- Campos novos no simulador do horário:
-
-  ![image](imagens/cloud_pr4169_imagem3.png)
-
-- Limites do banco de horas com mais de 24h:
-
-  ![image](imagens/cloud_pr4180_imagem2.png)
-
-## VT, VR e exportação para a folha
-
-- **Recibo de VT** e **Recibo de VR** são finalidades novas dos modelos de documento, cada uma com um texto inicial pronto. Ao gerar, para um colaborador ou em lote, escolhe-se o mês dos vales, e no VR também se mostra o valor total ou o valor de desconto.
-- O texto do recibo pode usar mês por extenso, quantidade, valor, valor por extenso e a tabela dos vales do mês. Quem não tem vale calculado no mês não recebe recibo, e a pré-visualização avisa.
-- Categoria de documento "Recibos de VT e VR" entre as sugeridas, com assinatura escrita do colaborador.
-- A exportação da folha **soma todos os VTs e VRs** do colaborador no mês. Antes saía só um deles.
-- O cadastro de VR ganhou o **Cód. folha**, que o VT já tinha, e os dois aceitam códigos por estabelecimento ou grupo. O código pode ter letras e zeros à esquerda, com até 10 caracteres.
-- **Incluir VTs** e **Incluir VRs**, na aba Avançado do layout da folha: cada vale com código da folha vai como evento, somado com os outros do mesmo código. As opções vêm desligadas.
-- Código da folha com letra sai no arquivo como está no cadastro, também nos afastamentos.
-
-- Modelo de recibo de VR, com a pré-visualização em dados de exemplo:
-
-  ![image](imagens/cloud_pr4156_imagem1.png)
-
-- Gerar o recibo de VR com o valor de desconto:
-
-  ![image](imagens/cloud_pr4156_imagem2.png)
-
-## Portal do colaborador
-
-- **Meses para consulta no portal**, em Configurações › Segurança, limita os meses que o colaborador consulta. Vazio ou 0 vale 6 meses, contando o atual, e o mês que sairia do limite fica disponível até o dia 5. Espelhos aguardando assinatura aparecem sempre.
-- **Exibir a escala para o colaborador**, em Configurações › Web, vem ligada. Desligada, o cartão Minha escala some do painel, o link da escala do setor mostra um aviso no lugar da grade, e o colaborador não recebe o aviso "Escala aprovada".
-
-- Meses liberados no portal, com o padrão de 6 meses:
-
-  ![image](imagens/cloud_pr4178_imagem5.png)
-
-- A opção nas configurações da web:
-
-  ![image](imagens/cloud_pr4175_imagem1.png)
-
-- Painel do colaborador com a escala e sem ela:
-
-  ![image](imagens/cloud_pr4175_imagem2.png)
-
-  ![image](imagens/cloud_pr4175_imagem3.png)
-
-- Aviso na escala do setor aberta pelo link:
-
-  ![image](imagens/cloud_pr4175_imagem4.png)
-
-## Manutenção, afastamentos e documentos
-
-- O **anexo do atestado** vale para todos os dias do período, pela Consulta de atestados e pela Manutenção. Remover o anexo também vale para o período, e o afastamento continua lançado.
-- Colunas da Manutenção redistribuídas: menos espaço nas marcações e mais na troca.
-- No dia sem horário por dia, o botão de abrir passa a abrir o horário que vale na data.
-- Categoria de documento com **Páginas por colaborador**: 1 para uma página por pessoa (contracheques), 2 ou mais para grupos de páginas e 0 para um colaborador por arquivo (recibo de férias). Se o total de páginas não fechar com a quantidade, nada é anexado.
-
-- Os dois dias do atestado com o mesmo anexo:
-
-  ![image](imagens/cloud_pr4180_imagem1.png)
-
-## Coletores e importação
-
-- **Importar AFD** aceita o arquivo gerado por programa de ponto (REP-P, Portaria 671). O layout é reconhecido sozinho.
-- Coletores: opção para filtrar os colaboradores pelo **estabelecimento atual**. A configuração voltou a salvar com os horários de sincronização.
-- Marcação do aplicativo que já estava no cartão não aparece mais com a situação Erro.
-
-- AFD de programa de ponto reconhecido na análise, e a importação concluída:
-
-  ![image](imagens/integracoes_pr38_imagem1.png)
-
-  ![image](imagens/integracoes_pr38_imagem2.png)
-
-- Estabelecimento atual na configuração de coletores:
-
-  ![image](imagens/cloud_pr4157_imagem1.jpg)
-
-## Aplicativo 📱
-
-Versão **4.1.06**: quem usa o aplicativo com o PcPonto passa para o Símix Ponto com um toque, sem pedir senha. [Novidades do aplicativo](Aplicativo.md)
-
-## Permissões e segurança
-
-- **Trocas/Afastamentos** usa a mesma permissão da Manutenção: quem só consulta abre para consulta, e gravar no cartão pede o Editar. Quem só tinha a permissão de aprovar o planejamento, sem a da Manutenção, deixa de ver a tela.
-- A Configuração Web tem **aprovação separada** para horários, afastamentos e férias. Afastamentos e férias começam em "Mesma dos horários", então nada muda para quem não alterar.
-- Apagar marcações na Manutenção, ou reimportar apagando as alterações, pede a permissão Excluir de Ponto. Para bloquear o gestor, basta desmarcá-la no perfil dele.
-- O colaborador só altera o anexo do próprio cartão.
-
-- Menu Escalas de quem só tem a permissão da Manutenção:
-
-  ![image](imagens/cloud_pr4169_imagem1.png)
-
-- Aprovação de horários, afastamentos e férias:
-
-  ![image](imagens/cloud_pr4179_imagem1.jpg)
-
-## Outras melhorias e correções
-
-- **Duplicar** abre o cadastro preenchido e só cria o registro ao salvar.
-- **Notas** com até 16 mil caracteres (antes 4 mil), no mural, no cadastro, na Manutenção e na ata de treinamento.
-- **Assistente**: a resposta que para no meio aparece como interrompida.
-
-- Duplicar abre a cópia para conferência:
-
-  ![image](imagens/cloud_pr4157_imagem2.jpg)
-
-- Nota longa na edição direto no mural:
-
-  ![image](imagens/cloud_pr4169_imagem2.png)
-
-- Resposta do Assistente interrompida:
-
-  ![image](imagens/cloud_pr4157_imagem3.jpg)

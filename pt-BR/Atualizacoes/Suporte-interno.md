@@ -1,3 +1,35 @@
+# 30/12/2026
+
+- **Gerar ano**, em Feriados do painel admin: propõe os feriados nacionais do ano, com Carnaval, Paixão de Cristo, Páscoa e Corpus Christi calculados, e repete os estaduais e municipais de data fixa do ano anterior. Cada um aparece como novo ou já cadastrado, com aviso quando a data gravada é diferente da calculada.
+- Depois de gerar, o sistema pergunta se deve **importar nas empresas ativas**. A importação roda em segundo plano, pula o que a empresa já tem, traz só o ano escolhido e marca os meses já calculados para recálculo. Confira em um ambiente de teste antes de usar em todas as empresas.
+- O filtro de ano dos feriados segue a mesma regra dos clientes: o ano atual, o próximo e os anos com cadastro.
+- **Notificações gerais** e **avisos de feedback** podem ser excluídos para quem ainda não viu. Quem já viu continua com eles, e o envio fica no histórico.
+- Telas abertas do painel, como as implantações, o monitor de coletores e o painel do Assistente, encerram as atualizações automáticas ao sair.
+
+- Gerar feriados do ano:
+
+  ![image](imagens/cloud_pr4213_imagem1.jpg)
+
+- Aviso de feriado gravado em data diferente:
+
+  ![image](imagens/cloud_pr4213_imagem2.jpg)
+
+- Pergunta sobre a importação nas empresas:
+
+  ![image](imagens/cloud_pr4213_imagem3.jpg)
+
+- Anos do filtro de feriados no painel admin:
+
+  ![image](imagens/cloud_pr4220_imagem3.jpg)
+
+- Excluir uma notificação geral para quem não viu:
+
+  ![image](imagens/cloud_pr4210_imagem2.png)
+
+- Excluir um aviso de feedback:
+
+  ![image](imagens/cloud_pr4210_imagem3.png)
+
 # 24/12/2026
 
 - **Enviar para o PcPonto**: a escala pode ser enviada **sem aprovar**, com todos os dias salvos do planejamento, menos os reprovados. Com alteração por salvar, a opção pede para salvar antes.
