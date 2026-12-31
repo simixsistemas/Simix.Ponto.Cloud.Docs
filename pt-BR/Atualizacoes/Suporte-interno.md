@@ -1,3 +1,22 @@
+# 31/12/2026
+
+- **Comparar com o PcPonto** ganhou o filtro por estabelecimento, que vale pelo estabelecimento do colaborador em cada mês. Depende do Símix Ponto Suporte 1.0.24 ou mais novo: o anterior ignora o filtro e compara a empresa inteira.
+- A comparação inclui a **exportação da folha**, layout por layout. A opção vem marcada e, como na exportação normal, gera de novo a folha do período. O **VR** já calculado também entra, com dias, quantidades e valores.
+- Os arquivos dos registros do dia e dos dias calculados saem no mesmo formato do PcPonto. Antes davam diferença em todas as linhas.
+- **Migração do PcPonto**: campos que vieram vazios são corrigidos na próxima atualização do banco. Faixas de extras, dias da escala, ações do layout e registros do coletor voltam a ficar ligados ao cadastro, e outros campos obrigatórios recebem o valor padrão.
+- Faixas de extras e ações de layout cujo cadastro não existe mais saem das listas, em todos os clientes. A exclusão pode ser desfeita.
+- A mensagem de erro diz a causa quando há campo obrigatório vazio, quando falta tabela ou coluna no banco da empresa e quando o banco demora mais que o limite.
+- **Ajuste para a 5x2 feito antes desta versão**: há scripts para conferir, corrigir e desfazer os períodos que ficaram com o horário já alterado. Rodam à mão no banco do cliente e pedem calcular o mês dos colaboradores corrigidos. Não alcançam os horários alterados pelo cadastro.
+- **Exemplos** ganhou o arquivo de demissões e o modelo vazio.
+
+- Comparar com o PcPonto, com o filtro por estabelecimento e a opção da folha:
+
+  ![image](imagens/cloud_pr4245_imagem1.png)
+
+- Exemplo de demissões no admin:
+
+  ![image](imagens/cloud_pr4247_imagem7.png)
+
 # 30/12/2026
 
 - **Gerar ano**, em Feriados do painel admin: propõe os feriados nacionais do ano, com Carnaval, Paixão de Cristo, Páscoa e Corpus Christi calculados, e repete os estaduais e municipais de data fixa do ano anterior. Cada um aparece como novo ou já cadastrado, com aviso quando a data gravada é diferente da calculada.

@@ -1,3 +1,19 @@
+# 30/12/2026
+
+Versão **4.1.09** do aplicativo (Android, iOS e Windows).
+
+## Períodos para consulta
+
+- O Painel, a Consulta e os espelhos seguem o **Meses para consulta no portal**, como no site. Com 1 mês, o colaborador vê só o período atual e, até o dia 5, também o anterior.
+- Sem nada configurado, valem os 6 meses do portal. Antes o aplicativo mostrava sempre 8.
+- Espelho que aguarda assinatura aparece sempre, mesmo fora do limite.
+- Se não for possível ler o limite, aparece só o período atual.
+- Na Consulta, o seletor de período some quando **Exibir totais** está desligado, porque não tinha efeito.
+
+- Painel com o limite de 1 mês e Consulta com o padrão de 6 meses:
+
+  ![image](imagens/app_pr548_imagem1.png)
+
 # 24/12/2026
 
 Versão **4.1.06** do aplicativo (Android, iOS e Windows).

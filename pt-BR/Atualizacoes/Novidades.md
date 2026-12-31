@@ -1,3 +1,156 @@
+# 31/12/2026
+
+## Resumo
+
+- 🗓️ Importar o horário por período dos colaboradores por planilha
+- 🔎 Filtros, pesquisa e ordenação na tela de horários por período
+- 🚪 Demissão por planilha na Integração
+- 🏖️ Aviso de afastamento ao trocar o horário no meio dele
+- 📑 Duplicar horário e escala direto no campo
+- ⏱️ Widget com as horas por botão ou sigla
+- 5️⃣ Ajuste para a 5x2 mantém o horário original nos dias anteriores à data
+- 📱 Aplicativo segue os meses para consulta do portal
+
+## Horário por período por planilha ✨
+
+A Integração ganhou o destino **Horário por período dos colaboradores**, que grava o horário de um intervalo de datas sem mexer no horário do mês.
+
+- Cada linha informa o colaborador, as datas do período e o horário, pelo código ou pelas entradas e saídas.
+- O horário que ainda não existe é criado com as regras de um horário escolhido como modelo. O que já existe com as mesmas horas é reaproveitado.
+- Dá para **trocar só quem está em um horário específico**. Os outros colaboradores ficam como estão e aparecem no resumo como ignorados, com o motivo.
+- Importar a mesma planilha de novo não duplica o período. Período que se sobrepõe a outro, com datas diferentes, é recusado com a linha e o motivo.
+
+- Campos do destino, com a troca só de quem está no horário 1:
+
+  ![image](imagens/cloud_pr4250_imagem1.png)
+
+- Simulação, que mostra o que mudaria sem gravar:
+
+  ![image](imagens/cloud_pr4250_imagem2.png)
+
+- Execução, com o mesmo resultado da simulação:
+
+  ![image](imagens/cloud_pr4250_imagem3.png)
+
+- A mesma planilha importada de novo, com uma linha a mais para trocar. O que já estava certo fica sem alteração:
+
+  ![image](imagens/cloud_pr4250_imagem4.png)
+
+## Horários
+
+### Tela de horários por período
+
+- A lista segue o **filtro global** da barra do topo, pela última lotação do colaborador.
+- O botão de filtro traz horário **igual ou diferente** do escolhido, período de datas e lotação.
+- Colunas novas com a **data da alteração** e **quem alterou**. O registro que nunca foi alterado mostra a criação.
+- A pesquisa encontra por nome, horário, observação e códigos, com ou sem acento. Antes procurava só na observação.
+- Ordenar por nome e por horário não dá mais erro.
+
+- Lista ordenada pela alteração mais recente, com quem alterou:
+
+  ![image](imagens/cloud_pr4250_imagem5.png)
+
+- Painel de filtro, com horário diferente do escolhido e o período de datas:
+
+  ![image](imagens/cloud_pr4250_imagem6.png)
+
+- Filtro global junto com o horário diferente:
+
+  ![image](imagens/cloud_pr4250_imagem7.png)
+
+- Lista filtrada no tema escuro:
+
+  ![image](imagens/cloud_pr4250_imagem8.png)
+
+### Duplicar pelos três pontos
+
+- Os campos de horário, horário por dia e escala ganharam a opção **Duplicar**. A cópia abre pronta para ajustar, só é gravada ao salvar e já fica escolhida no campo.
+
+- Opção Duplicar no campo de horário:
+
+  ![image](imagens/cloud_pr4247_imagem3.png)
+
+- A cópia, com código novo e os dados do original:
+
+  ![image](imagens/cloud_pr4247_imagem4.png)
+
+### Ajuste para a 5x2
+
+- Ao ajustar um horário a partir de uma data, quem já tinha horário por período **mantém o horário original nos dias anteriores**. Antes esses dias eram recalculados com a jornada nova, e o sábado trabalhado virava extra.
+- O período que atravessa a data é dividido: os dias de antes ficam no horário original e os demais no ajustado.
+- A mesma regra vale no cadastro de horários, ao gravar uma alteração mantendo o histórico dos meses anteriores.
+- Quem fez o ajuste antes desta versão e notar diferença nos dias anteriores à data deve falar com o suporte.
+- **Diagnóstico dos horários**: o caso de horário por período sem 2 DSRs passa a se chamar **Colaboradores com horário por período incorreto**. Ele aponta também quem tem, até 15/12, um período com a mesma carga semanal do horário do mês, quando deveria ter o horário antigo, de carga maior.
+- A coluna **O que conferir** diz o motivo de cada linha, com as datas. Carga abaixo de 42h e colaborador com escala não entram na comparação de carga.
+
+- Cartão com o horário original de volta de 01 a 15/12, com 07:20 por dia e o sábado como dia normal:
+
+  ![image](imagens/cloud_pr4249_imagem1.png)
+
+## Manutenção e afastamentos
+
+- Ao trocar o horário no meio de um afastamento, a folga que passa a ter horas previstas ficava como falta. Agora a Manutenção **avisa quais dias ficaram de fora** e oferece lançar o mesmo afastamento neles.
+- Vale para o horário por período lançado na grade e para o cadastro do colaborador aberto pela Manutenção. Depois de lançar, confira e salve o cartão.
+
+- Aviso do dia que passou a ter horas previstas:
+
+  ![image](imagens/cloud_pr4247_imagem1.png)
+
+- Afastamento lançado no dia 29/11, que ficaria como falta:
+
+  ![image](imagens/cloud_pr4247_imagem2.png)
+
+## Integração
+
+- **Demissão por planilha**: grava a data e o motivo da demissão de quem já está cadastrado, pelo CPF. Como na tela, o login do colaborador é desativado e o cartão é recalculado. Planilha só de demissões não cadastra ninguém novo.
+- A importação do horário dos colaboradores reconhece os horários cadastrados pela tela. Antes criava um horário repetido.
+- Horário com 3º ou 4º turno não é mais confundido com um de dois turnos com as mesmas horas.
+
+- Planilha de demissões reconhecida pela Integração, com dados fictícios:
+
+  ![image](imagens/cloud_pr4247_imagem5.png)
+
+- Campos de demissão no destino Colaboradores, com a simulação:
+
+  ![image](imagens/cloud_pr4247_imagem6.png)
+
+## Painéis
+
+- **Horas por botão/sigla**: widget novo com as horas e os dias trabalhados em cada botão (Carga/Descarga, Espera e outros), por colaborador. Filtra pelo tipo na própria coluna e pelo período, inclusive entre dias exatos.
+- O filtro das colunas dos widgets lista os valores do período. Em alguns acessos ele abria com erro e sem opções.
+
+- Filtro pelo botão na coluna:
+
+  ![image](imagens/cloud_pr4247_imagem8.png)
+
+- Só as horas do tipo escolhido:
+
+  ![image](imagens/cloud_pr4247_imagem9.png)
+
+## Escalas
+
+- **Impressão "Escala de…"**: saem todos os dias pedidos, mesmo os que são do planejamento anterior. Antes, pedindo de 25/12 a 03/01, a impressão vinha de 28/12 a 03/01. Vale também para a semana escolhida na barra.
+- A impressão do período inteiro continua sem os dias do planejamento anterior, que saem na impressão dele.
+- No planejamento, a aba **Horários** do painel lateral abre com todos os horários por dia. O filtro Favoritos vem desmarcado e continua a um clique.
+
+## Registro e consulta do ponto
+
+- Quem abre o registro de ponto sem estar logado vê o botão de login, no lugar de uma página de erro.
+- Quem clica em **Registrar** com a sessão vencida volta para a tela do registro com o aviso de que **o ponto não foi registrado** e o botão de login.
+- O endereço antigo da consulta do ponto abre a consulta do portal, com o mesmo colaborador e período do link. Sem login, vai para a tela de entrada.
+- Na consulta do ponto, o colaborador vê só os próprios dados de cadastro, mesmo com o link de outra pessoa.
+
+## Aplicativo 📱
+
+- Versão **4.1.09**: os períodos do Painel, da Consulta e dos espelhos seguem o "Meses para consulta no portal". Veja em [Novidades do aplicativo](Aplicativo.md).
+
+## Outras melhorias e correções
+
+- O cadastro de categoria de documento volta a abrir o campo **Páginas por colaborador**.
+- Nas listas e nas pesquisas, uma resposta lenta não substitui mais o resultado da pesquisa mais recente.
+- As faixas de extras do horário do dia voltam a aparecer na tela para quem veio do PcPonto. O cálculo não muda.
+- A mensagem de erro diz a causa quando falta um campo obrigatório ou quando a consulta demora mais que o limite.
+
 # 30/12/2026
 
 ## Resumo
@@ -240,187 +393,3 @@ Copia o cadastro mensal dos colaboradores de um mês para outro. Fica em Ferrame
   ![image](imagens/cloud_pr4220_imagem1.jpg)
 
   ![image](imagens/cloud_pr4220_imagem2.jpg)
-
-# 28/12/2026
-
-## Resumo
-
-- 🔁 Ajustar escalas de folgas com prévia do mês e escolha da semana do ciclo
-- 📥 Importar planilha também cria os horários que faltam
-- 📆 Troca para a 5x2 no meio do mês, já com a data 16/12
-- 🗓️ Grade da escala com a divisão das semanas e os dias do planejamento anterior
-- 🔎 Pesquisa de escalas com filtros e quantos colaboradores usam cada uma
-- ⏱️ Lançar horas em lote no banco de horas
-- 🎓 Assistente guiado em modo rodapé, sem cobrir a tela
-- 👤 Portal do colaborador com um só período e um só botão de atualizar
-
-## Escalas de folgas ✨
-
-A tela **Ajustar escalas de folgas** (antes "Ajustar escalas de trocas/folgas") mostra o resultado antes de salvar.
-
-- Ao editar a linha, um quadro por dia mostra como fica o mês: horas previstas, DSRs, feriados e home office.
-- Botões escolhem em **qual semana do ciclo** o colaborador está, sem calcular a data de início.
-- O campo alterado e ainda não salvo mostra embaixo o valor anterior, e o cargo aparece embaixo do nome.
-- O menu da linha abre o Cadastro e a Manutenção em outra guia, e as colunas Horário padrão, Escala folga e Início do ciclo ganharam ajuda.
-- No cadastro do colaborador, o campo passou a se chamar **Escala de folgas ou home**.
-
-**Importar planilha**, agora no menu do topo da mesma tela:
-
-- **Cria os horários que faltam** copiando de um horário modelo: os turnos da planilha vão de segunda a sexta, e o sábado, o domingo, o DSR e as regras vêm do modelo.
-- Opção de criar um **ponto de restauração** antes de gravar.
-- Avisa quantos colaboradores trabalham em dia sem turnos no horário.
-- O botão **Exemplo** traz uma planilha preenchida e um modelo vazio.
-- Quando mais de um horário tem os turnos da planilha, vale o que tem mais colaboradores em uso.
-
-**Escala de folgas em lote**, no planejamento:
-
-- O campo Escala tem Novo, Editar e Abrir lista, e a semana do ciclo também é escolhida por botões.
-- Ao salvar, os cartões são recalculados e a grade é atualizada. Se houver dias com horário próprio no plano, a tela pergunta se eles voltam para a escala.
-- Alterar por ali o cadastro de uma escala recalcula também quem já a usa.
-
-**Cadastro da escala**:
-
-- **Inserir folgas** monta duas semanas só com os dias de folga: o domingo e outro dia à escolha, já com o horário de folga.
-- A lista de dias da semana abre inteira, sem rolagem. Linha com horário e sem o dia da semana não é gravada, e a tela avisa.
-
-- Ajustar escalas de folgas, com a linha em edição e a prévia do mês:
-
-  ![image](imagens/cloud_pr4194_imagem3.png)
-
-- Valor anterior embaixo dos campos alterados:
-
-  ![image](imagens/cloud_pr4194_imagem5.png)
-
-- Importar planilha, com a criação de horários pelo modelo e o ponto de restauração:
-
-  ![image](imagens/cloud_pr4194_imagem4.png)
-
-- Escala de folgas em lote, com o menu do campo e as semanas do ciclo:
-
-  ![image](imagens/cloud_pr4194_imagem8.jpg)
-
-- Cadastro da escala depois de Inserir folgas:
-
-  ![image](imagens/cloud_pr4194_imagem9.png)
-
-## Horários para a 5x2: troca no meio do mês ✨
-
-- Ajustar, trocar o quadro, recriar e horários em lote por grupo já vêm com a data **16/12/2026**.
-- O horário novo passa a ser o do cadastro, do mês em diante, com a opção **Regras do horário por período** marcada. O antigo fica por período, do início do cartão até a véspera da data. Antes era o contrário.
-- **Inverter horários por período** ajusta em lote as trocas gravadas do jeito anterior, com prévia e ponto de restauração. Fica no card Migrar, em Ferramentas da Escala 5x2, nas Ferramentas da lista de Horários e na pesquisa.
-- Se algum colaborador começa em outra data, a tela oferece ajustar o início para 16/12 ou outra data. O horário antigo vem do mês anterior, e a tela avisa quando ele é diferente do que está no mês.
-- **Gerar escalas** não preenche os dias que ficaram no horário antigo.
-- No cadastro do colaborador, em Horários por período, o campo Horário ganhou Novo, Editar e Abrir lista.
-
-- Inverter horários por período, com o horário antigo e a data de início ajustada:
-
-  ![image](imagens/cloud_pr4194_imagem1.png)
-
-- Troca de quadro já com a data 16/12/2026:
-
-  ![image](imagens/cloud_pr4194_imagem2.png)
-
-## Planejamento de escala
-
-- Um **risco separa as semanas** em toda a grade: cabeçalho, dias, setores e cobertura.
-- Onde o período termina, o risco é mais forte, e os dias seguintes ficam na faixa **Completa a semana**. A escala vai até o fim da semana porque folgas e horas são conferidas por semana inteira.
-- No planejamento seguinte, os **dias que já são do planejamento anterior** aparecem listrados, com o horário planejado lá, e não podem ser alterados. Sugerir e Assistente também não mexem neles, e os alertas desses dias aparecem só no planejamento anterior.
-- Se o anterior ainda não foi aprovado, um aviso no topo diz que esses dias podem mudar e traz o link para abri-lo. Nesse caso, o dia que já passou mostra o cartão.
-- O bloqueio é por colaborador: quem não está no planejamento anterior, como um recém-admitido, continua editável. Planejamento anterior reprovado ou vazio não bloqueia.
-- A grade abre no dia de hoje ou no primeiro dia depois dos do planejamento anterior, o que for maior.
-- **Impressão**: deixa de fora a semana do planejamento anterior, a não ser que só ela seja pedida, e não mostra mais o saldo do BH. O CPF começa desmarcado para quem nunca mudou o Exibir. O Excel continua com todos os dias.
-
-- O período termina em 24/12, e a escala vai até domingo para completar a semana:
-
-  ![image](imagens/cloud_pr4190_imagem1.jpg)
-
-- Os dias 25 a 27/12 são do planejamento de dezembro, ainda não aprovado:
-
-  ![image](imagens/cloud_pr4190_imagem2.jpg)
-
-- Impressão de janeiro começando em 28/12:
-
-  ![image](imagens/cloud_pr4190_imagem3.jpg)
-
-## Pesquisas de escalas e horários
-
-- A **pesquisa de escalas** ganhou os filtros Recentes, Alterados (período e usuário), Só com folgas, Semanas, Tipo (Semana ou Ciclo) e Inativos. Vale em Ajustar escalas, na escala de folgas em lote e nos cadastros do colaborador e do horário.
-- A lista mostra a quantidade de semanas ou o tamanho do ciclo, e se a escala é só de folgas.
-- **Em uso**: as pesquisas de escalas e de horários por dia mostram quantos colaboradores ativos usam cada um no mês atual. Clicar no número mostra quem são.
-- **Abrir lista** também nas pesquisas de horário e de horário por dia.
-
-- Pesquisa de escalas com os filtros:
-
-  ![image](imagens/cloud_pr4194_imagem10.jpg)
-
-- Quem usa a escala, ao clicar no número:
-
-  ![image](imagens/cloud_pr4194_imagem11.jpg)
-
-- Em uso nos horários por dia:
-
-  ![image](imagens/cloud_pr4194_imagem12.jpg)
-
-- Pesquisa de horários, com os filtros de carga:
-
-  ![image](imagens/cloud_pr4194_imagem6.png)
-
-- As pesquisas no card de Novidades do sistema:
-
-  ![image](imagens/cloud_pr4194_imagem7.png)
-
-## Banco de horas
-
-- **Lançar horas**, nas Ferramentas do período da Consulta geral de banco de horas, lança o mesmo crédito ou débito para os colaboradores selecionados. Sem seleção, vale para todos da lista. O banco de horas é recalculado em seguida.
-- Quem já tem o mesmo lançamento (data, horas e descrição) fica de fora, então um clique repetido não lança duas vezes.
-- **Desfazer quitação ou lançamento** (antes "Desfazer quitação") lista também os lançamentos em lote, com o tipo de cada um.
-- **Excluir banco de horas**, **Alterar período final** e **Ajustar alteração no período** voltam a funcionar, sem o erro de data. Bancos de horas com mais de 25 meses também podem ser excluídos.
-- O cálculo não para mais quando não há configuração de banco de horas ativa.
-
-- Lançar 08:00 para os colaboradores selecionados:
-
-  ![image](imagens/cloud_pr4188_imagem1.png)
-
-- Lançamentos em lote no Desfazer, junto das quitações:
-
-  ![image](imagens/cloud_pr4188_imagem2.png)
-
-## Assistente guiado
-
-- **Modo rodapé**: um botão no balão transforma o assistente numa barra presa ao pé da janela, com o texto à esquerda e os botões à direita. A página rola acima dela, sem nada escondido, e a escolha fica salva para o usuário.
-- Clicar na apresentadora pausa e continua a voz, e o balão sempre abre no modo compacto.
-- Demonstrações novas: boas-vindas, pesquisa no sistema inteiro, cadastro de estabelecimento, duplicar um quadro de horários, Consulta diária, Inconsistências e o assistente de fechamento.
-- As demonstrações dos filtros globais e da calculadora de horas voltaram a achar os botões na tela.
-
-- Modo rodapé, com a página rolando acima da barra:
-
-  ![image](imagens/cloud_pr3838_imagem3.jpg)
-
-- Demonstração da pesquisa digitando "DSR":
-
-  ![image](imagens/cloud_pr3838_imagem5.jpg)
-
-## Portal do colaborador
-
-- O **período** do painel é escolhido só pela lista, com o mês atual e os anteriores. O ano aparece apenas nos meses de anos anteriores.
-- Um único botão de **atualizar**, ao lado do período, atualiza o painel inteiro. Os cards de saldo e o de inconsistências não têm mais botão próprio.
-
-- Lista de períodos aberta, com o botão de atualizar ao lado:
-
-  ![image](imagens/cloud_pr4184_imagem1.png)
-
-- Período só com o nome do mês, e as inconsistências sem botão próprio:
-
-  ![image](imagens/cloud_pr4187_imagem1.png)
-
-## Outras melhorias e correções
-
-- As **páginas voltaram a abrir rápido**, como o registro de ponto e o painel do colaborador, que ficaram mais lentos depois da atualização de 23/12.
-- A regra de prêmio por dias de férias volta a considerar o afastamento do dia anterior ao período.
-- O texto "dias trabalhados (desde …)" mostra o mês certo.
-- Ao reprocessar as marcações, a data e a hora de exclusão do registro antigo ficam certas.
-- A importação de marcações de contrato intermitente consulta a data certa.
-
-- O Assistente continua respondendo normalmente, e o botão Parar interrompe a resposta:
-
-  ![image](imagens/cloud_pr4185_imagem1.jpg)

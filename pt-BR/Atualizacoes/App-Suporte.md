@@ -1,3 +1,19 @@
+# 31/12/2026
+
+Versão **1.0.24** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.25.
+
+## Resumo
+
+- 🔍 Comparação com o PcPonto por estabelecimento, com a folha e o VR
+
+## Novidades
+
+- **Filtro por estabelecimento** na janela de comparação. Vale o estabelecimento do colaborador em cada mês, nos dois sistemas, e aceita vários e faixas (`1,3,10-20`).
+- **Comparar a exportação da folha**: gera os layouts ativos nos dois sistemas e compara os arquivos de cada um, sem acusar a ordem dos colaboradores como diferença. A folha do período é gerada de novo nos dois lados.
+- O **VR** do mês entra na comparação, com dias, quantidades e valores de cada colaborador. Usa o VR já calculado.
+- Empresa que exporta a folha por script no PcPonto não tem a folha comparada: a janela avisa, e o resto da comparação segue.
+- Se o Símix Ponto ainda não tiver o filtro por estabelecimento, a comparação avisa em vez de comparar a empresa inteira.
+
 # 29/12/2026
 
 Versão **1.0.22** do Símix Ponto Suporte (Windows). No canal beta, a mesma versão saiu como 1.0.23.
